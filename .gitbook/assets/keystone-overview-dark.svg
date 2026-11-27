@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" role="img" aria-labelledby="t">
+  <title id="t">How Keystone builds cryptographic posture (dark)</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#78a9ff"/></marker>
+  </defs>
+  <rect width="960" height="480" fill="#161616"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#f4f4f4">
+    <rect x="24" y="40" width="220" height="250" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="40" y="70" font-weight="600">Discover (scan profiles)</text>
+    <text x="40" y="98" font-size="14">Networks</text>
+    <text x="40" y="120" font-size="14">Kubernetes Clusters</text>
+    <text x="40" y="142" font-size="14">Databases</text>
+    <text x="40" y="164" font-size="14">Repositories</text>
+    <text x="40" y="186" font-size="14">Filesystem</text>
+    <text x="40" y="208" font-size="14">Cloud KMS</text>
+    <text x="40" y="230" font-size="14">Secret Managers</text>
+    <text x="40" y="262" font-size="14">Imports: CycloneDX CBOM</text>
+    <rect x="300" y="40" width="200" height="110" rx="6" fill="none" stroke="#78a9ff" stroke-width="2"/>
+    <text x="316" y="70" font-weight="600">Scans</text>
+    <text x="316" y="96" font-size="14">runs and jobs, optional</text>
+    <text x="316" y="118" font-size="14">protected approval</text>
+    <rect x="300" y="180" width="200" height="110" rx="6" fill="none" stroke="#78a9ff" stroke-width="2"/>
+    <text x="316" y="210" font-weight="600">Scanning Fabric</text>
+    <text x="316" y="236" font-size="14">Nodes with the scanner</text>
+    <text x="316" y="258" font-size="14">role, or the Control Plane</text>
+    <line x1="244" y1="95" x2="296" y2="95" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="400" y1="150" x2="400" y2="176" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="556" y="40" width="180" height="110" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="572" y="70" font-weight="600">Inventory</text>
+    <text x="572" y="96" font-size="14">IT Assets</text>
+    <text x="572" y="118" font-size="14">Crypto Assets (CBOM)</text>
+    <path d="M500 235 L528 235 L528 95 L552 95" fill="none" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="244" y1="262" x2="296" y2="262" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)" stroke-dasharray="6 4"/>
+    <rect x="556" y="180" width="180" height="110" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="572" y="210" font-weight="600">Posture Rules</text>
+    <text x="572" y="236" font-size="14">grade evidence into</text>
+    <text x="572" y="258" font-size="14">Findings</text>
+    <line x1="646" y1="150" x2="646" y2="176" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="782" y="40" width="154" height="110" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="798" y="70" font-weight="600">Overview</text>
+    <text x="798" y="96" font-size="14">posture score,</text>
+    <text x="798" y="118" font-size="14">quantum readiness</text>
+    <rect x="782" y="180" width="154" height="110" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="798" y="210" font-weight="600">Assess</text>
+    <text x="798" y="236" font-size="14">Compliance,</text>
+    <text x="798" y="258" font-size="14">Reports</text>
+    <line x1="736" y1="235" x2="778" y2="235" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="736" y1="210" x2="778" y2="110" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="300" y="340" width="636" height="110" rx="6" fill="none" stroke="#f4f4f4" stroke-width="1.5"/>
+    <text x="316" y="370" font-weight="600">Manage Lifecycle</text>
+    <text x="316" y="396" font-size="14">Certificate Lifecycle: issue replacements through Certificate Authorities</text>
+    <text x="316" y="418" font-size="14">(Control Plane CA, Vault PKI, AD CS, ACME); governed operations need approval</text>
+    <line x1="646" y1="290" x2="646" y2="336" stroke="#78a9ff" stroke-width="2" marker-end="url(#a)"/>
+  </g>
+</svg>

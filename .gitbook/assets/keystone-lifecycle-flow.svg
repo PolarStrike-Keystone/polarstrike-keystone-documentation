@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" aria-labelledby="t">
+  <title id="t">Governed lifecycle operation states</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f62fe"/></marker>
+  </defs>
+  <rect width="960" height="330" fill="#ffffff"/>
+  <g font-family="system-ui, sans-serif" font-size="15" fill="#161616">
+    <rect x="24" y="60" width="160" height="50" rx="6" fill="none" stroke="#0f62fe" stroke-width="2"/>
+    <text x="38" y="90" font-size="14">pending_approval</text>
+    <rect x="214" y="60" width="110" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="230" y="90" font-size="14">approved</text>
+    <rect x="354" y="60" width="110" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="370" y="90" font-size="14">executing</text>
+    <rect x="494" y="60" width="100" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="510" y="90" font-size="14">applied</text>
+    <rect x="624" y="60" width="110" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="640" y="90" font-size="14">verifying</text>
+    <rect x="764" y="60" width="172" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="780" y="90" font-size="14">verified</text>
+    <line x1="184" y1="85" x2="210" y2="85" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="324" y1="85" x2="350" y2="85" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="464" y1="85" x2="490" y2="85" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="594" y1="85" x2="620" y2="85" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="734" y1="85" x2="760" y2="85" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <rect x="354" y="170" width="130" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="368" y="200" font-size="14">indeterminate</text>
+    <rect x="624" y="170" width="110" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="646" y="200" font-size="14">failed</text>
+    <rect x="764" y="170" width="172" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="776" y="200" font-size="14">rollback_pending</text>
+    <rect x="764" y="250" width="172" height="50" rx="6" fill="none" stroke="#161616" stroke-width="1.5"/>
+    <text x="776" y="280" font-size="14">rolling_back, rolled_back</text>
+    <line x1="409" y1="110" x2="409" y2="166" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="679" y1="110" x2="679" y2="166" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="734" y1="195" x2="760" y2="195" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <line x1="850" y1="220" x2="850" y2="246" stroke="#0f62fe" stroke-width="2" marker-end="url(#a)"/>
+    <text x="24" y="160" font-size="14">An operation can be canceled before it executes.</text>
+    <text x="24" y="182" font-size="14">Approval must come from a different operator.</text>
+    <text x="24" y="270" font-size="14">Kinds: kms_enable_rotation, tde_rotate_master_key,</text>
+    <text x="24" y="292" font-size="14">certificate_deploy, certificate_verify, certificate_retire, certificate_revoke</text>
+  </g>
+</svg>

@@ -1,0 +1,108 @@
+# Screenshots for the Keystone documentation space, captured from the seeded stack (Keystone
+# targets scanned by the Node scanner role) by scripts/docs/capture_docs_screenshots.py.
+# Each entry also produces the -dark.png twin.
+- file: keystone-cryptographic-posture.png
+  route: /console/keystone
+  wait_for: text=Posture score
+  alt: Keystone Overview with the posture score, quantum readiness, open findings by severity and the cryptographic inventory by kind
+  caption: The posture dashboard after the first network scans.
+- file: keystone-certificate-posture.png
+  route: /console/keystone/certificate-posture
+  wait_for: text=Certificate validity
+  alt: Certificate posture with certificate validity and certificates by time to expiry, issuing authority and signature algorithm
+  caption: Certificate posture for the discovered certificates.
+- file: keystone-compliance-posture.png
+  route: /console/keystone/compliance
+  wait_for: role=heading[name='Compliance posture']
+  alt: Compliance posture with assessment scores by framework and requirement status
+  caption: Assessment scores by framework.
+- file: keystone-networks.png
+  route: /console/keystone/networks
+  wait_for: role=heading[name='Networks']
+  alt: Networks inventory listing hosts with their network boundary, endpoints, active inventory and last observation
+  caption: Hosts discovered by the network scan.
+- file: keystone-kubernetes-clusters.png
+  route: /console/keystone/clusters
+  wait_for: text=Register cluster
+  alt: Kubernetes Clusters list with connection, placement, discovery, namespaces, control plane and last evidence
+  caption: Registered Kubernetes clusters.
+- file: keystone-databases.png
+  route: /console/keystone/databases
+  wait_for: role=heading[name='Databases']
+  alt: Databases inventory with database endpoints and their transport and at-rest posture
+  caption: Database transport and at-rest posture.
+- file: keystone-repositories.png
+  route: /console/keystone/repositories
+  wait_for: role=heading[name='Repositories']
+  alt: Repositories browser with the file tree, code view and the cryptographic findings of a scanned repository
+  caption: Source-level findings in repository context.
+- file: keystone-filesystem.png
+  route: /console/keystone/filesystem
+  wait_for: role=heading[name='Hosts & Filesystems']
+  alt: Hosts and Filesystems inventory of keys, certificates and configuration found at rest
+  caption: Cryptographic material found at rest.
+- file: keystone-cloud-kms.png
+  route: /console/keystone/cloud-kms
+  wait_for: role=heading[name='Cloud KMS']
+  alt: Cloud KMS key inventory with keys, rotation state and policy posture
+  caption: Cloud key inventory.
+- file: keystone-secret-managers.png
+  route: /console/keystone/secret-managers
+  wait_for: role=heading[name='Secret Managers']
+  alt: Secret Managers metadata inventory with secrets, versions, rotation and deletion posture
+  caption: Metadata-only secret inventory.
+- file: keystone-scans.png
+  route: /console/keystone/scans
+  wait_for: role=heading[name='Scans']
+  alt: Scan runs list with profile, scan type, status, job outcomes, trigger and timing
+  caption: Scan runs across every surface.
+- file: keystone-imports.png
+  route: /console/keystone/imports
+  wait_for: role=heading[name='Imports']
+  alt: Imported sources with name, kind, imported object count, last import and actions
+  caption: Imported CBOM sources.
+- file: keystone-it-assets.png
+  route: /console/keystone/it-assets
+  wait_for: role=heading[name='IT Assets']
+  alt: IT Assets table with asset type, business impact, exposure and exploitability
+  caption: IT assets found by the network scans.
+- file: keystone-crypto-assets.png
+  route: /console/keystone/assets
+  wait_for: role=heading[name='Crypto Assets']
+  alt: Crypto Assets table with asset, type, state, first seen and last seen
+  caption: Certificates, keys, protocols and endpoints in the inventory.
+- file: keystone-findings.png
+  route: /console/keystone/findings
+  wait_for: role=heading[name='Findings']
+  alt: Findings queue with finding, rule, posture, severity, status, post-quantum flag, proposed fix and last seen
+  caption: The findings queue after the first scans.
+- file: keystone-posture-rules.png
+  route: /console/keystone/rules
+  wait_for: role=heading[name='Posture Rules']
+  alt: Posture rules list with rule name, key, category, severity, quantum flag, enabled state and default
+  caption: The protected posture rulepack.
+- file: keystone-reports.png
+  route: /console/keystone/reports
+  wait_for: text=Report generation & history
+  alt: Reports view with the post-quantum migration graph and report generation history
+  caption: Migration graph and report history.
+- file: keystone-certificate-lifecycle.png
+  route: /console/keystone/clm
+  wait_for: role=heading[name='Cryptographic Lifecycle']
+  alt: Cryptographic Lifecycle with renewal candidates and issued certificates
+  caption: Renewal candidates and issued certificates.
+- file: keystone-certificate-authorities.png
+  route: /console/keystone/certificate-authorities
+  wait_for: role=heading[name='Certificate Authorities']
+  alt: Certificate Authorities list with name, type, enabled state, status and actions
+  caption: Configured certificate authorities.
+- file: keystone-scanning-fabric.png
+  route: /console/keystone/infrastructure/nodes
+  wait_for: role=heading[name='Scanning Fabric']
+  alt: Scanning Fabric reachability tab with scanning components and network zones
+  caption: Scanning components and network zones.
+- file: keystone-settings.png
+  route: /console/keystone/settings
+  wait_for: text=Repository scanning
+  alt: Keystone Settings with repository scanning, scoring, retention, notifications and report branding sections
+  caption: Keystone Settings.
