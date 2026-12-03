@@ -24,6 +24,22 @@ Providers are AWS KMS (`aws_kms`), Azure Key Vault (`azure_key_vault`) and Googl
 
 Turning on automatic rotation for a key (`kms_enable_rotation`) is a governed lifecycle operation, see [Certificate Lifecycle](../certificate-lifecycle/README.md).
 
+## What Keystone grades
+
+| Rule | Severity | Raised when |
+| --- | --- | --- |
+| KMS key is scheduled for deletion | High | The provider will destroy the key when its waiting period ends |
+| KMS key automatic rotation disabled | High | An enabled customer-managed key that can rotate does not |
+| KMS key has no key material | Medium | Imported material was never imported or has expired |
+| KMS key is unavailable | Medium | The custom or external key store behind the key is disconnected |
+| KMS key uses a quantum-vulnerable algorithm | Medium | An enabled RSA, elliptic-curve or other classical public-key key |
+| KMS key is AES-128 | Low | A symmetric key below the AES-256 that CNSA 2.0 calls for |
+| KMS key uses imported key material | Low | The material was made outside the provider |
+| KMS key is software-protected, not HSM-backed | Low | An enabled key held in software |
+| KMS key disabled | Low | A key that is turned off |
+
+Every rule can be tuned or turned off in [Posture Rules](../posture-rules/README.md).
+
 ## Permissions
 
 | Action | Permission | Built-in roles that have it |

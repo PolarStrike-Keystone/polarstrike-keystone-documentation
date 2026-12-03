@@ -2,7 +2,7 @@
 description: "Understand the Repositories view: source-level cryptographic findings in repository context, repository scan profiles, and repository bindings for server and CI scanning."
 tags: [Keystone, Repositories, Code]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Repositories
@@ -19,7 +19,7 @@ In the Keystone navigation, select **Discover** > **Repositories** (`/console/ke
 | --- | --- |
 | **Browse** | The repository file tree, the code view with findings marked on their lines, and the findings table |
 | **Scan Profiles** | **Repository scan profiles** for HTTPS Git repositories and allowlisted local checkouts, with **New repository profile** |
-| **Repository & CI** | **Repository bindings** (columns **Repository**, **Provider**, **Project key**, **Default branch**, **State**, **Updated**, **Actions**) and the **Local and CI scanner** instructions |
+| **Repository & CI** | **Repository bindings** (columns **Repository**, **Provider**, **Project key**, **Default branch**, **State**, **Updated**, **Actions**) and **Local and CI scanner**: its packages for Windows and Linux, how to install each, and how to run it |
 
 ### Repository traversal policy
 

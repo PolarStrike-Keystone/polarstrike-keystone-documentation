@@ -2,7 +2,7 @@
 description: "Create a scan profile for a Keystone discovery surface: scope entries, credentials, probe options, budgets, schedule and protected approval."
 tags: [Keystone, Scans, Scan profiles]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Create a scan profile
@@ -19,7 +19,7 @@ A scan profile registers infrastructure to scan and how to scan it. Registering 
 ## Create the profile
 
 1. Open the Discover view for the surface, for example **Discover** > **Networks**, and select its **Scan Profiles** tab.
-2. Select the add button for the surface: **New network profile**, **New database profile**, **New repository profile**, **New host/filesystem profile**, **New cloud KMS profile**, **New secrets-manager profile** or **New Kubernetes profile**.
+2. Select the add button for the surface: **New network profile**, **New database profile**, **New repository profile**, **New host profile**, **New cloud KMS profile**, **New secrets-manager profile** or **New Kubernetes profile**.
 3. Under **Profile**, enter the name, for example the network segment it covers.
 4. Under **Scope**, select **Add entry** for each entry and set its type and value:
 
@@ -44,7 +44,7 @@ A **Cloud KMS** entry (label plus credential reference) or a **Secrets manager**
 8. Optionally turn on **Require independent approval for each manual scan** to protect the profile.
 9. Select the add button again to save the profile.
 
-You can also select **Import scan profile**, paste a profile document and select **Import as disabled**. **Export JSON** and **Clone as disabled** are available on each profile.
+You can also select **Import scan profile**, choose a profile file and select **Import as disabled**. **Export JSON** and **Clone as disabled** are available on each profile.
 
 {% hint style="success" %}
 The profile appears in the list with status **Enabled**. Open it to see its **Definition** and select **Run** (or **Discover** for Kubernetes).

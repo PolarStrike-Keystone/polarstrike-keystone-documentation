@@ -2,7 +2,7 @@
 description: "Understand Keystone findings: graded cryptographic weaknesses with the rule that fired, the observed evidence, the proposed fix, the post-quantum axis and the decision history."
 tags: [Keystone, Findings]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Findings
@@ -18,11 +18,13 @@ In the Keystone navigation, select **Assess & Comply** > **Findings** (`/console
 | Element | Content |
 | --- | --- |
 | Source tabs | **Cryptographic**, **Code**, **Hosts & Filesystems** (`/keystone/code-findings` and `/keystone/filesystem-findings` open the matching tab) |
-| Columns | **Finding**, **Rule**, **Posture**, **Severity**, **Status**, **PQC**, **Proposed fix**, **Last seen** |
+| Columns | **Cryptographic**: **Finding**, **Where**, **IT asset**, **Severity**, **Status**, **Last seen**. **Code**: **Finding**, **File**, **Repository**, **Severity**, **Found**. **Hosts & Filesystems**: **Finding**, **File**, **Host**, **Severity**, **Found**. The rule, the detail and how to fix open in the finding's sheet |
 | Queue actions | **Accept risk**, **Suppress**, **Request verification**, **Review scans** |
-| Finding sheet | **Why this was raised** (the policy and the observed values it matched), **Observed evidence**, **Proposed fix**, **Ticket**, **Current decision**, **History**; actions **Create ticket**, **Reconcile ticket delivery**, **Issue a replacement certificate**, **Accept risk**, **Suppress**, **Request verification**, **Reopen**, **Review rule exceptions**, **Open crypto asset** |
+| Finding sheet | **Why this was raised** (what the rule objects to, the values that decided it, and where they were read), **How to fix it** (the steps, and when it is done), **Ticket**, **Current decision**, **Observed evidence**, **History**; actions **Create ticket**, **Reconcile ticket delivery**, **Issue a replacement certificate**, **Accept risk**, **Suppress**, **Request verification**, **Reopen**, **Review rule exceptions**, **Open crypto asset** |
 
-The **PQC** column marks findings on the post-quantum axis, for example `pqc.classical_kx` (Classical-only key exchange) or `pqc.no_hybrid_group` (No hybrid post-quantum key exchange). Classic-crypto findings, such as `cert.rsa_under_2048` or `cert.expired`, feed the posture score.
+The **Post-quantum** filter keeps findings on the post-quantum axis, for example Classical-only key exchange or No hybrid post-quantum key exchange. Classic-crypto findings, such as RSA key under 2048 bits or Certificate expired, feed the posture score.
+
+A rule speaks only of evidence an object has. An object without it is **Not applicable**, and **Not determined** names the value that was not observed.
 
 ## States and badges
 
@@ -56,7 +58,7 @@ Severity is `critical`, `high`, `medium` or `low`.
 | --- | --- | --- |
 | **One or more findings changed. Keystone refreshed the current evidence; review it before deciding again.** | New evidence or another operator changed the finding. | Review the refreshed evidence and decide again. |
 | **Revoke governed rule exceptions before changing their finding decisions.** | A scoped rule exception covers the finding. | Revoke the exception in [Posture Rules](../posture-rules/README.md) first. |
-| **Refresh this finding successfully before changing it.** | The sheet could not reload the finding. | Refresh and retry. |
+| **This finding has to load before it can be changed.** | The sheet could not read the finding. | Select **Try again**, then change it. |
 
 ## Related
 

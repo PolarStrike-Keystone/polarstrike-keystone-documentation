@@ -2,7 +2,7 @@
 description: "Understand the Networks view: reachable hosts and services, their negotiated TLS and protocol cryptography, discovered domains, and network discovery profiles."
 tags: [Keystone, Networks, TLS]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Networks
@@ -17,7 +17,7 @@ In the Keystone navigation, select **Discover** > **Networks** (`/console/keysto
 
 | Tab | Content |
 | --- | --- |
-| **Inventory** | **Domains**, then hosts with **Host / address**, **Network boundary**, **Endpoints**, **Active inventory**, **Last observed**. Opening a host lists its endpoints: **Port**, **Service**, **Identification**, **Observed peer**, **Application authority**, **Inventory state**. |
+| **Inventory** | **Domains**, then hosts with **Host / address**, **Zone**, **Endpoints**, **Active inventory**, **Last observed**. Opening a host lists its endpoints: **Port**, **Service**, **Identification**, **Observed peer**, **Application authority**, **Inventory state**. |
 | **Scan Profiles** | **Network discovery profiles** with **Name**, **Engine**, **Type**, **Target**, **Ports**, **Status**; **New network profile**, **Import scan profile** |
 
 ### Network profile entries
@@ -26,7 +26,9 @@ A network profile holds one or more entries; each is routed to a scanner indepen
 
 Options under **How it scans** include **Discover common subdomains**, **Enumerate authenticated DNSSEC NSEC names**, **Probe the domains named in discovered certificate SANs**, passive DNS providers (**SecurityTrails**, **VirusTotal**), **Require independent approval for each manual scan** and **Scheduled rescan** (**Cron**, **Timezone**, for example `0 3 * * *` in `UTC`).
 
-Rules that grade network evidence include `transport.application_tls13_required` (Service negotiated TLS below its protocol minimum, `high`), `smtp.starttls_inside_tls`, `ldap.plain_sasl_without_tls`, `rdp.nla_optional` and `pqc.no_hybrid_group` (No hybrid post-quantum key exchange).
+Opening a service's cryptography shows **Checks**: every rule that applied, and whether it was found, passed, or could not be told and what was missing. **Observed values** lists everything the scanner read, whatever the protocol.
+
+Every protocol the scanner identifies has rules for the protection it should have: cleartext listeners (Telnet, HTTP, WinRM, Redfish, NFS, message brokers, databases, SIP, log collectors, TFTP), mail, news, directory and XMPP servers without a TLS upgrade, VNC sign-ins, SMB encryption, IKEv1, OpenVPN, WireGuard, IPMI, RADIUS and time. Rules that grade network evidence include `transport.application_tls13_required` (Service negotiated TLS below its protocol minimum, `high`), `smtp.starttls_inside_tls`, `ldap.plain_sasl_without_tls`, `rdp.nla_optional` and `pqc.no_hybrid_group` (No hybrid post-quantum key exchange).
 
 ## States and badges
 

@@ -11,6 +11,9 @@
 * [Cryptographic posture](cryptographic-posture/README.md)
 * [Certificate posture](certificate-posture/README.md)
 * [Compliance posture](compliance-posture/README.md)
+* [Post-quantum migration](post-quantum-migration/README.md)
+* [Reports](reports/README.md)
+  * [Generate a report](reports/generate-a-report.md)
 
 ## Discover
 
@@ -20,6 +23,7 @@
 * [Databases](databases/README.md)
 * [Repositories](repositories/README.md)
   * [Register a repository](repositories/register-a-repository.md)
+  * [Languages and analyzers](repositories/languages-and-analyzers.md)
 * [Filesystem](filesystem/README.md)
 * [Cloud KMS](cloud-kms/README.md)
 * [Secret Managers](secret-managers/README.md)
@@ -29,7 +33,6 @@
   * [Approve a protected scan](scans/approve-a-protected-scan.md)
 * [Imports](imports/README.md)
   * [Import a CBOM](imports/import-a-cbom.md)
-  * [Read reference inventories](imports/reference-inventories.md)
 
 ## Inventory
 
@@ -43,9 +46,6 @@
   * [Create a ticket for a finding](findings/create-a-ticket.md)
   * [Verify a change](findings/verify-a-change.md)
 * [Posture Rules](posture-rules/README.md)
-  * [Override a rule](posture-rules/override-a-rule.md)
-* [Reports](reports/README.md)
-  * [Generate a report](reports/generate-a-report.md)
 
 ## Manage Lifecycle
 
@@ -59,6 +59,7 @@
 
 * [Scanning Fabric](scanning-fabric/README.md)
   * [Configure scanner Nodes](scanning-fabric/configure-scanner-nodes.md)
+  * [Scanner capabilities](scanning-fabric/capabilities.md)
 
 ## Settings
 

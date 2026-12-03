@@ -2,7 +2,7 @@
 description: "Enroll a scanner Node, give its Node Policy the scanner role, tune its probe limits, and bind it to a network zone."
 tags: [Keystone, Scanning Fabric, Node]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Configure scanner Nodes
@@ -31,6 +31,7 @@ In the Node Policy, open the Keystone `scanner` section and set:
 2. **Connect timeout (ms)**, **Handshake timeout (ms)** and **Max attempts**.
 3. **Lease batch** and **Poll interval (s)**.
 4. **Allow private and internal targets** when the scanner must probe RFC 1918 ranges.
+5. **Directories profiles may read** when host profiles name directories or locations of your own. The places Keystone knows on each operating system need no entry.
 
 Save and publish the Node Policy.
 

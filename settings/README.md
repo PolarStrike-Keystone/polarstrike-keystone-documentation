@@ -9,7 +9,7 @@ updatedAt: "2026-11-20"
 
 Keystone Settings hold the realm-wide values that shape scoring, retention, notifications and exported reports.
 
-In the Keystone navigation, select **Settings** > **Settings** (`/console/keystone/settings`).
+In the Keystone navigation, open the **Settings** group, then **Settings** (`/console/keystone/settings`).
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-settings-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-settings.png" alt="Keystone Settings with repository scanning, scoring, retention, notifications and report branding sections"></picture><figcaption><p>Keystone Settings.</p></figcaption></figure>
 

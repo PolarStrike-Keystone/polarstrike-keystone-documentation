@@ -2,12 +2,12 @@
 description: "Understand Posture Rules: the protected rulepack that grades cryptographic evidence, rule keys, categories, severity hardening, custom rule packs, exceptions and decision actions."
 tags: [Keystone, Posture Rules]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Posture Rules
 
-Posture Rules connect observed cryptography to severity, findings and posture scoring. Keystone ships a protected rulepack of about 400 rules across the categories `certificate`, `certificate_issuance`, `cipher`, `code`, `coverage`, `dane`, `database`, `dnssec`, `filesystem`, `hash`, `import`, `key`, `key_exchange`, `kubernetes`, `pqc`, `protocol`, `secret` and `signature`. You can harden a rule's severity, disable it, add a realm rule pack, approve scoped exceptions and define decision actions.
+Posture Rules connect observed cryptography to severity, findings and posture scoring. Keystone ships a protected rulepack of more than 430 rules across the categories `certificate`, `certificate_issuance`, `cipher`, `code`, `coverage`, `dane`, `database`, `dnssec`, `filesystem`, `hash`, `import`, `key`, `key_exchange`, `kubernetes`, `pqc`, `protocol`, `secret` and `signature`. You can harden a rule's severity, disable it, add a realm rule pack, approve scoped exceptions and define decision actions.
 
 In the Keystone navigation, select **Assess & Comply** > **Posture Rules** (`/console/keystone/rules`).
 
@@ -34,8 +34,10 @@ In the Keystone navigation, select **Assess & Comply** > **Posture Rules** (`/co
 | Columns | **Rule**, **Key**, **Category**, **Severity**, **Quantum**, **Enabled**, **Default** |
 | Filters | **Category**, **State**, **Grading** (**Grading**, **Not grading**) |
 | Rule detail (`/console/keystone/rules/<key>`) | **Definition** (**Key**, **Category**, **Selects**, **Severity**, **Protection**, **Predicate version**, **Severity floor**), **Applies to**, **Governance** (evidence contract and primary sources), **Remediation**, **Compliance** |
-| Rule pack panel | Stage a custom rule pack, **Simulate**, **Activate**, **Roll back**; **Active exceptions** with **Revoke**; **Full-estate re-evaluation** |
-| **Decision actions** | Realm action policy applied after evaluation, for example moving newly opened critical findings into the remediation queue; **Stage action version**, **Run simulation** |
+| **Custom rules** | Rules of your own, kept in rule packs: a pack is a named, versioned set you add with **Add version**, try against the evidence kept (**Trials**), **Activate** and **Roll back** as one |
+| **Exceptions** | Scoped, dated exceptions to a rule, with **Revoke** |
+| **Re-evaluations** | Each re-grading of the estate, and how far it is |
+| **Decision actions** | Realm action policy applied after evaluation, for example moving newly opened critical findings into the remediation queue |
 
 Changing a rule queues a full-estate re-evaluation, so existing findings are re-graded.
 
@@ -52,11 +54,9 @@ Changing a rule queues a full-estate re-evaluation, so existing findings are re-
 | Action | Permission | Built-in roles that have it |
 | --- | --- | --- |
 | View rules | `keystone_rules:read` (**Keystone Rules Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Change severity, disable, rule packs, exceptions, action policy | `keystone_rules:manage` (**Keystone Rules Manage**) | `super_admin`, `realm_owner`, `security_admin` |
+| Rule packs, exceptions, action policy | `keystone_rules:manage` (**Keystone Rules Manage**) | `super_admin`, `realm_owner`, `security_admin` |
 
-## Tasks
-
-- [Override a rule](override-a-rule.md)
+A built-in rule's severity is the one its compliance frameworks and NIST guidance set; no realm changes it, and a built-in rule is always on. A finding that does not apply gets a scoped, expiring rule exception instead.
 
 ## Related
 

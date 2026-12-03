@@ -20,7 +20,6 @@ In the Keystone navigation, select **Discover** > **Imports** (`/console/keyston
 | **Imported sources** | **Name**, **Kind**, **Imported**, **Last import**, **Actions** |
 | **Import a cryptographic inventory** | **Format**, the CBOM file, and **History** |
 | Row actions | **Import a newer CBOM into this source**, **Delete** |
-| **Reference inventories** | Public repository metadata, site names and offline protocol examples installed in this realm |
 
 The supported format is a CycloneDX CBOM with `bomFormat` `CycloneDX`, `specVersion` `1.6` or `1.7`, and a `components` array.
 
@@ -41,7 +40,6 @@ The supported format is a CycloneDX CBOM with `bomFormat` `CycloneDX`, `specVers
 ## Tasks
 
 - [Import a CBOM](import-a-cbom.md)
-- [Read reference inventories](reference-inventories.md)
 
 ## Related
 

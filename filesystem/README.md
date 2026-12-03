@@ -2,12 +2,12 @@
 description: "Understand the Filesystem view: bounded host and filesystem discovery of keys, certificates, trust stores, crypto policy, service TLS, hardware providers and secrets-manager clients."
 tags: [Keystone, Filesystem, Hosts]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Filesystem
 
-Filesystem, titled **Hosts & Filesystems**, shows cryptographic material and configuration at rest. A host and filesystem profile points a scanner at an authorized directory, a mounted host root or the local host root, and Keystone inventories keys, certificates, trust stores, OS crypto policy, service TLS configuration (for example OpenSSL, OpenSSH, nginx, Apache, HAProxy, Envoy and Java security settings), HSM and TPM providers, installed crypto packages, and metadata-only secrets-manager client configuration.
+Filesystem, titled **Hosts & Filesystems**, shows cryptographic material and configuration at rest: keys, certificates, trust stores, OS crypto policy, service TLS configuration (for example OpenSSL, OpenSSH, nginx, Apache, HAProxy, Envoy and Java security settings), HSM and TPM providers, installed crypto packages, and metadata-only secrets-manager client configuration. A host profile says what Nodes read on their hosts.
 
 In the Keystone navigation, select **Discover** > **Filesystem** (`/console/keystone/filesystem`).
 
@@ -17,11 +17,23 @@ In the Keystone navigation, select **Discover** > **Filesystem** (`/console/keys
 
 | Tab | Content |
 | --- | --- |
-| **Inventory** | Material and configuration found per host and path |
-| **Findings** | Filesystem findings (`/keystone/filesystem-findings` opens **Findings** on the **Hosts & Filesystems** tab) |
-| **Scan Profiles** | **Host and filesystem scan profiles** with **New host/filesystem profile** |
+| **Hosts** | Every scanned host with **Scanned directories**, **Files with cryptography**, **Cryptographic objects** and **Last observed**. Opening a host shows its directories and files as a tree; a file shows the cryptography in it and its findings, and each opens in its sheet |
+| **Scan Profiles** | **Host scan profiles** with **New host profile** |
 
-Profiles are bounded by **Directories** (default budget 250000), **Candidate files**, **Evidence artifacts**, **Directory depth** (default 128), **Duration (ms)**, **Coverage samples**, **Config bytes/file**, **Package DB bytes**, **Package records** and **Installed packages**. A reached bound makes coverage partial.
+What was found is graded on **Findings** > **Hosts & Filesystems**.
+
+## What a host profile reads
+
+| Choice | What each Node reads |
+| --- | --- |
+| **Where cryptography is configured and kept** | The **Places** you keep checked, in the locations of the Node's own operating system, and any location you add for Linux, Windows or macOS. `*` is any name and `**` any depth. |
+| **Directories I name** | Those directories and everything beneath them |
+
+Places cover certificates and trust stores, SSH, cryptographic policy and libraries, web servers and proxies, databases, mail and directory services, VPN, message brokers, Kubernetes and containers, secrets managers, and installed cryptographic packages. One profile serves every operating system: a Linux Node reads `/etc/ssh`, a Windows Node `C:\ProgramData\ssh`. A place that is not on a host is no failure.
+
+**Run on** is every scanner Node, or Nodes you choose. A Node reads the places Keystone knows without further settings. It reads a location or directory of your own only under **Directories profiles may read** in its Node Policy. See [Configure scanner Nodes](../scanning-fabric/configure-scanner-nodes.md).
+
+Limits such as **Directories** (default 250000), **Candidate files**, **Directory depth** (default 128) and **Duration (ms)** bound each scan. A reached limit makes coverage partial.
 
 ## Permissions
 

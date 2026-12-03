@@ -2,7 +2,7 @@
 description: "Run a scan profile, follow the run and its jobs, read job diagnostics, and cancel an active scan with an operational reason."
 tags: [Keystone, Scans]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Run a scan
@@ -24,11 +24,13 @@ Running a profile creates a scan run. Keystone plans jobs for each entry and a s
 ## Follow the run
 
 1. Select **Discover** > **Scans**. The run appears with status `planning`, then `queued` and `running`.
-2. Open the run. **Jobs** lists each job with its **Target / source**, **Work type** and **Outcome**.
-3. For a failed or partial job, read the **Diagnostic**. Cloud KMS runs also show collection diagnostics.
+2. Open the run. **Jobs** lists each job with its **Target / source**, **Work type**, **Outcome** and **What it could not read**.
+3. Open a job to read its execution details. Cloud KMS runs also show collection diagnostics.
+
+Results do not wait for the run to end: each job's evidence lands in the surface's **Inventory** tab, **IT Assets** and [Findings](../findings/README.md) when the job finishes, and open pages take it every 8 seconds. An asset a running scan still has to read shows **Being scanned now**.
 
 {% hint style="success" %}
-The run ends `completed` or `partial`. The surface's **Inventory** tab and [Findings](../findings/README.md) show the new evidence.
+The run ends `completed` when every job read its whole scope, or `partial` when a job stopped short.
 {% endhint %}
 
 ## Cancel an active scan
@@ -44,7 +46,7 @@ Completed evidence and the cancellation record remain auditable. Runs managed by
 | Symptom or message | Meaning | What to do |
 | --- | --- | --- |
 | Run stays `queued` | No scanner can lease jobs for the entries' zone. | Check **Reachability** in [Scanning Fabric](../scanning-fabric/README.md). |
-| **Refresh scan results successfully before canceling a run.** | The list is stale. | Refresh, then cancel. |
+| **Scan results have to load before a run can be canceled.** | The list is stale. | Select **Try again**, then cancel. |
 | **This scan is no longer active** | The run finished before the cancel. | No action. |
 | Job result records assets left out | The `crypto_assets` license limit was reached. | See [Licensing](/docs/platform). |
 

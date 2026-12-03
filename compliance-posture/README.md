@@ -2,7 +2,7 @@
 description: "Read Compliance posture: framework scores, requirement status mapped to Posture Rules, post-quantum evidence, evidence residency by scanner zone, and portable audit evidence."
 tags: [Keystone, Compliance]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Compliance posture
@@ -21,7 +21,7 @@ In the Keystone navigation, select **Overview** > **Compliance posture** (`/cons
 | Requirements | **Requirement**, **Status**, **Violations**, **Conditions (rules)**, **How to comply**, **Evidence** |
 | **Post-quantum evidence and migration** | Evidence for post-quantum requirements |
 | **Cryptographic evidence residency** | Scanner zones and their declared region; unassigned zones are compliance gaps, not an implied default region |
-| **Portable audit evidence** | **From**, **To**, **Signature policy** (**Require Trust signature** or **Deliberately unsigned**), **Export evidence** |
+| **Audit evidence** | On **Frameworks**: a sheet with **From**, **To** and **Signature policy** (**Require Trust signature** or **Deliberately unsigned**), then **Export evidence** |
 
 Built-in framework catalog entries include **NIST SP 800-52r2 | TLS Configuration**, **BSI TR-02102 | Cryptographic Mechanisms**, **ANSSI-PA-079 | RGS Cryptographic Rules**, **CNSA 2.0 | NSS migration evidence**, **FIPS 140-3 | module-validation evidence** and **HIPAA Security Rule | Encryption**. You can author your own framework with **Name**, **Authority**, **Category**, **Description** and **Authoritative sources**.
 
@@ -50,7 +50,7 @@ A source mapping supports an assessment; it does not create a certification clai
 | --- | --- | --- |
 | **No scanner zones** | No zone declares a region. | Create a scanner zone and declare its region in [Scanning Fabric](../scanning-fabric/README.md). |
 | **Audit export failed** | The shared audit chain, signing grant, key or signature could not be verified; export fails closed. | Fix the signing setup, or choose **Deliberately unsigned**, which the package records as a downgrade. |
-| **The beginning of the audit range must precede its end** | **From** is after **To**. | Correct the range. |
+| **The start must come before the end** | **From** is after **To**. | Correct the range. |
 
 ## Related
 

@@ -2,7 +2,7 @@
 description: "Understand Keystone scans: scan profiles per surface, scan runs and jobs, triggers, statuses, protected approvals and scan-finished webhooks."
 tags: [Keystone, Scans]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Scans
@@ -21,10 +21,21 @@ In the Keystone navigation, select **Discover** > **Scans** (`/console/keystone/
 
 | Tab | Content |
 | --- | --- |
-| **Runs** | **Profile / repository**, **Scan type**, **Status**, **Job outcomes**, **Trigger**, **Timing**; row action **Cancel scan** |
+| **Runs** | **Profile**, **Started from**, **Scan type**, **Status**, **Jobs completed**, **Trigger**, **Created**, **Duration**. A run that is still going has **Cancel scan** on its page. |
 | **Webhooks** | Subscriptions that receive every **Scan finished (any verdict)** event. They are not filtered by action policies. |
 
-Opening a run (`/console/keystone/scans/<scan id>`) shows the **Run record** and its **Jobs**: **Job ID**, **Target / source**, **Work type**, **Outcome**, **Diagnostic**. Jobs update automatically, oldest first.
+Opening a run (`/console/keystone/scans/<scan id>`) shows the **Run record** and its **Jobs**: **Target / source**, **Work type**, **Outcome**, **What it could not read**. Jobs update automatically, oldest first. Opening a job shows its execution details and coverage.
+
+## Results as they arrive
+
+Each job stores what it found as soon as it finishes, so a run's results come in one endpoint, repository or directory at a time. You do not wait for the whole run.
+
+| Where | What you see while a scan runs |
+| --- | --- |
+| Page bar of every Keystone page | **Scanning \| N of M**: jobs finished of jobs planned, across the running scans. It opens **Scans**. |
+| Inventory, IT Assets, Findings and the other result pages | New rows and findings appear every 8 seconds. |
+| An open IT asset or crypto asset | **Scan: Being scanned now** while a running scan still has to read it. More findings may arrive. |
+| A repository in **Repositories** | **Being scanned now** next to its figures while its code is read. |
 
 | Scan type | Surface |
 | --- | --- |
@@ -43,12 +54,22 @@ Triggers are **Manual**, **Scheduled**, **API**, **CI / client** and **Network d
 | Run status | Meaning |
 | --- | --- |
 | `planning`, `queued`, `running` | Active; can be cancelled |
-| `completed` | All jobs finished |
-| `partial` | Some jobs reached a budget or partially failed; coverage is partial, not clean |
+| `completed` | Every job read its whole scope. Some jobs may list details they could not decide under **What it could not read** |
+| `partial` | At least one job stopped short: cancelled, cut off by a time or size limit, or unable to read what it was sent to read |
 | `failed` | The run failed |
 | `canceled` | Cancelled with an operational reason; completed evidence stays auditable |
 
-Job outcomes are counted as completed, `partial`, `failed`, `skipped` and `canceled`.
+Job outcomes are counted as completed (and, of those, how many have limits), `partial`, `failed`, `skipped` and `canceled`.
+
+| Limit a completed job can list | Meaning |
+| --- | --- |
+| It refused a full handshake; its protocols and ciphers were read without one | A legacy-only server. Its protocols and ciphers are still graded |
+| TLS 1.3 suites this scanner cannot offer (ChaCha20-Poly1305, AES-CCM) were not tried | The FIPS scanner does not offer these suites, so whether the server accepts them is not known |
+| Some older cipher offers got no answer, Some protocol versions got no clear answer | The server dropped those offers. What it did accept is graded |
+| Read at one of its N addresses | The name resolves to several addresses and one was read |
+| N files are not source code, or the project keeps them out | Files outside the languages Keystone reads, or excluded by the project |
+| N places in the code could not be followed to the end | Values whose origin the analyzer could not trace |
+| N new crypto assets were not stored: the license limit is reached | The job read them and its findings stand, but they are not in the inventory |
 
 | Protected approval | Meaning |
 | --- | --- |

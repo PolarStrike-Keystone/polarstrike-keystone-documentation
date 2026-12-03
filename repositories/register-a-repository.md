@@ -2,7 +2,7 @@
 description: "Bind a GitHub, GitLab, Azure DevOps, Bitbucket Cloud or generic Git repository to Keystone and scan it on the server, a scanner Node or in CI."
 tags: [Keystone, Repositories]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-02"
 ---
 
 # Register a repository
@@ -29,7 +29,7 @@ A repository binding gives a repository a stable project key, a provider identit
 
 Select the scan action on the binding row and confirm with **Start scan**. The Console shows the scan started for the project key, and the run appears in [Scans](../scans/README.md) with the trigger **Repository binding**.
 
-To scan in CI instead, follow **Local and CI scanner** on the same tab: the scanner analyzes the existing checkout with the same native engine, and the API credential stays outside the project file. Those runs show the trigger **CI / client**.
+To scan in CI instead, open **Local and CI scanner** on the same tab. It lists the published scanner packages (MSI and ZIP for Windows, deb, rpm and tar.gz for Linux) and the command that installs each one. An administrator publishes them under **System** > **Software** as component `cli`, SKU `keystone`. The scanner analyzes the existing checkout with the same native engine, and the API credential stays outside the project file. Those runs show the trigger **CI / client**.
 
 {% hint style="success" %}
 The **Browse** tab shows the repository's file tree with findings on their lines, and **Assess & Comply** > **Findings** > **Code** lists them.
