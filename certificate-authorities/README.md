@@ -1,48 +1,65 @@
 ---
-description: "Understand Certificate Authorities: the issuance authorities Keystone issues replacement certificates through, their kinds and credential references."
+description: "See the certificate authorities Keystone issues replacement certificates through, the kinds it supports, whether each one is enabled and when it was last tested."
 tags: [Keystone, Certificate Authorities]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Certificate Authorities
 
-Certificate Authorities lists the issuance authorities Keystone issues replacement certificates through, with their trust and credential references. The issuance credential is held by reference in the secret store, never stored inline.
+Certificate Authorities lists the authorities Keystone can have replacement certificates signed by, besides the Control Plane's own. Each one keeps its credential in the secret store, never in the authority's settings.
 
-In the Keystone navigation, select **Manage Lifecycle** > **Certificate Authorities** (`/console/keystone/certificate-authorities`).
+Open **Manage Lifecycle**, then **Certificate Authorities**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-certificate-authorities-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-certificate-authorities.png" alt="Certificate Authorities list with name, type, enabled state, status and actions"></picture><figcaption><p>Configured certificate authorities.</p></figcaption></figure>
+## Read the list
 
-## Authority kinds
+<figure><picture><source srcset="../.gitbook/assets/keystone-cas-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-cas.webp" alt="Certificate Authorities with the Type and Enabled filters, Add certificate authority and each authority with its type, whether it is enabled and its last test"></picture><figcaption><p>Certificate Authorities</p></figcaption></figure>
 
-| Kind | Name | How it issues |
-| --- | --- | --- |
-| `internal` | Control Plane CA | The built-in PolarStrike CA issues immediately, with no external system. For internal and private-PKI certificates. |
-| `vault-pki` | HashiCorp Vault PKI | Signs the CSR with a Vault PKI secrets engine role on a mount, authenticating with a Vault token. |
-| `ad-cs` | Microsoft AD CS | Enrolls against a certsrv Web Enrollment endpoint that permits HTTPS Basic authentication. |
-| `acme` | ACME (any ACME CA) | Orders and revokes with any RFC 8555 ACME v2 CA through DNS-01 or HTTP-01 challenges. |
+1. **Type** narrows the list to kinds of authority. See the table below.
+2. **Enabled**: **Enabled** authorities can sign new certificates; **Disabled** ones are kept but cannot.
+3. **Add certificate authority** registers a new one. See [Register a certificate authority](register-a-ca.md).
+4. **Status**: the result of the last test, and when it ran. **Not tested for this configuration** after the settings change.
 
-## What the view shows
-
-| Element | Content |
+| Type | Signs certificates through |
 | --- | --- |
-| Columns | **Name**, **Type**, **Enabled**, **Status**, **Actions** |
-| Filter | **Managed** or **External** |
-| Actions | **Add certificate authority**, **Test**, **Delete** |
+| **Managed CA** | The Control Plane's own authority, with no outside system. For internal services. |
+| **HashiCorp Vault PKI** | A role on a Vault PKI mount, signed in with a Vault token. |
+| **Microsoft AD CS** | The certsrv web enrollment page of an Active Directory certificate authority, with an enrollment account. |
+| **ACME** | Any ACME v2 certificate authority, proving each name through a DNS or HTTP challenge. |
 
-## Permissions
+## Open an authority
 
-| Action | Permission | Built-in roles that have it |
+<figure><picture><source srcset="../.gitbook/assets/keystone-ca-edit-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-ca-edit.webp" alt="A certificate authority open for editing with its fixed CA type, its Vault URL, mount and role, and More actions"></picture><figcaption><p>Edit certificate authority</p></figcaption></figure>
+
+Select an authority to open it.
+
+1. **CA type** cannot change once the authority exists. To sign through another kind, add a second authority.
+2. The connection settings of its kind, such as **PKI mount** and **PKI role** for Vault. Change one and select **Save changes**.
+3. **More actions**: **Test**, **Disable** or **Enable**, and **Delete**. See [Test, disable or delete an authority](register-a-ca.md#test-disable-or-delete-an-authority).
+
+Further down, **Vault token**, or the credential of its kind, is a reference to a secret. Leave it unset to keep the current one.
+
+Certificates already issued through an authority stay valid when it is disabled or deleted. Only new issuance through it stops.
+
+## Who can do what
+
+| To | You need |
+| --- | --- |
+| See certificate authorities | `keystone_assets:read` |
+| Add, change, test, enable, disable and delete them | `keystone_ca:manage` |
+
+Without `keystone_ca:manage`, an authority does not open from the list.
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| View authorities | `keystone_assets:read` (**Keystone Assets Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Add, update, test, remove | `keystone_ca:manage` (**Keystone Certificate Authorities Manage**) | `super_admin`, `realm_owner`, `security_admin` |
+| **No certificate authorities configured** | None is registered. Keystone can still issue through the Control Plane's own authority. | Add one if your services must trust another authority. |
+| **Status** reads **Error**, with a message under the name | The last test could not reach the authority or was refused. | Read the message, then check its address and credential. |
+| **The certificate authority configuration is malformed; refresh before editing.** | The authority's stored settings could not be read. | Refresh the page and open it again. |
 
-## Tasks
+## Next steps
 
 - [Register a certificate authority](register-a-ca.md)
-
-## Related
-
+- [Issue a replacement certificate](../certificate-lifecycle/issue-a-certificate.md)
 - [Certificate Lifecycle](../certificate-lifecycle/README.md)
-- [Settings](../settings/README.md)
-- [Secrets](/docs/platform)

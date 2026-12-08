@@ -1,58 +1,104 @@
 ---
-description: "Understand the Networks view: reachable hosts and services, their negotiated TLS and protocol cryptography, discovered domains, and network discovery profiles."
+description: "Browse the reachable services Keystone found, domain by domain and host by host, with the cryptography each endpoint really negotiates, and manage the network scan profiles that find them."
 tags: [Keystone, Networks, TLS]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Networks
 
-Networks shows the reachable services Keystone found and the cryptography they really negotiate. Keystone performs real TLS and protocol negotiation, including STARTTLS on mail, LDAP, database and messaging listeners, so the evidence reflects what a client would get. Network discovery profiles define which hosts, domains and ranges are probed.
+Networks shows the services Keystone reached on the network and the cryptography they really negotiate. Keystone talks to each service the way a client would, including the TLS upgrade of mail, directory, database and messaging protocols, so the evidence is what a client gets.
 
-In the Keystone navigation, select **Discover** > **Networks** (`/console/keystone/networks`). The old `/keystone/targets` route opens this view.
+Open **Discover**, then **Networks**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-networks-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-networks.png" alt="Networks inventory listing hosts with their network boundary, endpoints, active inventory and last observation"></picture><figcaption><p>Hosts discovered by the network scan.</p></figcaption></figure>
-
-## What the view shows
-
-| Tab | Content |
+| You want to | Read |
 | --- | --- |
-| **Inventory** | **Domains**, then hosts with **Host / address**, **Zone**, **Endpoints**, **Active inventory**, **Last observed**. Opening a host lists its endpoints: **Port**, **Service**, **Identification**, **Observed peer**, **Application authority**, **Inventory state**. |
-| **Scan Profiles** | **Network discovery profiles** with **Name**, **Engine**, **Type**, **Target**, **Ports**, **Status**; **New network profile**, **Import scan profile** |
+| See what was found, by domain | [Browse the inventory](#browse-the-inventory) |
+| See the hosts of one domain | [Open a domain](#open-a-domain) |
+| See the services of one host | [Read a host's endpoints](#read-a-hosts-endpoints) |
+| Read the evidence of one service | [Open an endpoint](#open-an-endpoint) |
+| Choose what is scanned | [Manage network scan profiles](#manage-network-scan-profiles) |
 
-### Network profile entries
+## Browse the inventory
 
-A network profile holds one or more entries; each is routed to a scanner independently, so a CIDR and a single host can sit in the same profile. Entry types are `host`, `domain`, `cidr` and `ip`, with optional **Ports** (for example `443, 8443`) and **TLS transport** (**Direct TLS** or a STARTTLS transport; an explicit transport requires exactly one port).
+<figure><picture><source srcset="../.gitbook/assets/keystone-networks-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-networks.webp" alt="The Networks inventory with the Inventory and Scan Profiles tabs, the Zone filter and the network domains with their hosts, endpoints, active inventory and last observation"></picture><figcaption><p>Networks</p></figcaption></figure>
 
-Options under **How it scans** include **Discover common subdomains**, **Enumerate authenticated DNSSEC NSEC names**, **Probe the domains named in discovered certificate SANs**, passive DNS providers (**SecurityTrails**, **VirusTotal**), **Require independent approval for each manual scan** and **Scheduled rescan** (**Cron**, **Timezone**, for example `0 3 * * *` in `UTC`).
+1. **Scan Profiles**: what to scan. See [Manage network scan profiles](#manage-network-scan-profiles). **Inventory**, open here, is what scans found, grouped by domain; hosts reached by address are grouped under **IP addresses**.
+2. **Zone** narrows the list to the network zones you pick.
+3. Select a domain to see its hosts. See [Open a domain](#open-a-domain).
+4. **Active inventory**: how many of the domain's endpoints the latest scans still see. **Endpoints** beside it counts every endpoint ever found.
 
-Opening a service's cryptography shows **Checks**: every rule that applied, and whether it was found, passed, or could not be told and what was missing. **Observed values** lists everything the scanner read, whatever the protocol.
+**Search network hosts** finds a host by its name or address.
 
-Every protocol the scanner identifies has rules for the protection it should have: cleartext listeners (Telnet, HTTP, WinRM, Redfish, NFS, message brokers, databases, SIP, log collectors, TFTP), mail, news, directory and XMPP servers without a TLS upgrade, VNC sign-ins, SMB encryption, IKEv1, OpenVPN, WireGuard, IPMI, RADIUS and time. Rules that grade network evidence include `transport.application_tls13_required` (Service negotiated TLS below its protocol minimum, `high`), `smtp.starttls_inside_tls`, `ldap.plain_sasl_without_tls`, `rdp.nla_optional` and `pqc.no_hybrid_group` (No hybrid post-quantum key exchange).
+## Open a domain
 
-## States and badges
+<figure><picture><source srcset="../.gitbook/assets/keystone-networks-hosts-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-networks-hosts.webp" alt="The hosts of one network domain with their zone, endpoints, active inventory and last observation, under the Domains path"></picture><figcaption><p>Hosts in a domain</p></figcaption></figure>
 
-| Message | Meaning |
+1. The path: **Domains**, then the domain. Select **Domains** to go back up.
+2. Select a host to see its endpoints. See [Read a host's endpoints](#read-a-hosts-endpoints).
+
+Each host shows its **Zone**, its **Endpoints**, how many of them are in the **Active inventory**, and when it was **Last observed**.
+
+## Read a host's endpoints
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-networks-endpoints-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-networks-endpoints.webp" alt="The endpoints of one host with their port, service, how the service was identified, the observed peer, the application authority and the inventory state"></picture><figcaption><p>Endpoints of a host</p></figcaption></figure>
+
+Each row is one service on the host.
+
+1. The path: **Domains**, the domain, then the host.
+2. **Service** narrows the endpoints to the protocols you pick, such as HTTPS, SMTP or LDAP.
+3. **Inventory state**: **Active**, **Gone** or **Historical evidence**. A gone endpoint keeps its evidence.
+4. Select an endpoint to open it. See [Open an endpoint](#open-an-endpoint).
+
+| Column | Shows |
 | --- | --- |
-| **No network profiles** | No profile exists yet. |
-| **This host is not in the inventory** | The host was removed, or the link belongs to another realm. |
-| **No endpoints** | The host has no visible endpoints any more. |
+| **Port** | The port the service answered on. |
+| **Service** | The protocol Keystone identified. |
+| **Identification** | How it was identified, such as by its handshake or its banner. |
+| **Observed peer** | The address that answered. |
+| **Application authority** | The name the service presented for itself, such as the name in its certificate. |
 
-## Permissions
+## Open an endpoint
 
-| Action | Permission | Built-in roles that have it |
+<figure><picture><source srcset="../.gitbook/assets/keystone-networks-endpoint-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-networks-endpoint.webp" alt="A network endpoint open in its sheet with its exploitability, the Overview, Cryptography and Findings tabs and why it scores as it does"></picture><figcaption><p>An endpoint</p></figcaption></figure>
+
+An endpoint opens as an IT asset: the service and everything it depends on.
+
+1. **Overview**, **Cryptography** and **Findings**: the score, the certificates, protocols and keys the service negotiated, and its findings.
+2. **Why this score**: the open findings that make up the exploitability score.
+
+See [IT Assets](../it-assets/README.md) for the whole sheet.
+
+## Manage network scan profiles
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-networks-profiles-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-networks-profiles.webp" alt="Network discovery profiles with Import profile JSON, New network profile, the Scan type and Status filters and each profile with its type, target, ports, schedule and status"></picture><figcaption><p>Network scan profiles</p></figcaption></figure>
+
+Select **Scan Profiles**. A network profile names the domains, hosts, addresses, ranges or Kubernetes clusters to scan, and when.
+
+1. **Import profile JSON** adds a profile exported from another Keystone.
+2. **New network profile** creates one. See [Create a scan profile](../scans/create-a-scan-profile.md).
+3. **Scan type**: the kind of target, such as **domain**, **host**, **ip**, **cidr** or **kubernetes**. **Status**, beside it, shows enabled or disabled profiles.
+4. Select a profile to open it, run it or change it. See [Run a scan](../scans/run-a-scan.md).
+
+## Who can do what
+
+| To | You need |
+| --- | --- |
+| See the inventory and the profiles | `keystone_assets:read` and `keystone_targets:read` |
+| Create, change, import and delete profiles | `keystone_targets:manage` |
+| Run a profile | `keystone_scans:execute` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| View the inventory | `keystone_assets:read` (**Keystone Assets Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Create and edit profiles | `keystone_targets:manage` (**Keystone Targets Manage**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
-| Run a profile | `keystone_scans:execute` (**Keystone Scans Execute**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
+| **No network observations** | No network scan has run yet. | Create a profile and run it. See [Run a scan](../scans/run-a-scan.md). |
+| **This domain has no hosts in the inventory** | Its hosts were removed, or the link belongs to another realm. | Select **Domains** and pick the domain again. |
+| **This host is not in the inventory** | The host was removed, or the link belongs to another realm. | Go back to the domain. |
+| **No endpoints** | The host has no endpoints the scans still see. | Check the profile that covers it still includes it. |
 
-## Tasks
+## Next steps
 
 - [Create a scan profile](../scans/create-a-scan-profile.md)
 - [Run a scan](../scans/run-a-scan.md)
-
-## Related
-
-- [Scans](../scans/README.md)
 - [IT Assets](../it-assets/README.md)
-- [Scanning Fabric](../scanning-fabric/README.md)

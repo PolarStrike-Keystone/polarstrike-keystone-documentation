@@ -1,61 +1,88 @@
 ---
-description: "Understand the Repositories view: source-level cryptographic findings in repository context, repository scan profiles, and repository bindings for server and CI scanning."
-tags: [Keystone, Repositories, Code]
+description: "Browse the cryptography in your source code repository by repository, down to the file and line, and follow each finding from the list into the code."
+tags: [Keystone, Repositories, Source code]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Repositories
 
-Repositories shows cryptography in source code: weak, hardcoded or non-post-quantum algorithms, key material and crypto API use, located in the file and line where they occur. Keystone's native source engine analyzes an HTTPS Git repository, an allowlisted local checkout, or a checkout in your CI pipeline.
+Repositories shows the cryptography in your source code: weak, hardcoded or not post-quantum algorithms, keys written into the code, and every cryptographic call, at the file and line where it is. Keystone reads a repository on the server, on a scanner Node, or in your own pipeline with the same analyzer.
 
-In the Keystone navigation, select **Discover** > **Repositories** (`/console/keystone/repositories`).
+Open **Discover**, then **Repositories**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-repositories-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repositories.png" alt="Repositories browser with the file tree, code view and the cryptographic findings of a scanned repository"></picture><figcaption><p>Source-level findings in repository context.</p></figcaption></figure>
-
-## What the view shows
-
-| Tab | Content |
+| You want to | Read |
 | --- | --- |
-| **Browse** | The repository file tree, the code view with findings marked on their lines, and the findings table |
-| **Scan Profiles** | **Repository scan profiles** for HTTPS Git repositories and allowlisted local checkouts, with **New repository profile** |
-| **Repository & CI** | **Repository bindings** (columns **Repository**, **Provider**, **Project key**, **Default branch**, **State**, **Updated**, **Actions**) and **Local and CI scanner**: its packages for Windows and Linux, how to install each, and how to run it |
+| Compare repositories | [Read the list](#read-the-list) |
+| Explore one repository | [Open a repository](#open-a-repository) |
+| List a repository's findings | [Read its findings](#read-its-findings) |
+| See a finding in its code | [See a finding in the code](#see-a-finding-in-the-code) |
+| Add a repository or scan it in a pipeline | [Register a repository](register-a-repository.md) |
 
-### Repository traversal policy
+## Read the list
 
-| Setting | Options |
+<figure><picture><source srcset="../.gitbook/assets/keystone-repositories-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repositories.webp" alt="Repositories on the Browse tab with the Scan Profiles and Repository and CI tabs and each repository with its address, worst severity, findings, cryptography in use, commit and last scan"></picture><figcaption><p>Repositories</p></figcaption></figure>
+
+**Browse** lists every repository that was scanned.
+
+1. **Scan Profiles**: the repositories scanned on a schedule or by hand. See [Create a scan profile](../scans/create-a-scan-profile.md).
+2. **Repository & CI**: registered repositories and the scanner for pipelines. See [Register a repository](register-a-repository.md).
+3. Select a repository to open it. See [Open a repository](#open-a-repository).
+4. **Worst severity**: the most severe of its findings.
+5. **Cryptography in use**: every algorithm and call the code uses, findings or not. **Findings** beside it counts only what a Posture Rule graded.
+
+**Commit** is the commit the last scan read, and **Last scan** when it ran.
+
+## Open a repository
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-repository-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repository.webp" alt="A repository with its findings by severity, commit, last scan and coverage, the file explorer, the Cryptography in use switch and the Code and Findings views"></picture><figcaption><p>A repository</p></figcaption></figure>
+
+At the top: its **Findings**, how many of each severity, the **Commit**, the **Last scan** and its **Coverage**.
+
+1. **Open repository** opens it at its host. **Scan profiles** beside it opens the profiles.
+2. **Coverage**: **Whole repository**, or **Partial** when the scan stopped at a limit or left files out.
+3. The file explorer. Select a folder or a file; **Go to file** finds one by its path.
+4. **Cryptography in use**: also show the uses that are not findings.
+5. **Code** and **Findings**: the code of the file, or the findings under the path you chose.
+
+## Read its findings
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-repository-findings-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repository-findings.webp" alt="The findings of a repository with the Severity, Finding, Algorithm and Language filters and each finding with its severity, algorithm, location and status"></picture><figcaption><p>Findings of a repository</p></figcaption></figure>
+
+Select **Findings**.
+
+1. **Severity** narrows the findings. **Finding**, beside it, narrows them to one kind.
+2. **Algorithm** narrows them to an algorithm, such as RSA or SHA-1. **Language** narrows them to a language.
+3. **Location**: the file and line.
+4. Select a finding to open its evidence beside the code. There, **More actions** offers **Show in code**, and the decisions of [Decide a finding](../findings/decide-a-finding.md).
+
+## See a finding in the code
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-repository-code-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repository-code.webp" alt="A source file of a repository open at the line of a finding, with the finding marked in the code"></picture><figcaption><p>A finding in the code</p></figcaption></figure>
+
+1. The explorer opens on the file. The code shows the finding on its line; select the mark to open the finding again.
+
+Keystone reads more than 90 languages and file types. See [Languages and analyzers](languages-and-analyzers.md).
+
+## Who can do what
+
+| To | You need |
 | --- | --- |
-| **Include paths**, **Exclude paths** | Exclusions take precedence; blank includes every eligible file |
-| **Dependency source** | Exclude and report scope, **Analyze with dependency provenance**, or **Reject when present** (`node_modules` and `vendor` are excluded by default) |
-| **Generated source** | Analyzed by default, so repository markers cannot hide cryptographic use |
-| **Git submodules**, **Git LFS pointers**, **Archives** | Reject, require materialized files, or exclude with coverage evidence |
-| **Respect repository .gitignore files** | On or off |
+| Browse repositories and their findings | `keystone_findings:read` |
+| Register repositories and change profiles | `keystone_targets:manage` |
+| Scan a repository | `keystone_scans:execute` |
+| Decide a finding | `keystone_findings:manage` |
 
-Budgets such as **Maximum files**, **Maximum total bytes**, **Maximum bytes per file**, **Maximum observations**, **Maximum depth** and **Maximum duration (ms)** bound each scan; a reached bound makes coverage partial rather than silently clean.
+## If something goes wrong
 
-## States and badges
-
-| Binding state | Meaning |
-| --- | --- |
-| **Active** | The repository can be scanned. Only an active binding can start a scan. |
-| **Access lost**, **Disconnected** | The credential or provider connection no longer works. |
-| **Renamed**, **Transferred**, **Archived**, **Deleted** | The provider reports a change to the repository. |
-
-## Permissions
-
-| Action | Permission | Built-in roles that have it |
+| You see | Why | What to do |
 | --- | --- | --- |
-| Browse code findings | `keystone_findings:read` (**Keystone Findings Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Register bindings and profiles | `keystone_targets:manage` (**Keystone Targets Manage**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
-| Start a repository scan | `keystone_scans:execute` (**Keystone Scans Execute**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
+| **This path is not in the latest scan** | The file moved, or no longer uses cryptography. | Choose a file from the explorer. |
+| **No findings here** | Nothing was graded under this path. | Turn on **Cryptography in use** to see every use. |
+| **Coverage** reads **Partial** | The scan reached a limit or left files out. | Open the last run in [Scans](../scans/README.md) and read **What it could not read**. |
 
-## Tasks
+## Next steps
 
 - [Register a repository](register-a-repository.md)
-- [Create a scan profile](../scans/create-a-scan-profile.md)
-
-## Related
-
+- [Languages and analyzers](languages-and-analyzers.md)
 - [Findings](../findings/README.md)
-- [Settings](../settings/README.md)
-- [Scans](../scans/README.md)

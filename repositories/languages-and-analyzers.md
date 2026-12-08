@@ -2,7 +2,7 @@
 description: "The languages and file types Keystone reads in source code, what it reads in each, and where its analyzer runs."
 tags: [Keystone, Repositories, Findings]
 publishedAt: "2026-12-02"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Languages and analyzers
@@ -18,6 +18,15 @@ Keystone reads source code with its native source analyzer. The same analyzer ru
 | **Local and CI scanner** | A checkout scanned where it is, on a developer's machine or in a pipeline |
 
 A Node's analyzer is ready once the Node runs a published Keystone engine. Its version is the Node's.
+
+## Find findings by language
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-repository-languages-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repository-languages.webp" alt="The Language filter of a repository's findings open with the languages its findings are in"></picture><figcaption><p>Findings by language</p></figcaption></figure>
+
+Open a repository from **Repositories**, select **Findings**, then **Language**.
+
+1. **Search language** finds a language in a long list.
+2. The languages the findings under the chosen path are in. Clear one to hide its findings; **Show all** brings them back.
 
 ## What is read in each kind of file
 
@@ -228,7 +237,8 @@ Keystone reads 92 languages and file types.
 | Binary key, certificate, and keystore material | `.der`, `.p12`, `.pfx`, `.jks`, `.jceks`, `.bcfks`, `.keystore`, `.truststore` | Keys and certificates in the file |
 | PEM / certificate and key material | `.pem`, `.key`, `.crt`, `.cer`, `.cert`, `.csr`, `.pub`, `.asc` | Keys and certificates in the file |
 
-## Related
+## Next steps
 
+- [Repositories](README.md)
 - [Register a repository](register-a-repository.md)
 - [Findings](../findings/README.md)

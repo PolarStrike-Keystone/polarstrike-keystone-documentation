@@ -2,7 +2,7 @@
 description: "What Keystone's scanners collect: source code, live handshakes, network services, filesystems, Kubernetes, databases, cloud KMS and secret managers, and how each connects."
 tags: [Keystone, Scanning Fabric]
 publishedAt: "2026-12-02"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Scanner capabilities
@@ -23,65 +23,73 @@ A collector that stops at a limit, is denied or times out reports partial covera
 
 ## Databases
 
-A database scan connects over the database's own protocol to the addresses a scan profile allows. It verifies TLS, and reads metadata with the credentials the profile names.
+A database scan connects over the database's own protocol to the addresses a scan profile allows. It verifies TLS, and reads metadata with the credential the profile names. For a managed cloud database, the connection itself carries no credential: the provider's API is read with the profile's cloud credential instead.
 
-| Database | Default port | Connection | Sign-in | Encryption at rest |
-| --- | --- | --- | --- | --- |
-| Postgres | 5432 | Postgres SSL request | SCRAM/password over verified TLS | Partial |
-| Timescaledb | 5432 | Postgres SSL request | strict TimescaleDB extension identity over PostgreSQL SCRAM/password and verified TLS | Partial |
-| Aurora postgres | 5432 | Postgres SSL request | database transport is credential-free; AWS SigV4 credentials are consumed only by the managed_database RDS control-plane collector | Delegated |
-| Alloydb | 5432 | Postgres SSL request | database transport is credential-free; Google bearer credentials are consumed only by the managed_database AlloyDB control-plane collector | Delegated |
-| Cockroachdb | 26257 | Postgres SSL request | PostgreSQL-compatible authentication over verified TLS with bounded cluster metadata reads | Partial |
-| Yugabytedb | 5433 | Postgres SSL request | strict YugabyteDB YSQL authentication over verified TLS with UUID and placement-aware yb_servers() topology discovery | Partial |
-| Redshift | 5439 | Postgres SSL request | database transport is credential-free; AWS SigV4 credentials are consumed only by the managed_database Redshift control-plane collector | Delegated |
-| Mysql | 3306 | Mysql client SSL or confirmed direct TLS | password over verified TLS | Supported |
-| Mariadb | 3306 | Mysql client SSL or confirmed direct TLS | password over verified TLS | Supported |
-| Aurora mysql | 3306 | Mysql client SSL or confirmed direct TLS | database transport is credential-free; AWS SigV4 credentials are consumed only by the managed_database RDS control-plane collector | Delegated |
-| Tidb | 4000 | Mysql client SSL or confirmed direct TLS | MySQL-compatible authentication over verified TLS with CLUSTER_CONFIG reads | Partial |
-| Mssql | 1433 | TDS prelogin or confirmed tds8 direct TLS | SQL authentication over certificate-verified TLS; a matched, reconfirmed TDS 8.0 discovery handoff selects TLS before PRELOGIN | Supported |
-| Db2 | 50001 | Direct TLS | database authentication over verified TLS using one isolated IBM CLI data source | Supported |
-| Oracle | 2484 | Direct TLS tcps | OCI wallet and DN matching over TCPS, with TCP restricted to the approved peer by the Keystone Oracle worker | Supported |
-| Mongodb | 27017 | Direct TLS | SCRAM or MONGODB-X509 over verified TLS with a pinned TCP peer and the profile server identity | Partial |
-| Cassandra | 9042 | Direct TLS | CQL AUTH_SUCCESS on one pinned physical TLS connection; retained chain/cipher/group/OCSP, exact IP/port and authenticator class, stable initial/final system.local identity | Partial |
-| Scylladb | 9042 | Direct TLS | CQL AUTH_SUCCESS on one pinned physical TLS connection; retained chain/cipher/group/OCSP, exact IP/port and authenticator class, stable initial/final system.local and observed Scylla host-ID checks | Partial |
-| Informix | 9089 | Direct TLS | ODBC onsocssl and the executor conssl.cfg trust store, with TCP confined to the approved profile endpoint | Partial |
-| Redis | 6379 | Direct TLS | ACL/password authentication over verified TLS | Delegated |
-| Valkey | 6379 | Direct TLS | ACL/password authentication over verified TLS | Delegated |
-| Clickhouse | 9440 | Direct TLS native plus verified HTTPS management | Basic or certificate-mapped HTTPS login, with a native challenge observed on the same server; direct profiles may identify a client-certificate-required native TLS listener after strict server verification | Partial |
-| Elasticsearch | 9200 | Direct TLS HTTPS | strict Elasticsearch root identity with Basic, Bearer, Elasticsearch API-key, or mTLS authentication over certificate-verified, address-pinned HTTPS | Partial |
-| Opensearch | 9200 | Direct TLS HTTPS | strict OpenSearch distribution identity with Basic, Bearer, or mTLS authentication over certificate-verified, address-pinned HTTPS | Partial |
-| Neo4j | 7687 | Direct TLS bolt plus verified HTTPS management | Basic or Bearer on a certificate-verified HTTPS session that advertises the profile Bolt endpoint and confirms the current principal | Partial |
-| Influxdb | 8086 | Direct TLS HTTPS | InfluxDB 3 Bearer or InfluxDB 2 Token authentication over certificate-verified, address-pinned HTTPS | Partial |
-| Snowflake | 443 | Direct TLS HTTPS | database transport is credential-free; Snowflake bearer credentials are consumed only by the managed_database SQL API metadata collector | Delegated |
-| Couchbase | 11207 | Direct TLS data service plus verified HTTPS management | HTTP Basic or mTLS on frozen endpoints with certificate, cluster UUID, account and advertised KV port checks; direct profiles support strict client-identity native TLS discovery before KV HELLO | Partial |
-| Databricks | 443 | Direct TLS HTTPS thrift | SQL transport is credential-free; Databricks bearer credentials are consumed only by the managed_database Account API collector | Delegated |
-| Trino | 8443 | Direct TLS HTTPS | Basic, Bearer, or mTLS authentication over verified HTTPS with an explicit Trino protocol user | Partial |
-| Bigquery | 443 | Direct TLS HTTPS API | database transport is credential-free; Google bearer credentials are consumed only by the managed_database BigQuery API collector | Delegated |
-| Dynamodb | 443 | Direct TLS HTTPS API | database transport is credential-free; AWS SigV4 credentials are consumed only by the managed_database DynamoDB control-plane collector | Delegated |
-| Cosmosdb | 443 | Direct TLS HTTPS gateway | database transport is credential-free; Azure bearer credentials are consumed only by the managed_database Resource Provider collector | Delegated |
-| Generic | 443 | Direct TLS | transport-only; no database credential is consumed | Unsupported |
+| Database | Default port | Connection | Encryption at rest |
+| --- | --- | --- | --- |
+| PostgreSQL | 5432 | PostgreSQL SSL request | Partial |
+| TimescaleDB | 5432 | PostgreSQL SSL request | Partial |
+| Aurora PostgreSQL | 5432 | PostgreSQL SSL request | Delegated |
+| AlloyDB | 5432 | PostgreSQL SSL request | Delegated |
+| CockroachDB | 26257 | PostgreSQL SSL request | Partial |
+| YugabyteDB | 5433 | PostgreSQL SSL request | Partial |
+| Redshift | 5439 | PostgreSQL SSL request | Delegated |
+| MySQL | 3306 | MySQL client SSL, or direct TLS | Supported |
+| MariaDB | 3306 | MySQL client SSL, or direct TLS | Supported |
+| Aurora MySQL | 3306 | MySQL client SSL, or direct TLS | Delegated |
+| TiDB | 4000 | MySQL client SSL, or direct TLS | Partial |
+| Microsoft SQL Server | 1433 | TDS prelogin, or TDS 8.0 direct TLS | Supported |
+| IBM Db2 | 50001 | Direct TLS | Supported |
+| Oracle Database | 2484 | Direct TLS over TCPS | Supported |
+| MongoDB | 27017 | Direct TLS | Partial |
+| Apache Cassandra | 9042 | Direct TLS | Partial |
+| ScyllaDB | 9042 | Direct TLS | Partial |
+| IBM Informix | 9089 | Direct TLS | Partial |
+| Redis | 6379 | Direct TLS | Delegated |
+| Valkey | 6379 | Direct TLS | Delegated |
+| ClickHouse | 9440 | Direct TLS, and HTTPS for management | Partial |
+| Elasticsearch | 9200 | HTTPS | Partial |
+| OpenSearch | 9200 | HTTPS | Partial |
+| Neo4j | 7687 | Direct TLS, and HTTPS for management | Partial |
+| InfluxDB | 8086 | HTTPS | Partial |
+| Snowflake | 443 | HTTPS | Delegated |
+| Couchbase | 11207 | Direct TLS, and HTTPS for management | Partial |
+| Databricks | 443 | HTTPS | Delegated |
+| Trino | 8443 | HTTPS | Partial |
+| BigQuery | 443 | HTTPS | Delegated |
+| DynamoDB | 443 | HTTPS | Delegated |
+| Cosmos DB | 443 | HTTPS | Delegated |
+| Generic | 443 | Direct TLS, with no sign-in | Unsupported |
+
+| Encryption at rest | Means |
+| --- | --- |
+| **Supported** | The scan reads whether storage is encrypted, and how much of it. |
+| **Partial** | The scan reads some of it; the rest is reported as not collected. |
+| **Delegated** | The provider holds it; a managed database profile reads it from the provider. |
+| **Unsupported** | Only the connection is assessed. |
 
 ## Cloud KMS
 
-| Provider | What is read | Discovery | Automatic rotation |
-| --- | --- | --- | --- |
-| AWS | one configured AWS region; keys, aliases, key metadata, and applicable rotation status | Supported | Partial |
-| Azure | one configured Azure Key Vault; logical keys, their current material and every listed historical version, protection metadata, enabled state and logical-key rotation policy | Supported | Partial |
-| GCP | one configured GCP project; the selected location or every location enumerated through locations.list; key rings, logical keys and every listed key version with exact parent and current-primary identities | Supported | Partial |
+| Provider | What is read | Automatic rotation |
+| --- | --- | --- |
+| AWS | One region: keys, aliases, key metadata and rotation status where it applies | Partial |
+| Azure | One Key Vault: keys, their current and earlier versions, protection, enabled state and rotation policy | Partial |
+| Google Cloud | One project, in one location or every location: key rings, keys and every key version | Partial |
 
 ## Secret managers
 
-Secret managers are read for their metadata only: mounts, names, versions and rotation settings.
+Secret managers are read for their metadata only: mounts, names, versions and rotation settings. Every connection verifies the certificate, stays on the approved addresses and refuses redirects and proxies.
 
-| Provider | What is read | How it connects |
-| --- | --- | --- |
-| Hashicorp vault | visible secrets-engine mounts plus bounded KV v1 names and KV v2 metadata/version history under admitted roots | certificate-verified TLS with frozen approved addresses; redirects, proxies, referrers, and cross-origin pagination are rejected |
-| Openbao | Vault-compatible visible mounts plus bounded KV v1 names and KV v2 metadata/version history under admitted roots | certificate-verified TLS with frozen approved addresses; redirects, proxies, referrers, and cross-origin pagination are rejected |
-| AWS secrets manager | one AWS region through ListSecrets, DescribeSecret, and ListSecretVersionIds | certificate-verified TLS with frozen approved addresses; redirects, proxies, referrers, and cross-origin pagination are rejected |
-| Azure key vault | one Key Vault through list-secrets and list-secret-versions metadata routes | certificate-verified TLS with frozen approved addresses; redirects, proxies, referrers, and cross-origin pagination are rejected |
-| GCP secret manager | one project through secrets.list and versions.list metadata routes | certificate-verified TLS with frozen approved addresses; redirects, proxies, referrers, and cross-origin pagination are rejected |
+| Provider | What is read |
+| --- | --- |
+| HashiCorp Vault | Visible secrets engines, and the names, metadata and versions under the roots you allow |
+| OpenBao | The same as HashiCorp Vault |
+| AWS Secrets Manager | One region: secrets, their descriptions and versions |
+| Azure Key Vault | One Key Vault: secrets and their versions |
+| Google Secret Manager | One project: secrets and their versions |
 
-## Related
+## Next steps
 
 - [Scanning Fabric](README.md)
 - [Configure scanner Nodes](configure-scanner-nodes.md)
+- [Databases](../databases/README.md)

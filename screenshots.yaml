@@ -1,108 +1,1902 @@
-# Screenshots for the Keystone documentation space, captured from the seeded stack (Keystone
-# targets scanned by the Node scanner role) by scripts/docs/capture_docs_screenshots.py.
-# Each entry also produces the -dark.png twin.
-- file: keystone-cryptographic-posture.png
+# Screenshots for the Keystone documentation space, captured from the local stack by
+# scripts/docs/capture_docs_screenshots.py. Each entry also produces its -dark twin.
+#
+# The stack scans public test services, so its inventory names real organizations and their
+# domains. Every entry swaps those names for reserved example names (RFC 2606) with the `replace`
+# list defined once below and reused by alias. Text drawn inside a chart canvas is not swapped:
+# entries whose charts would show such names answer the chart's API call from a mock instead.
+
+# Overview (cryptographic-posture/README.md)
+- file: keystone-overview.webp
   route: /console/keystone
-  wait_for: text=Posture score
-  alt: Keystone Overview with the posture score, quantum readiness, open findings by severity and the cryptographic inventory by kind
-  caption: The posture dashboard after the first network scans.
-- file: keystone-certificate-posture.png
-  route: /console/keystone/certificate-posture
-  wait_for: text=Certificate validity
-  alt: Certificate posture with certificate validity and certificates by time to expiry, issuing authority and signature algorithm
-  caption: Certificate posture for the discovered certificates.
-- file: keystone-compliance-posture.png
+  wait_for: "text=Posture score"
+  replace: &names
+    - ["hh-pgsql-public.ebi.ac.uk", "pgsql.research.example"]
+    - ["ensembldb.ensembl.org", "mysql.genome.example"]
+    - ["ebi.ac.uk", "research.example"]
+    - ["ensembl.org", "genome.example"]
+    - ["RNAcentral", "Research"]
+    - ["Ensembl", "Genome"]
+    - ["cloudflareresearch.com", "research.example.net"]
+    - ["cloudflare-quic.com", "quic.example.net"]
+    - ["cloudflare-dns.com", "dns.example.net"]
+    - ["cloudflare.com", "example.net"]
+    - ["Cloudflare", "Example"]
+    - ["dns.adguard-dns.com", "dns.example.org"]
+    - ["adguard-dns.com", "dns.example.org"]
+    - ["AdGuard", "Example"]
+    - ["stun.l.google.com", "stun.example.com"]
+    - ["dns.google", "dns.example.com"]
+    - ["gmail.com", "mail.example.com"]
+    - ["google.com", "example.com"]
+    - ["Gmail", "Mail"]
+    - ["Google Trust Services", "Example Trust Services"]
+    - ["Google STUN", "Example STUN"]
+    - ["Google Public DNS", "Example Public DNS"]
+    - ["badssl.com", "test.example.com"]
+    - ["demo.nats.io", "nats.example.net"]
+    - ["nats.io", "nats.example.net"]
+    - ["test.mosquitto.org", "mqtt.example.net"]
+    - ["mosquitto.org", "mqtt.example.net"]
+    - ["Eclipse Mosquitto", "MQTT"]
+    - ["Mosquitto", "MQTT"]
+    - ["roger@atchoo.org", "pki@example.com"]
+    - ["atchoo.org", "example.com"]
+    - ["sip.linphone.org", "sip.example.org"]
+    - ["linphone.org", "sip.example.org"]
+    - ["Linphone", "Example"]
+    - ["news.eternal-september.org", "news.example.org"]
+    - ["eternal-september.org", "news.example.org"]
+    - ["Eternal September", "Example"]
+    - ["db.debian.org", "directory.example.org"]
+    - ["debian.org", "directory.example.org"]
+    - ["Debian LDAP directory", "Example LDAP directory"]
+    - ["ldap.forumsys.com", "ldap.example.net"]
+    - ["forumsys.com", "ldap.example.net"]
+    - ["Forum Systems", "Example"]
+    - ["telehack.com", "telnet.example.net"]
+    - ["Telehack", "Telnet demo"]
+    - ["test.rebex.net", "files.example.net"]
+    - ["rebex.net", "files.example.net"]
+    - ["Rebex", "Example"]
+    - ["github.com", "code.example.org"]
+    - ["GitHub SSH", "Code host SSH"]
+    - ["briansmith", "maintainer"]
+    - ["jedisct1", "maintainer"]
+    - ["pop3.mailbox.org", "pop3.mail.example.org"]
+    - ["imap.mailbox.org", "imap.mail.example.org"]
+    - ["mailbox.org", "mail.example.org"]
+    - ["smtp.office365.com", "smtp.example.net"]
+    - ["office365.com", "example.net"]
+    - ["Microsoft 365", "Example"]
+    - ["conversations.im", "chat.example.net"]
+    - ["jabber.org", "xmpp.example.org"]
+    - ["www.python.org", "www.example.org"]
+    - ["python.org", "example.org"]
+    - ["www.mit.edu", "www.college.example"]
+    - ["mit.edu", "college.example"]
+    - ["www.cam.ac.uk", "www.campus.example"]
+    - ["cam.ac.uk", "campus.example"]
+    - ["www.ox.ac.uk", "www.academy.example"]
+    - ["ox.ac.uk", "academy.example"]
+    - ["www.bbc.co.uk", "www.news.example"]
+    - ["bbc.co.uk", "news.example"]
+    - ["www.si.edu", "www.museum.example"]
+    - ["si.edu", "museum.example"]
+    - ["ju.edu.jo", "university.example"]
+    - ["www.loc.gov", "www.library.example"]
+    - ["loc.gov", "library.example"]
+    - ["www.rfc-editor.org", "www.standards.example"]
+    - ["rfc-editor.org", "standards.example"]
+    - ["DigiCert", "Example Trust"]
+    - ["Sectigo", "Example CA"]
+    - ["SSL.com", "Example PKI"]
+    - ["SSL Corp", "Example PKI"]
+    - ["Let's Encrypt", "Example ACME"]
+    - ["Internet Security Research Group", "Example Research Group"]
+    - ["GlobalSign", "Example Sign"]
+    - ["Entrust", "Example Root"]
+    - ["ISRG", "Example"]
+    - ["GTS", "Example"]
+    - ["www.amazon.com", "www.store.example"]
+    - ["amazon.com", "store.example"]
+    - ["Amazon RSA", "Example Cloud RSA"]
+    - ["Amazon ECDSA", "Example Cloud ECDSA"]
+    - ["Amazon Root CA", "Example Cloud Root CA"]
+    - ["www.apple.com", "www.devices.example"]
+    - ["apple.com", "devices.example"]
+    - ["Apple Public", "Example Public"]
+    - ["Apple Inc.", "Example Inc."]
+    - ["RapidSSL TLS", "Example TLS"]
+    - ["RapidSSL", "Example TLS"]
+    - ["Thawte", "Example TLS"]
+    - ["GeoTrust", "Example TLS"]
+    - ["Starfield", "Example Root"]
+    - ["Go Daddy", "Example Root"]
+    - ["GoDaddy", "Example Root"]
+    - ["USERTrust", "Example Root"]
+    - ["Comodo", "Example CA"]
+    - ["IdenTrust", "Example Root"]
+    - ["104.154.89.105", "198.51.100.105"]
+    - ["87.236.232.118", "203.0.113.118"]
+    - ["http://127.0.0.1:8090", "https://cp.example.com"]
+    - ["192.168.100.18", "192.0.2.18"]
+    - ["Local stack | Platform TLS listeners", "Data center | Platform TLS listeners"]
+    - ["1.1.1.1", "203.0.113.11"]
+    - ["1.0.0.1", "203.0.113.12"]
+    - ["8.8.8.8", "203.0.113.8"]
+    - ["8.8.4.4", "203.0.113.9"]
+  callouts:
+    - {target: "role=button[name='Export']", side: bottom}
+    - {target: "[data-slot=metric-row]", side: top}
+    - {target: ":text-is('/100') >> nth=0", side: right}
+    - {target: ":text-is('/100') >> nth=1", side: right}
+    - {target: 'main >> role=link[name="Findings"s] >> nth=0', side: left}
+    - {target: 'main >> role=link[name="Inventory"s]', side: left}
+    - {target: 'main >> role=link[name="Findings"s] >> nth=1', side: left}
+  alt: "The Keystone Overview with Export, the row of figures, the posture score, quantum readiness, open findings by severity, inventory by kind and the most exploitable objects"
+  caption: "Overview"
+- file: keystone-overview-heatmap.webp
+  route: /console/keystone
+  wait_for: "text=Posture score"
+  steps:
+    - scroll: "role=heading[name='Risk heatmap']"
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Networks']", side: bottom}
+    - {target: "table tbody tr >> nth=0", side: bottom}
+    - {target: "role=heading[name='Posture and quantum readiness scores over time']", side: bottom}
+    - {target: "role=link[name='Exposed assets']", side: bottom}
+  alt: "The Risk heatmap with its Networks, Databases and Repositories tabs, the score trend and TLS endpoints by key exchange"
+  caption: "Risk heatmap and trends"
+- file: keystone-overview-trends.webp
+  route: /console/keystone
+  wait_for: "text=Posture score"
+  steps:
+    - scroll: "role=heading[name='IT assets by exploitability (count)']"
+  replace: *names
+  callouts:
+    - {target: "role=link[name='IT assets']", side: left}
+    - {target: "role=link[name='Certificates']", side: left}
+    - {target: "role=heading[name='TLS endpoints by negotiated protocol (count)']", side: bottom}
+    - {target: "role=heading[name='Top 8 posture rules by open findings (count)']", side: bottom}
+  alt: "The lower Overview panels: IT assets by exploitability, certificates by time to expiry, negotiated protocols, public keys, the top posture rules and cryptographic libraries"
+  caption: "Distributions"
+
+# Compliance posture (compliance-posture/README.md)
+- file: keystone-compliance.webp
   route: /console/keystone/compliance
-  wait_for: role=heading[name='Compliance posture']
-  alt: Compliance posture with assessment scores by framework and requirement status
-  caption: Assessment scores by framework.
-- file: keystone-networks.png
-  route: /console/keystone/networks
-  wait_for: role=heading[name='Networks']
-  alt: Networks inventory listing hosts with their network boundary, endpoints, active inventory and last observation
-  caption: Hosts discovered by the network scan.
-- file: keystone-kubernetes-clusters.png
-  route: /console/keystone/clusters
-  wait_for: text=Register cluster
-  alt: Kubernetes Clusters list with connection, placement, discovery, namespaces, control plane and last evidence
-  caption: Registered Kubernetes clusters.
-- file: keystone-databases.png
-  route: /console/keystone/databases
-  wait_for: role=heading[name='Databases']
-  alt: Databases inventory with database endpoints and their transport and at-rest posture
-  caption: Database transport and at-rest posture.
-- file: keystone-repositories.png
-  route: /console/keystone/repositories
-  wait_for: role=heading[name='Repositories']
-  alt: Repositories browser with the file tree, code view and the cryptographic findings of a scanned repository
-  caption: Source-level findings in repository context.
-- file: keystone-filesystem.png
-  route: /console/keystone/filesystem
-  wait_for: role=heading[name='Hosts & Filesystems']
-  alt: Hosts and Filesystems inventory of keys, certificates and configuration found at rest
-  caption: Cryptographic material found at rest.
-- file: keystone-cloud-kms.png
-  route: /console/keystone/cloud-kms
-  wait_for: role=heading[name='Cloud KMS']
-  alt: Cloud KMS key inventory with keys, rotation state and policy posture
-  caption: Cloud key inventory.
-- file: keystone-secret-managers.png
-  route: /console/keystone/secret-managers
-  wait_for: role=heading[name='Secret Managers']
-  alt: Secret Managers metadata inventory with secrets, versions, rotation and deletion posture
-  caption: Metadata-only secret inventory.
-- file: keystone-scans.png
-  route: /console/keystone/scans
-  wait_for: role=heading[name='Scans']
-  alt: Scan runs list with profile, scan type, status, job outcomes, trigger and timing
-  caption: Scan runs across every surface.
-- file: keystone-imports.png
-  route: /console/keystone/imports
-  wait_for: role=heading[name='Imports']
-  alt: Imported sources with name, kind, imported object count, last import and actions
-  caption: Imported CBOM sources.
-- file: keystone-it-assets.png
-  route: /console/keystone/it-assets
-  wait_for: role=heading[name='IT Assets']
-  alt: IT Assets table with asset type, business impact, exposure and exploitability
-  caption: IT assets found by the network scans.
-- file: keystone-crypto-assets.png
-  route: /console/keystone/assets
-  wait_for: role=heading[name='Crypto Assets']
-  alt: Crypto Assets table with asset, type, state, first seen and last seen
-  caption: Certificates, keys, protocols and endpoints in the inventory.
-- file: keystone-findings.png
-  route: /console/keystone/findings
-  wait_for: role=heading[name='Findings']
-  alt: Findings queue with finding, rule, posture, severity, status, post-quantum flag, proposed fix and last seen
-  caption: The findings queue after the first scans.
-- file: keystone-posture-rules.png
-  route: /console/keystone/rules
-  wait_for: role=heading[name='Posture Rules']
-  alt: Posture rules list with rule name, key, category, severity, quantum flag, enabled state and default
-  caption: The protected posture rulepack.
-- file: keystone-reports.png
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Frameworks']", side: bottom}
+    - {target: "role=heading[name='Requirements by framework (count)']", side: top}
+    - {target: "role=button[name=/^Source/]", side: top}
+    - {target: "role=button[name='Audit evidence']", side: top}
+    - {target: "role=button[name='New framework']", side: top}
+    - {target: "table tbody tr >> nth=0 >> a", side: right}
+  alt: "Compliance posture on the Frameworks tab with the requirement chart, the Source, Category and Status filters, Audit evidence, New framework and the framework table"
+  caption: "Compliance posture"
+- file: keystone-compliance-framework.webp
+  route: /console/keystone/compliance
+  wait_for: "table tbody tr"
+  steps:
+    - wait_ms: 21000
+    - click: "table tbody tr >> nth=0 >> a"
+    - wait_for: "role=button[name='Assessment scopes']"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "main >> :text-is('Not satisfied') >> nth=0", side: right}
+    - {target: "main >> :text-is('Evaluated') >> xpath=ancestor::*[.//*[normalize-space(text())='Authority']][1]", side: bottom}
+    - {target: "role=button[name='Assessment scopes']", side: right}
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=columnheader[name=/^Evidence/]", side: left}
+  alt: "A compliance framework page with its status, authority, evaluation time, requirement counts, the assessment score, the Requirements, Sources and Assessment scopes list and the requirement table"
+  caption: "A framework"
+- file: keystone-compliance-audit-evidence.webp
+  route: /console/keystone/compliance
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='Audit evidence']"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> :text-is('Everything on record when it is left open.')"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Period')", side: left}
+    - {target: "role=dialog >> :text-is('Signature')", side: left}
+    - {target: "role=dialog >> role=button[name='Export evidence']", side: top}
+  alt: "The Export audit evidence sheet with the From and To dates, the Signature policy list and the Export evidence button"
+  caption: "Export audit evidence"
+- file: keystone-compliance-new-framework.webp
+  route: /console/keystone/compliance
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='New framework']"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> :text-is('How the standard identifies itself in the compliance list.')"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Framework')", side: left}
+    - {target: "role=dialog >> :text-is('Authoritative sources')", side: left}
+    - {target: "role=dialog >> role=button[name='Add source'] >> nth=0", side: left}
+    - {target: "role=dialog >> role=button[name='Create framework']", side: top}
+  alt: "The New compliance framework sheet with Name, Authority, Category and Description, the Authoritative sources section and Create framework"
+  caption: "A new framework"
+- file: keystone-compliance-post-quantum.webp
+  route: /console/keystone/compliance
+  wait_for: "table tbody tr"
+  steps:
+    - wait_ms: 21000
+    - click: "role=tab[name='Post-quantum']"
+    - wait_for: "text=Hybrid group negotiated"
+  replace: *names
+  callouts:
+    - {target: "role=navigation[name='Post-quantum']", side: bottom}
+    - {target: "table tbody tr >> nth=2 >> td >> nth=0", side: left}
+  alt: "The Post-quantum tab with the Evidence, CNSA 2.0 and Federal civilian PQC migration list and the evidence table"
+  caption: "Post-quantum evidence"
+- file: keystone-compliance-residency.webp
+  route: /console/keystone/compliance
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=tab[name='Evidence residency']"
+    - wait_for: "role=table[name='Where evidence is collected'] >> tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=link[name='Open scanner zones']", side: left}
+    - {target: "role=table[name='Where evidence is collected'] >> role=columnheader >> nth=0", side: bottom}
+    - {target: "role=table[name='Where evidence is collected'] >> role=columnheader >> nth=3", side: bottom}
+  alt: "The Evidence residency tab with the zones that have no region, Open scanner zones and each scanner zone with its region, kind and networks"
+  caption: "Evidence residency"
+
+# Reports (reports/README.md, reports/generate-a-report.md)
+- file: keystone-reports-runs.webp
   route: /console/keystone/reports
-  wait_for: text=Report generation & history
-  alt: Reports view with the post-quantum migration graph and report generation history
-  caption: Migration graph and report history.
-- file: keystone-certificate-lifecycle.png
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/reports/runs?*"
+      file: .capture/keystone-report-runs.json
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Schedules']", side: right}
+    - {target: "role=button[name=/^Report:/]", side: top}
+    - {target: "role=button[name='Generate report']", side: bottom}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+    - {target: "role=button[name='Export']", side: left}
+  alt: "Report runs with the Report, Status and Trigger filters, Generate report and the run history"
+  caption: "Report runs"
+- file: keystone-reports-generate.webp
+  route: /console/keystone/reports
+  wait_for: "role=button[name='Generate report']"
+  mocks:
+    - match: "**/api/v1/keystone/reports/runs?*"
+      file: .capture/keystone-report-runs.json
+  steps:
+    - click: "role=button[name='Generate report'] >> nth=0"
+    - wait_for: "role=dialog"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=combobox", side: bottom}
+    - {target: "role=dialog >> role=button[name='Generate report']", side: top}
+  alt: "The Generate report sheet with the Report list and the Generate report button"
+  caption: "Generate a report"
+- file: keystone-reports-schedules.webp
+  route: /console/keystone/reports?tab=schedules
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/reports/schedules"
+      file: .capture/keystone-report-schedules.json
+  replace: *names
+  callouts:
+    - {target: "role=button[name='Schedule a report']", side: bottom}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=1", side: bottom}
+    - {target: "table tbody tr >> nth=2 >> td >> nth=2", side: left}
+  alt: "Report schedules listing each report with when it runs and its state, and Schedule a report"
+  caption: "Schedules"
+- file: keystone-reports-schedule-sheet.webp
+  route: /console/keystone/reports?tab=schedules
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/reports/schedules"
+      file: .capture/keystone-report-schedules.json
+  steps:
+    - click: "table tbody tr:has-text('Posture')"
+    - wait_for: "role=dialog"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Contains')", side: left}
+    - {target: "role=dialog >> :text-is('When')", side: left}
+    - {target: "role=dialog >> :text-is('Next runs')", side: left}
+    - {target: "role=dialog >> :text-is('State')", side: left}
+    - {target: "role=dialog >> role=button[name='Save schedule']", side: top}
+  alt: "The Edit schedule sheet with the report and what it contains, How often, Day and Time (UTC), the runs in words, the next runs, the Enabled switch and Save schedule"
+  caption: "A report schedule"
+- file: keystone-report-document.webp
+  route: /console/keystone/reports
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/reports/runs?*"
+      file: .capture/keystone-report-runs.json
+    - match: "**/api/v1/keystone/reports/runs/5b0e2f8a-3c41-4d7e-9a12-7f3e8c1d2a01"
+      file: .capture/keystone-report-run-posture.json
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> [data-slot='sheet-facts']", side: right}
+    - {target: "role=dialog >> role=button[name='Export']", side: top}
+  alt: "A posture report run open in its sheet, with when it was requested, its trigger, Export and the report's scores and charts"
+  caption: "A report"
+- file: keystone-export-menu.webp
+  route: /console/keystone/reports
+  wait_for: "role=button[name='Generate report']"
+  mocks:
+    - match: "**/api/v1/keystone/reports/runs?*"
+      file: .capture/keystone-report-runs.json
+  steps:
+    - click: "role=button[name='Export']"
+    - wait_for: "role=menu"
+  replace: *names
+  callouts:
+    - {target: "role=menuitem[name=/^PDF/]", side: left}
+    - {target: "role=menuitem[name=/^CycloneDX 1.7 CBOM/]", side: left}
+    - {target: "role=menuitem[name=/^Code findings/]", side: left}
+    - {target: "role=menuitem[name=/^Posture report/]", side: left}
+  alt: "The Export menu with PDF, the CycloneDX 1.7 and 1.6 CBOMs, code findings as SARIF, findings and the cryptographic inventory as CSV, and the posture report and migration plan as JSON"
+  caption: "Export"
+- file: keystone-navigation.webp
+  route: /console/keystone/networks
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='Discover, switch solution']"
+    - wait_for: "role=menu"
+  replace: *names
+  callouts:
+    - {target: "role=menu", side: right}
+    - {target: "nav[aria-label='Discover sections']", side: bottom}
+  alt: "The Keystone section menu open, listing Overview, Discover, Inventory, Assess & Comply, Manage Lifecycle, Infrastructure and Settings, beside the pages of the Discover section"
+  caption: "Keystone's sections"
+
+# Certificate posture (certificate-posture/README.md)
+- file: keystone-certificate-posture.webp
+  route: /console/keystone/certificate-posture
+  wait_for: "text=Renewal queue"
+  mocks:
+    - match: "**/api/v1/keystone/analytics"
+      file: .capture/keystone-analytics.json
+  replace: *names
+  callouts:
+    - {target: ":text-is('/100')", side: right}
+    - {target: "role=link[name='Certificate Lifecycle']", side: left}
+    - {target: "role=link[name='Renewals']", side: bottom}
+    - {target: "role=link[name='Authorities']", side: bottom}
+  alt: "Certificate posture with the certificate validity score, the renewal queue, and certificates by time to expiry and by issuing authority"
+  caption: "Certificate posture"
+- file: keystone-certificate-posture-keys.webp
+  route: /console/keystone/certificate-posture
+  wait_for: "text=Renewal queue"
+  mocks:
+    - match: "**/api/v1/keystone/analytics"
+      file: .capture/keystone-analytics.json
+  steps:
+    - scroll: "role=heading[name='Certificates by signature algorithm (count)']"
+  replace: *names
+  callouts:
+    - {target: "role=heading[name='Certificates by signature algorithm (count)']", side: bottom}
+    - {target: "role=button[name=/^Publicly issued/]", side: top}
+    - {target: "role=heading[name='Public keys by algorithm (count)']", side: bottom}
+  alt: "Certificates by signature algorithm and by trust origin, and public keys by algorithm"
+  caption: "Algorithms and trust"
+
+# Post-quantum migration (post-quantum-migration/README.md)
+- file: keystone-pq-migration.webp
+  route: /console/keystone/post-quantum-migration
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/reports/migration-plan"
+      file: .capture/keystone-migration-plan.json
+  replace: *names
+  callouts:
+    - {target: "role=button[name='Export']", side: left}
+    - {target: "role=region[name='Migration objects by next stage (count)'] >> [data-testid='panel-title-slot']", side: bottom}
+    - {target: "role=region[name='Migration objects by kind (count)'] >> [data-testid='panel-title-slot']", side: bottom}
+    - {target: "role=region[name='Migration objects by severity (count)'] >> [data-testid='panel-title-slot']", side: bottom}
+    - {target: "role=region[name='Migration objects by planning horizon (count)'] >> [data-testid='panel-title-slot']", side: top}
+    - {target: "role=region[name='Shared boundaries'] >> [data-testid='panel-title-slot']", side: top}
+  alt: "The Post-quantum migration page with migration objects by next stage, kind, severity and planning horizon, and the shared boundaries"
+  caption: "Post-quantum migration"
+- file: keystone-pq-migration-order.webp
+  route: /console/keystone/post-quantum-migration
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/reports/migration-plan"
+      file: .capture/keystone-migration-plan.json
+  steps:
+    - scroll: "role=heading[name='Shared boundaries']"
+  replace: *names
+  callouts:
+    - {target: "role=button[name=/^Next stage/]", side: top}
+    - {target: "role=button[name=/^Migration object/]", side: top}
+    - {target: "role=button[name=/^Severity:/]", side: top}
+    - {target: "role=button[name='Planning assumptions']", side: top}
+    - {target: "table tbody tr >> nth=0 >> a", side: right}
+  alt: "The Migration order table with the Next stage, Migration object and Severity filters, Planning assumptions and one row per migration object"
+  caption: "Migration order"
+
+# Networks (networks/README.md)
+- file: keystone-networks-hosts.webp
+  route: /console/keystone/networks
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=link[name='*.badssl.com']"
+    - wait_for: "role=navigation[name='Network inventory path']"
+    - wait_for: "table tbody tr >> nth=0 >> a"
+  replace: *names
+  callouts:
+    - {target: "role=navigation[name='Network inventory path']", side: right}
+    - {target: "table tbody tr >> nth=0 >> a", side: top}
+  alt: "The hosts of one network domain with their zone, endpoints, active inventory and last observation, under the Domains path"
+  caption: "Hosts in a domain"
+- file: keystone-networks-endpoints.webp
+  route: /console/keystone/networks
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=link[name='*.badssl.com']"
+    - wait_for: "table tbody tr >> nth=0 >> a"
+    - click: "table tbody tr >> nth=0 >> a"
+    - wait_for: "role=button[name=/^Inventory state/]"
+  replace: *names
+  callouts:
+    - {target: "role=navigation[name='Network inventory path']", side: right}
+    - {target: "role=button[name=/^Service/]", side: bottom}
+    - {target: "role=button[name=/^Inventory state/]", side: bottom}
+    - {target: "table tbody tr >> nth=1 >> td >> nth=0", side: top}
+  alt: "The endpoints of one host with their port, service, how the service was identified, the observed peer, the application authority and the inventory state"
+  caption: "Endpoints of a host"
+- file: keystone-networks-endpoint.webp
+  route: /console/keystone/networks
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=link[name='*.badssl.com']"
+    - wait_for: "table tbody tr >> nth=0 >> a"
+    - click: "table tbody tr >> nth=0 >> a"
+    - wait_for: "role=button[name=/^Inventory state/]"
+    - click: "table tbody tr:has-text('TLS handshake') >> nth=0 >> td >> nth=0"
+    - wait_for: "role=dialog >> :text-is('Why this score')"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=tab[name=/^Findings/]", side: right}
+    - {target: "role=dialog >> :text-is('Why this score')", side: left}
+  alt: "A network endpoint open in its sheet with its exploitability, the Overview, Cryptography and Findings tabs and why it scores as it does"
+  caption: "An endpoint"
+- file: keystone-networks-profiles.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=button[name='Import profile JSON']", side: top}
+    - {target: "role=button[name='New network profile']", side: top}
+    - {target: "role=button[name=/^Scan type/]", side: top}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+  alt: "Network discovery profiles with Import profile JSON, New network profile, the Scan type and Status filters and each profile with its type, target, ports, schedule and status"
+  caption: "Network scan profiles"
+- file: keystone-network-profile-detail.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr:has-text('3des.badssl.com') >> td >> nth=0"
+    - wait_for: "role=dialog >> :text-is('Manual scans')"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=button[name='Run']", side: top}
+    - {target: "role=dialog >> role=button[name='More actions']", side: right}
+    - {target: "role=dialog >> dt:text-is('Schedule') >> xpath=..", side: bottom}
+    - {target: "role=dialog >> dt:text-is('Manual scans') >> xpath=..", side: bottom}
+    - {target: "role=dialog >> role=table[name='Targets of this profile']", side: left}
+  alt: "A network scan profile open in its sheet with Run, More actions, its status, schedule and approval setting, and the targets it scans"
+  caption: "A scan profile"
+- file: keystone-network-profile-new.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='New network profile']"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> :text-is('What it is called.')"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Profile')", side: left}
+    - {target: "role=dialog >> :text-is('Targets')", side: left}
+    - {target: "role=dialog >> role=combobox >> nth=0", side: left}
+    - {target: "role=dialog >> label:has-text('Ports (blank = 443)')", side: left}
+  alt: "The New network profile sheet with the profile name and the targets to scan, each with its type and ports"
+  caption: "A new network profile"
+- file: keystone-network-profile-how.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: "table tbody tr"
+  steps:
+    - click: "role=button[name='New network profile']"
+    - wait_for: "role=dialog"
+    - hover: "role=dialog >> label:has-text('Discover common subdomains')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('How it scans')", side: left}
+    - {target: "role=dialog >> label:has-text('Connect timeout (ms)')", side: left}
+    - {target: "role=dialog >> label:has-text('Discover common subdomains')", side: left}
+  alt: "How a new network profile scans, over the scanner's own policy: timeouts and how domains are discovered"
+  caption: "How it scans"
+- file: keystone-network-profile-when.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/targets?*"
+      file: .capture/keystone-network-profiles-handoff.json
+  steps:
+    - click: "role=button[name='New network profile']"
+    - wait_for: "role=dialog"
+    - hover: "role=dialog >> label:has-text('A second person approves each scan somebody starts')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('When it scans')", side: left}
+    - {target: "role=dialog >> label:has-text('Runs')", side: left}
+    - {target: "role=dialog >> label:has-text('A second person approves each scan somebody starts')", side: left}
+    - {target: "role=dialog >> role=button[name='Create profile']", side: top}
+  alt: "When a new network profile scans: by itself on a schedule or only when started, whether a second person approves each scan, and Create profile"
+  caption: "When it scans"
+- file: keystone-networks.webp
+  route: /console/keystone/networks
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Scan Profiles']", side: right}
+    - {target: "role=button[name=/^Zone/]", side: left}
+    - {target: "table tbody tr >> nth=1 >> a >> nth=0", side: top}
+    - {target: "role=button[name='Active inventory']", side: top}
+  alt: "The Networks inventory with the Inventory and Scan Profiles tabs, the Zone filter and the network domains with their hosts, endpoints, active inventory and last observation"
+  caption: "Networks"
+
+# Findings (findings/*.md)
+- file: keystone-findings.webp
+  route: /console/keystone/findings
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Hosts & Filesystems']", side: right}
+    - {target: "role=button[name=/^Severity/]", side: top}
+    - {target: "role=button[name=/^Post-quantum/]", side: top}
+    - {target: "role=button[name=/^Surface/]", side: top}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=1", side: top}
+  alt: "The Findings queue on the Cryptographic tab with the search box, the Severity, Status, Post-quantum and Surface filters and one row per finding"
+  caption: "Findings"
+- file: keystone-findings-bulk.webp
+  route: /console/keystone/findings
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> role=checkbox"
+    - click: "table tbody tr >> nth=1 >> role=checkbox"
+  replace: *names
+  callouts:
+    - {target: ":text-is('2 selected:')", side: bottom}
+    - {target: "role=button[name='Accept risk']", side: bottom}
+    - {target: "role=button[name='Suppress']", side: bottom}
+    - {target: "role=button[name='Request verification']", side: bottom}
+  alt: "Two findings selected in the queue, with Accept risk, Suppress and Request verification for both"
+  caption: "Decide several findings"
+- file: keystone-finding-sheet.webp
+  route: /console/keystone/findings
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Why this was raised')", side: left}
+    - {target: "role=dialog >> :text-is('How to fix it')", side: left}
+    - {target: "role=dialog >> role=button[name='More actions']", side: right}
+    - {target: "role=dialog >> role=button[name='Create ticket']", side: top}
+  alt: "A finding open in its sheet with its severity, decision, concern and last seen, why it was raised, how to fix it, More actions and Create ticket"
+  caption: "A finding"
+- file: keystone-finding-actions.webp
+  route: /console/keystone/findings
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> role=button[name='More actions']"
+    - wait_for: "role=menu"
+  replace: *names
+  callouts:
+    - {target: "role=menuitem[name='Accept risk']", side: right}
+    - {target: "role=menuitem[name='Suppress']", side: left}
+    - {target: "role=menuitem[name='Request verification']", side: right}
+    - {target: "role=menuitem[name=/^Open crypto asset/]", side: left}
+  alt: "The More actions menu of a finding with Copy finding ID, Accept risk, Suppress, Request verification and Open crypto asset"
+  caption: "More actions"
+- file: keystone-finding-accept.webp
+  route: /console/keystone/findings
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> role=button[name='More actions']"
+    - click: "role=menuitem[name='Accept risk']"
+    - wait_for: "role=dialog >> :text-is('Accept this risk')"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Reason']", side: left}
+    - {target: "role=dialog >> role=button[name='Accept risk']", side: bottom}
+  alt: "The Accept this risk dialog with the finding, the Reason field and the Accept risk button"
+  caption: "Accept a risk"
+- file: keystone-finding-suppress.webp
+  route: /console/keystone/findings
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> role=checkbox"
+    - click: "table tbody tr >> nth=1 >> role=checkbox"
+    - click: "role=button[name='Suppress']"
+    - wait_for: "role=dialog"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=combobox", side: left}
+    - {target: "role=dialog >> role=textbox[name='Reason']", side: left}
+    - {target: "role=dialog >> role=button[name='Suppress']", side: bottom}
+  alt: "The Suppress until dialog for two findings with Return to the queue after, the Reason field and the Suppress button"
+  caption: "Suppress findings"
+- file: keystone-finding-verify.webp
+  route: /console/keystone/findings
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> role=button[name='More actions']"
+    - click: "role=menuitem[name='Request verification']"
+    - wait_for: "role=dialog >> role=button[name='Await verification']"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=textbox[name='Reason']", side: left}
+    - {target: "role=dialog >> role=button[name='Await verification']", side: bottom}
+  alt: "The Request verification dialog with the finding, the Reason field and the Await verification button"
+  caption: "Request verification"
+- file: keystone-finding-ticket.webp
+  route: /console/keystone/findings
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/integrations/installed*"
+      file: .capture/keystone-ticketing-connector.json
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> role=button[name='Create ticket']"
+    - wait_for: "role=dialog >> :text-is('Ticketing system')"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=combobox", side: left}
+    - {target: "role=dialog >> role=textbox", side: left}
+    - {target: "role=dialog >> role=button[name='Create ticket']", side: bottom}
+  alt: "The Create ticket dialog with the finding, the Ticketing system list, the optional note and the Create ticket button"
+  caption: "Create a ticket"
+- file: keystone-findings-code.webp
+  route: /console/keystone/findings?tab=code
+  wait_for: "table tbody tr"
+  steps:
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=columnheader[name=/^File/]", side: top}
+    - {target: "role=columnheader[name=/^Repository/]", side: top}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=0 >> :text-is('Private key committed to source')", side: top}
+  alt: "The Code tab of Findings with each weakness found in source code with its file, repository, severity and when it was found"
+  caption: "Code findings"
+- file: keystone-findings-filesystem.webp
+  route: /console/keystone/findings?tab=filesystem
+  wait_for: "role=table[name='Host and filesystem findings'] >> tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/filesystem-findings?*"
+      file: .capture/keystone-filesystem-findings.json
+  steps:
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=columnheader[name=/^File/]", side: top}
+    - {target: "role=columnheader[name=/^Host/]", side: top}
+    - {target: "role=table[name='Host and filesystem findings'] >> tbody tr >> nth=0 >> td >> nth=0 >> :text-is('Unencrypted private key at rest')", side: top}
+  alt: "The Hosts & Filesystems tab of Findings with each finding on a host with its file, host, severity and when it was found"
+  caption: "Host findings"
+
+# Scans (scans/*.md)
+- file: keystone-scans.webp
+  route: /console/keystone/scans
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Webhooks']", side: right}
+    - {target: "role=button[name=/^Run status/]", side: top}
+    - {target: "role=button[name=/^Scan type/]", side: top}
+    - {target: "role=button[name=/^Trigger/]", side: top}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+  alt: "Scan runs with the Webhooks tab, the search box, the Run status, Scan type and Trigger filters and one row per scan"
+  caption: "Scans"
+- file: keystone-scan-run.webp
+  route: /console/keystone/scans
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: ":text-is('Jobs completed')"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=button[name='Run record']", side: bottom}
+    - {target: "main >> dt:text-is('Jobs completed') + dd", side: right}
+    - {target: "main >> dt:text-is('Duration') + dd", side: right}
+  alt: "A scan run page with Run record and the run's status, scan types, jobs completed, trigger, start and duration"
+  caption: "A scan run"
+- file: keystone-scan-run-jobs.webp
+  route: /console/keystone/scans
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: ":text-is('Jobs completed')"
+    - wait_for: "table tbody tr >> nth=0 >> td >> nth=0"
+    - scroll: ":text-is('Every target and its outcome')"
+    - wait_ms: 1200
+  replace: *names
+  callouts:
+    - {target: "role=searchbox[name='Search scan jobs by target, job ID or diagnostic']", side: top}
+    - {target: "role=button[name=/^Work type/]", side: top}
+    - {target: "role=button[name=/^Outcome/]", side: top}
+    - {target: "role=columnheader[name=/^What it could not read/]", side: left}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=0", side: top}
+  alt: "The jobs of a scan run with the search box, the Work type and Outcome filters and each job with its target, work type, outcome and what it could not read"
+  caption: "Jobs of a run"
+- file: keystone-scan-job.webp
+  route: /console/keystone/scans
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: ":text-is('Jobs completed')"
+    - wait_for: "table tbody tr >> nth=0 >> td >> nth=0"
+    - click: "table tbody tr >> nth=1 >> td >> nth=0"
+    - wait_for: "role=dialog >> role=tab[name='Coverage']"
+    - wait_ms: 1200
+    - hover: "role=dialog >> :text-is('Attempts')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=tab[name='Coverage']", side: right}
+    - {target: "role=dialog >> :text-is('Execution record')", side: left}
+    - {target: "role=dialog >> :text-is('Executor')", side: left}
+    - {target: "role=dialog >> :text-is('Attempts')", side: left}
+  alt: "A scan job open in its sheet with the Execution and diagnostics and Coverage tabs and its execution record with the scanner that ran it and its attempts"
+  caption: "A scan job"
+- file: keystone-scan-job-coverage.webp
+  route: /console/keystone/scans
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: ":text-is('Jobs completed')"
+    - wait_for: "table tbody tr >> nth=0 >> td >> nth=0"
+    - click: "table tbody tr >> nth=1 >> td >> nth=0"
+    - wait_for: "role=dialog >> role=tab[name='Coverage']"
+    - click: "role=dialog >> role=tab[name='Coverage']"
+    - wait_ms: 1200
+  replace: *names
+  alt: "The Coverage tab of a scan job with what the job reported it read"
+  caption: "Coverage of a job"
+- file: keystone-scan-run-record.webp
+  route: /console/keystone/scans
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: ":text-is('Jobs completed')"
+    - click: "role=button[name='Run record']"
+    - wait_for: "role=dialog >> :text-is('Reported run counters')"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Identity')", side: left}
+    - {target: "role=dialog >> :text-is('Timestamps')", side: left}
+    - {target: "role=dialog >> :text-is('Reported run counters')", side: left}
+  alt: "The run record of a scan with its identity, its timestamps and the counters the run reported"
+  caption: "Run record"
+
+- file: keystone-scan-approval-callout.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: ":text-is('A protected scan is waiting for approval')"
+  mocks:
+    - match: "**/api/v1/keystone/targets?*"
+      file: .capture/keystone-targets-protected.json
+    - match: "**/api/v1/keystone/scan-approvals?*"
+      file: .capture/keystone-scan-approvals.json
+  steps:
+    - wait_for: "table tbody tr"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: ":text-is('A protected scan is waiting for approval')", side: right}
+    - {target: "role=button[name='Review']", side: left}
+  alt: "The network scan profiles with the notice that a protected scan is waiting for approval and its Review button"
+  caption: "A protected scan waiting"
+- file: keystone-scan-approvals.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: ":text-is('A protected scan is waiting for approval')"
+  mocks:
+    - match: "**/api/v1/keystone/targets?*"
+      file: .capture/keystone-targets-protected.json
+    - match: "**/api/v1/keystone/scan-approvals?*"
+      file: .capture/keystone-scan-approvals.json
+  steps:
+    - click: "role=button[name='Review']"
+    - wait_for: "role=dialog >> table tbody tr"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=button[name='Request approval']", side: top}
+    - {target: "role=dialog >> role=button[name=/^State/]", side: top}
+    - {target: "role=dialog >> table tbody tr >> nth=0 >> td >> nth=0", side: left}
+  alt: "The Protected scan approvals sheet with Request approval and each approval with its profile, state, reason and the time it must be used before"
+  caption: "Protected scan approvals"
+- file: keystone-scan-approval-decide.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: ":text-is('A protected scan is waiting for approval')"
+  mocks:
+    - match: "**/api/v1/keystone/targets?*"
+      file: .capture/keystone-targets-protected.json
+    - match: "**/api/v1/keystone/scan-approvals?*"
+      file: .capture/keystone-scan-approvals.json
+  steps:
+    - click: "role=button[name='Review']"
+    - wait_for: "role=dialog >> table tbody tr"
+    - click: "role=dialog >> table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: "role=menuitem[name='Reject']"
+    - wait_ms: 600
+  replace: *names
+  callouts:
+    - {target: "role=menuitem >> nth=0", side: left}
+    - {target: "role=menuitem[name='Reject']", side: left}
+  alt: "The menu of a pending protected scan approval with Approve and Reject"
+  caption: "Decide an approval"
+- file: keystone-scan-approval-request.webp
+  route: /console/keystone/networks?tab=profiles
+  wait_for: ":text-is('A protected scan is waiting for approval')"
+  mocks:
+    - match: "**/api/v1/keystone/targets?*"
+      file: .capture/keystone-targets-protected.json
+    - match: "**/api/v1/keystone/scan-approvals?*"
+      file: .capture/keystone-scan-approvals.json
+  steps:
+    - click: "role=button[name='Review']"
+    - wait_for: "role=dialog >> table tbody tr"
+    - click: "role=dialog >> role=button[name='Request approval']"
+    - wait_for: "role=dialog[name='Request a protected scan']"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog[name='Request a protected scan'] >> role=combobox", side: left}
+    - {target: "role=dialog[name='Request a protected scan'] >> label:has-text('Operational reason')", side: left}
+    - {target: "role=dialog[name='Request a protected scan'] >> label:has-text('Use before')", side: left}
+  alt: "The Request a protected scan dialog with the profile, the operational reason and the time the approval must be used before"
+  caption: "Request a protected scan"
+
+# Inventory (it-assets/README.md, crypto-assets/README.md)
+- file: keystone-it-assets.webp
+  route: /console/keystone/it-assets
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=button[name=/^Exploitability/]", side: top}
+    - {target: "role=button[name=/^Business impact/]", side: top}
+    - {target: "role=button[name=/^Exposure/]", side: top}
+    - {target: "role=button[name='Export CSV']", side: top}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=1", side: bottom}
+  alt: "IT Assets with the Exploitability, Business impact and Exposure filters and each IT asset with its type, business impact, exposure and exploitability"
+  caption: "IT Assets"
+- file: keystone-it-asset-sheet.webp
+  route: /console/keystone/it-assets
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog"
+    - wait_ms: 2000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=tab[name=/^Findings/]", side: right}
+    - {target: "role=dialog >> :text-is('Why this score')", side: left}
+    - {target: "role=dialog >> :text-is('Weighted base')", side: left}
+    - {target: "role=dialog >> :text-is('Score')", side: left}
+  alt: "An IT asset open in its sheet with its type, state, exploitability and when it was seen, the Overview, Cryptography and Findings tabs, and why it scores as it does"
+  caption: "An IT asset"
+- file: keystone-it-asset-context.webp
+  route: /console/keystone/it-assets
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=1"
+    - wait_for: "role=dialog >> role=combobox[name='Business impact']"
+    - scroll: "role=dialog >> :text-is('Business context') >> nth=1"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=combobox[name='Business impact']", side: right}
+    - {target: "role=dialog >> role=combobox[name='Exposure']", side: right}
+    - {target: "role=dialog >> role=spinbutton[name='Protected-data lifetime in days']", side: top}
+  alt: "The Business context of an IT asset with its business impact, its exposure and how long the data it protects must stay confidential"
+  caption: "Business context"
+- file: keystone-crypto-assets.webp
+  route: /console/keystone/assets
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=searchbox", side: top}
+    - {target: "role=button[name=/^Type/]", side: top}
+    - {target: "role=button[name=/^State/]", side: top}
+    - {target: "role=button[name=/^Certificate status/]", side: top}
+    - {target: "table tbody tr >> nth=2 >> td >> nth=0", side: right}
+  alt: "Crypto Assets with the search box, the Type, State and Certificate status filters and each asset with its type, state and when it was first and last seen"
+  caption: "Crypto Assets"
+- file: keystone-crypto-asset-sheet.webp
+  route: /console/keystone/assets?type=certificate
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=2 >> td >> nth=0"
+    - wait_for: "role=dialog >> role=tab[name=/^Protection reach/]"
+    - wait_ms: 2000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> [data-slot='sheet-facts']", side: left}
+    - {target: "role=dialog >> role=tab[name=/^Protection reach/]", side: right}
+    - {target: "role=dialog >> [data-slot=section-list]", side: left}
+    - {target: "role=dialog >> role=button[name='More actions']", side: top}
+  alt: "A certificate open in its sheet with its facts, the Cryptography, Checks, Findings and Protection reach tabs, the list of evidence sections and More actions"
+  caption: "A crypto asset"
+- file: keystone-crypto-asset-checks.webp
+  route: /console/keystone/assets?type=certificate
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=2 >> td >> nth=0"
+    - wait_for: "role=dialog >> role=tab[name='Checks']"
+    - click: "role=dialog >> role=tab[name='Checks']"
+    - wait_for: "role=dialog >> role=table[name='Checks'] >> tbody tr"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=button[name=/^Result/]", side: top}
+    - {target: "role=dialog >> role=button[name=/^Area/]", side: top}
+    - {target: "role=dialog >> role=table[name='Checks'] >> tbody tr >> nth=0 >> td >> nth=1", side: left}
+  alt: "The Checks tab of a crypto asset with the Result, Severity and Area filters and every rule the object was checked against with its result"
+  caption: "Checks"
+- file: keystone-crypto-asset-reach.webp
+  route: /console/keystone/assets?type=certificate
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=2 >> td >> nth=0"
+    - wait_for: "role=dialog >> role=tab[name=/^Protection reach/]"
+    - click: "role=dialog >> role=tab[name=/^Protection reach/]"
+    - wait_for: "role=dialog >> :text-is('Protected assets')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Protected assets') >> xpath=ancestor::*[.//*[normalize-space(text())='Highest exploitability']][1]", side: left}
+    - {target: "role=dialog >> role=table[name='Protected IT assets']", side: left}
+  alt: "The Protection reach tab of a certificate with how many IT assets it protects, their internet exposure, the highest exploitability and the protected IT assets"
+  caption: "Protection reach"
+- file: keystone-it-asset-crypto.webp
+  route: /console/keystone/it-assets
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr:has-text('google.com:443') >> td >> nth=1"
+    - wait_for: "role=dialog >> role=tab[name=/^Cryptography/]"
+    - click: "role=dialog >> role=tab[name=/^Cryptography/]"
+    - wait_ms: 5000
+    - wait_for: "role=dialog >> role=navigation[name='Cryptography'] >> role=button[name='Certificates']"
+    - click: "role=dialog >> role=navigation[name='Cryptography'] >> role=button[name='Certificates']"
+    - wait_for: "role=dialog >> role=table[name='Observed certificates'] >> tbody tr"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=navigation[name='Cryptography']", side: left}
+    - {target: "role=dialog >> role=table[name='Observed certificates'] >> tbody tr >> nth=0", side: bottom}
+  alt: "The Cryptography tab of an IT asset with its endpoint evidence, certificates and other cryptographic objects"
+  caption: "An IT asset's cryptography"
+
+# Posture Rules (posture-rules/README.md)
+- file: keystone-rules.webp
+  route: /console/keystone/rules
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: ":text-is('Re-evaluations')", side: right}
+    - {target: "role=button[name=/^Category/]", side: top}
+    - {target: "role=button[name=/^State/]", side: top}
+    - {target: "role=button[name='Rule release']", side: top}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+  alt: "Posture Rules with the Rules, Custom rules, Exceptions and Re-evaluations views, the Category and State filters, Rule release and each rule with its key, category, severity and whether it grades"
+  caption: "Posture Rules"
+- file: keystone-rule-detail.webp
+  route: /console/keystone/rules/proto.tls10
+  wait_for: "role=heading[name='Definition']"
+  steps:
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "[data-slot='section-menu']", side: bottom}
+    - {target: ":text-is('Severity set by')", side: top}
+    - {target: "role=table[name=/^Raised when/]", side: left}
+    - {target: ":text-is('Exact expression')", side: left}
+  alt: "A posture rule page with its sections, the rule's status, category, what it selects and its severity, the conditions it is raised on and the exact expression"
+  caption: "A posture rule"
+- file: keystone-rule-detail-findings.webp
+  route: /console/keystone/rules/proto.tls10
+  wait_for: "role=heading[name='Definition']"
+  steps:
+    - scroll: "role=heading[name='Findings by status']"
+    - wait_ms: 2000
+  replace: *names
+  callouts:
+    - {target: "role=heading[name='Findings by status']", side: left}
+    - {target: "role=heading[name='Governance contract']", side: left}
+  alt: "The findings of a posture rule by status, and its governance contract with the evidence it needs and its sources"
+  caption: "Findings and governance"
+- file: keystone-rule-new-version.webp
+  route: /console/keystone/rules
+  wait_for: "table tbody tr"
+  steps:
+    - click: ":text-is('Custom rules')"
+    - click: "role=button[name='Add version']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Pack')", side: left}
+    - {target: "role=dialog >> :text-is('Rule 1')", side: left}
+    - {target: "role=dialog >> :text-is('Looks at')", side: left}
+    - {target: "role=dialog >> :text-is('Found in')", side: left}
+    - {target: "role=dialog >> role=button[name='Validate and stage']", side: top}
+  alt: "The New rule pack version sheet with the pack's name, version and key, and the first rule with its name, key, severity, what it looks at and where it is found"
+  caption: "A new rule pack version"
+- file: keystone-rule-exception.webp
+  route: /console/keystone/rules
+  wait_for: "table tbody tr"
+  steps:
+    - click: ":text-is('Exceptions')"
+    - click: "role=button[name='Add exception']"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Rule key')", side: left}
+    - {target: "role=dialog >> :text-is('Domain')", side: left}
+    - {target: "role=dialog >> :text-is('Expires')", side: right}
+    - {target: "role=dialog >> :text-is('Subject or trailing-* prefix')", side: left}
+    - {target: "role=dialog >> :text-is('Audit reason')", side: left}
+    - {target: "role=dialog >> role=button[name='Approve exception']", side: top}
+  alt: "The Approve scoped exception dialog with the rule key, domain, expiry, subject, audit reason and Approve exception"
+  caption: "A scoped exception"
+- file: keystone-clm.webp
   route: /console/keystone/clm
-  wait_for: role=heading[name='Cryptographic Lifecycle']
-  alt: Cryptographic Lifecycle with renewal candidates and issued certificates
-  caption: Renewal candidates and issued certificates.
-- file: keystone-certificate-authorities.png
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: ":text-is('Operations')", side: right}
+    - {target: "role=button[name=/^Reason/]", side: top}
+    - {target: "role=button[name=/^Key algorithm/]", side: top}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=0", side: bottom}
+  alt: "Certificate Lifecycle on Renewal candidates, with the Reason and Key algorithm filters and each certificate to replace with its key, signature and expiry"
+  caption: "Renewal candidates"
+- file: keystone-clm-issued.webp
+  route: /console/keystone/clm
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/clm/requests?*"
+      file: .capture/keystone-clm-requests.json
+  steps:
+    - click: ":text-is('Issued certificates')"
+    - wait_for: "role=button[name='Record deployment']"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=button[name='Request certificate']", side: top}
+    - {target: "role=button[name=/^Status/]", side: top}
+    - {target: "role=columnheader[name=/^Key custody/]", side: top}
+    - {target: "role=columnheader[name=/^Deployment proof/]", side: top}
+  alt: "Issued certificates with Request certificate, the Status and Key algorithm filters and each certificate Keystone issued with its status, key custody, serial and validity"
+  caption: "Issued certificates"
+- file: keystone-clm-record-deployment.webp
+  route: /console/keystone/clm
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/clm/requests?*"
+      file: .capture/keystone-clm-requests.json
+  steps:
+    - click: ":text-is('Issued certificates')"
+    - wait_for: "role=button[name='Record deployment']"
+    - click: "role=button[name='Record deployment']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Open scan workspace')", side: left}
+    - {target: "role=dialog >> label:has-text('Deployment completed at')", side: left}
+    - {target: "role=dialog >> label:has-text('Change or delivery reference')", side: right}
+    - {target: "role=dialog >> label:has-text('Audit reason')", side: left}
+    - {target: "role=dialog >> role=button[name='Preview deployment']", side: top}
+  alt: "The Record certificate deployment dialog with the scan workspace link, when the deployment completed, its change reference, the audit reason and Preview deployment"
+  caption: "Record certificate deployment"
+- file: keystone-clm-operations.webp
+  route: /console/keystone/clm
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/lifecycle/operations?*"
+      file: .capture/keystone-lifecycle-operations.json
+  steps:
+    - click: ":text-is('Operations')"
+    - wait_for: "table tbody tr:has-text('Rotate TDE master key')"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=button[name=/^Operation(?!s)/]", side: top}
+    - {target: "role=button[name=/^State/]", side: top}
+    - {target: "role=columnheader[name=/^Next step/]", side: left}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+  alt: "Lifecycle operations with the Operation and State filters and each operation with its subject, state, attempts and the step it waits for"
+  caption: "Lifecycle operations"
+- file: keystone-clm-operations-state.webp
+  route: /console/keystone/clm
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/lifecycle/operations?*"
+      file: .capture/keystone-lifecycle-operations.json
+  steps:
+    - click: ":text-is('Operations')"
+    - wait_for: "table tbody tr:has-text('Rotate TDE master key')"
+    - click: "role=button[name=/^State/]"
+    - wait_for: ":text-is('Rollback pending')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: ":text-is('Pending approval')", side: left}
+    - {target: ":text-is('Indeterminate')", side: left}
+    - {target: ":text-is('Verified')", side: left}
+    - {target: ":text-is('Rollback pending')", side: left}
+  alt: "The State filter of lifecycle operations open with every state an operation can be in"
+  caption: "Operation states"
+- file: keystone-clm-issue.webp
+  route: /console/keystone/clm
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: "role=menuitem[name='Issue a replacement']"
+    - click: "role=menuitem[name='Issue a replacement']"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Replaces')", side: left}
+    - {target: "role=dialog >> :text-is('Names')", side: left}
+    - {target: "role=dialog >> :text-is('Key') >> nth=1", side: left}
+    - {target: "role=dialog >> :text-is('Authority')", side: left}
+    - {target: "role=dialog >> role=button[name='Issue certificate']", side: top}
+  alt: "The Replace a certificate sheet with the certificate it replaces, the service name and other names, the key algorithm, the Authority section and Issue certificate"
+  caption: "Replace a certificate"
+- file: keystone-cas.webp
   route: /console/keystone/certificate-authorities
-  wait_for: role=heading[name='Certificate Authorities']
-  alt: Certificate Authorities list with name, type, enabled state, status and actions
-  caption: Configured certificate authorities.
-- file: keystone-scanning-fabric.png
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/certificate-authorities?*"
+      file: .capture/keystone-cert-authorities.json
+  replace: *names
+  callouts:
+    - {target: "role=button[name=/^Type/]", side: top}
+    - {target: "role=button[name=/^Enabled/]", side: top}
+    - {target: "role=button[name='Add certificate authority']", side: top}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=3", side: bottom}
+  alt: "Certificate Authorities with the Type and Enabled filters, Add certificate authority and each authority with its type, whether it is enabled and its last test"
+  caption: "Certificate Authorities"
+- file: keystone-ca-add.webp
+  route: /console/keystone/certificate-authorities
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/certificate-authorities?*"
+      file: .capture/keystone-cert-authorities.json
+  steps:
+    - click: "role=button[name='Add certificate authority']"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> label:has-text('CA type')"
+    - press: "ArrowDown"
+    - press: "ArrowDown"
+    - wait_for: "role=dialog >> :text-is('PKI mount')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=combobox[name='CA type']", side: left}
+    - {target: 'role=dialog >> role=textbox[name="Name"s]', side: left}
+    - {target: "role=dialog >> role=textbox[name='Vault URL']", side: top}
+    - {target: "role=dialog >> role=textbox[name='PKI role']", side: left}
+    - {target: "role=dialog >> role=button[name='Add certificate authority']", side: top}
+  alt: "The Add a certificate authority sheet with HashiCorp Vault PKI chosen as the CA type, the name, the Vault address, mount and role, and Add certificate authority"
+  caption: "Add a certificate authority"
+- file: keystone-ca-edit.webp
+  route: /console/keystone/certificate-authorities
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/certificate-authorities?*"
+      file: .capture/keystone-cert-authorities.json
+  steps:
+    - click: "table tbody tr:has-text('Internal services PKI')"
+    - wait_for: "role=dialog >> :text-is('PKI mount')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=combobox[name='CA type']", side: left}
+    - {target: "role=dialog >> role=textbox[name='PKI mount']", side: left}
+    - {target: "role=dialog >> role=button[name='More actions']", side: top}
+  alt: "A certificate authority open for editing with its fixed CA type, its Vault URL, mount and role, and More actions"
+  caption: "Edit certificate authority"
+- file: keystone-ca-actions.webp
+  route: /console/keystone/certificate-authorities
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/certificate-authorities?*"
+      file: .capture/keystone-cert-authorities.json
+  steps:
+    - click: "table tbody tr:has-text('Internal services PKI')"
+    - wait_for: "role=dialog >> :text-is('PKI mount')"
+    - click: "role=dialog >> role=button[name='More actions']"
+    - wait_for: "role=menuitem[name='Test']"
+    - wait_ms: 600
+  replace: *names
+  callouts:
+    - {target: "role=menuitem[name='Test']", side: left}
+    - {target: "role=menuitem[name='Disable']", side: left}
+    - {target: "role=menuitem[name='Delete']", side: left}
+  alt: "The More actions menu of a certificate authority with Test, Disable and Delete"
+  caption: "Test, disable or delete"
+
+# Scanning Fabric (scanning-fabric/*.md)
+- file: keystone-fabric.webp
   route: /console/keystone/infrastructure/nodes
-  wait_for: role=heading[name='Scanning Fabric']
-  alt: Scanning Fabric reachability tab with scanning components and network zones
-  caption: Scanning components and network zones.
-- file: keystone-settings.png
+  wait_for: "main h1"
+  steps:
+    - wait_ms: 3000
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Reachability']", side: bottom}
+    - {target: "role=button[name='Add scanner']", side: bottom}
+    - {target: "main >> :text-is('Nodes healthy')", side: top}
+    - {target: "main >> :text-is('Control Plane') >> nth=0", side: top}
+    - {target: "role=heading[name='Topology']", side: left}
+  alt: "Scanning Fabric on the Fabric tab with Add scanner, the Nodes healthy, Need attention, Offline and Control Plane figures and the topology from networks to the scanners that scan them"
+  caption: "Scanning Fabric"
+- file: keystone-fabric-reachability.webp
+  route: /console/keystone/infrastructure/nodes?tab=reachability
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: ":text-is('Scanners')", side: right}
+    - {target: "role=button[name='Create zone']", side: bottom}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=0", side: right}
+    - {target: "role=columnheader[name=/^CIDR coverage/]", side: top}
+  alt: "The Reachability tab with the Zones and Scanners views, Create zone and each network zone with its reachability, CIDR coverage and region"
+  caption: "Reachability"
+- file: keystone-fabric-zone.webp
+  route: /console/keystone/infrastructure/nodes?tab=reachability
+  wait_for: "table tbody tr"
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Routing boundary')", side: left}
+    - {target: "role=dialog >> :text-is('Bound scanner nodes')", side: left}
+  alt: "A network zone open in its sheet with its routing boundary, residency region, CIDR coverage and the scanner Nodes bound to it"
+  caption: "A network zone"
+- file: keystone-fabric-zone-new.webp
+  route: /console/keystone/infrastructure/nodes?tab=reachability
+  wait_for: "role=button[name='Create zone']"
+  steps:
+    - click: "role=button[name='Create zone']"
+    - wait_for: "role=dialog >> :text-is('Zone name')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Zone name')", side: left}
+    - {target: "role=dialog >> :text-is('Reachability kind')", side: left}
+    - {target: "role=dialog >> :text-is('CIDR ranges')", side: left}
+    - {target: "role=dialog >> :text-is('Residency region')", side: left}
+  alt: "The Create network zone sheet with the zone name, its reachability kind, its CIDR ranges and its residency region"
+  caption: "Create a network zone"
+- file: keystone-fabric-add-scanner.webp
+  route: /console/keystone/infrastructure/nodes
+  wait_for: "role=button[name='Add scanner']"
+  steps:
+    - click: "role=button[name='Add scanner']"
+    - wait_for: "role=dialog"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> role=button[name='Enroll scanner node']", side: left}
+    - {target: "role=dialog >> role=button[name='Configure Control Plane']", side: left}
+  alt: "The Add scanner sheet with Enroll scanner node and Configure Control Plane"
+  caption: "Add a scanner"
+- file: keystone-fabric-control-plane.webp
+  route: /console/keystone/infrastructure/nodes
+  wait_for: "role=button[name='Add scanner']"
+  steps:
+    - click: "role=button[name='Add scanner']"
+    - click: "role=dialog >> role=button[name='Configure Control Plane']"
+    - wait_for: "role=dialog >> :text-is('Scan placement')"
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Current eligibility')", side: left}
+    - {target: "role=dialog >> :text-is('Scan placement')", side: left}
+    - {target: "role=dialog >> :text-is('Scanner settings')", side: left}
+  alt: "The Control Plane scanner sheet with the current eligibility, the two scan placement choices and the Node policy that sets its scanner settings"
+  caption: "The Control Plane as a scanner"
+
+# Settings (settings/README.md)
+- file: keystone-settings.webp
   route: /console/keystone/settings
-  wait_for: text=Repository scanning
-  alt: Keystone Settings with repository scanning, scoring, retention, notifications and report branding sections
-  caption: Keystone Settings.
+  wait_for: "text=Severity weights"
+  steps:
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "[data-slot='section-menu']", side: bottom}
+    - {target: "main >> :text-is('Evidence key')", side: left}
+    - {target: "main >> :text-is('Severity weights')", side: left}
+  alt: "Keystone Settings with the list of sections, the evidence key of Repository scanning and the severity weights of Scoring"
+  caption: "Settings"
+- file: keystone-settings-actions.webp
+  route: /console/keystone/settings
+  wait_for: "text=Severity weights"
+  steps:
+    - scroll: "text=What a finding does after it is graded"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "main >> :text-is('In force')", side: top}
+    - {target: "main >> :text-is('Versions')", side: top}
+    - {target: "main >> :text-is('Simulations')", side: top}
+    - {target: "main >> :text-is('Deliveries')", side: top}
+    - {target: "main >> :text-is('Policy')", side: left}
+  alt: "The Action policy settings with the In force, Versions, Simulations and Deliveries views and the policy in force with its rules per channel"
+  caption: "Action policy"
+- file: keystone-settings-notifications.webp
+  route: /console/keystone/settings
+  wait_for: "text=Severity weights"
+  steps:
+    - scroll: ":text-is('Sources, in order')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "main >> :text-is('Minimum severity')", side: top}
+    - {target: "main >> :text-is('Certificate expiry warning')", side: top}
+    - {target: "main >> :text-is('Notify on scan failure')", side: bottom}
+    - {target: "main >> :text-is('Negotiation transcripts')", side: left}
+  alt: "The Notifications and Retention settings of Keystone"
+  caption: "Notifications and retention"
+- file: keystone-settings-branding.webp
+  route: /console/keystone/settings
+  wait_for: "text=Severity weights"
+  steps:
+    - scroll: ":text-is('Organization name')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "main >> :text-is('Organization name')", side: left}
+    - {target: "main >> :text-is('Report footer')", side: left}
+  alt: "The Report branding settings with the organization name and footer printed on every export"
+  caption: "Report branding"
+
+# Discover surfaces
+- file: keystone-clusters-register.webp
+  route: /console/keystone/clusters
+  wait_for: "role=button[name='Register cluster']"
+  steps:
+    - click: "role=button[name='Register cluster'] >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Cluster identity')", side: left}
+    - {target: "role=dialog >> label:has-text('Kubernetes API server')", side: left}
+    - {target: "role=dialog >> :text-is('Connection and placement')", side: left}
+    - {target: "role=dialog >> label:has-text('Connection mode')", side: left}
+    - {target: "role=dialog >> label:has-text('Execution placement')", side: left}
+  alt: "The Register Kubernetes cluster sheet with the cluster's name and API server, how Keystone connects to it and which scanner runs its discovery"
+  caption: "Register a cluster"
+- file: keystone-clusters-register-policy.webp
+  route: /console/keystone/clusters
+  wait_for: "role=button[name='Register cluster']"
+  steps:
+    - click: "role=button[name='Register cluster'] >> nth=0"
+    - wait_for: "role=dialog"
+    - hover: "role=dialog >> label:has-text('API page size')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Discovery policy')", side: left}
+    - {target: "role=dialog >> label:has-text('API page size')", side: left}
+  alt: "The discovery policy of a new Kubernetes cluster, with the budgets and timeouts that override the scanner policy"
+  caption: "Discovery policy"
+- file: keystone-clusters-register-lifecycle.webp
+  route: /console/keystone/clusters
+  wait_for: "role=button[name='Register cluster']"
+  steps:
+    - click: "role=button[name='Register cluster'] >> nth=0"
+    - wait_for: "role=dialog"
+    - hover: "role=dialog >> label:has-text('I attest that this organization is authorized')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> label:has-text('Enable recurring discovery')", side: left}
+    - {target: "role=dialog >> label:has-text('Require independent approval for manual scans')", side: left}
+    - {target: "role=dialog >> label:has-text('I attest that this organization is authorized')", side: left}
+    - {target: "role=dialog >> role=button[name='Register cluster']", side: top}
+  alt: "The lifecycle controls of a new Kubernetes cluster with recurring discovery, approval for manual scans, the authorization attestation and Register cluster"
+  caption: "Lifecycle controls"
+- file: keystone-databases.webp
+  route: /console/keystone/databases
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/databases?*"
+      file: .capture/keystone-databases.json
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='All databases']", side: bottom}
+    - {target: "role=tab[name='Scan Profiles']", side: bottom}
+    - {target: "role=button[name=/^At-rest coverage/]", side: left}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+    - {target: "role=columnheader[name=/^TDE coverage/]", side: left}
+  alt: "The Databases inventory with the All databases and Scan Profiles tabs, the At-rest coverage filter and each database engine with its hosts, encrypted connections and encryption at rest"
+  caption: "Databases"
+- file: keystone-databases-hosts.webp
+  route: /console/keystone/databases
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/databases?*"
+      file: .capture/keystone-databases.json
+  steps:
+    - click: "table tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: "role=navigation[name='Database inventory path']"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=navigation[name='Database inventory path']", side: right}
+    - {target: "role=columnheader[name=/^Connection/]", side: top}
+    - {target: "role=columnheader[name=/^Key exchange/]", side: top}
+    - {target: "role=columnheader[name=/^At rest/]", side: top}
+  alt: "The hosts of one database engine with how each connection is encrypted, its key exchange and its encryption at rest"
+  caption: "Hosts of an engine"
+- file: keystone-databases-all.webp
+  route: /console/keystone/databases?tab=all
+  wait_for: "table tbody tr"
+  mocks:
+    - match: "**/api/v1/keystone/databases?*"
+      file: .capture/keystone-databases.json
+  replace: *names
+  callouts:
+    - {target: "role=searchbox", side: bottom}
+    - {target: "role=button[name='Export CSV']", side: bottom}
+    - {target: "table tbody tr >> nth=1 >> td >> nth=1", side: left}
+    - {target: "table tbody tr >> nth=1 >> td >> nth=4", side: top}
+  alt: "All databases with the search box, Export CSV and each database endpoint with its engine, connection, key exchange, encryption at rest and when it was last seen"
+  caption: "All databases"
+- file: keystone-database-profile-new.webp
+  route: /console/keystone/databases?tab=profiles
+  wait_for: "role=button[name='New database profile']"
+  steps:
+    - click: "role=button[name='New database profile']"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> :text-is('What it is called.')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Targets')", side: left}
+    - {target: "role=dialog >> role=combobox >> nth=0", side: left}
+    - {target: "role=dialog >> role=combobox >> nth=1", side: left}
+    - {target: "role=dialog >> :text-is('Credential') >> nth=0", side: left}
+  alt: "The New database profile sheet with the target type, the database engine, its address and the credential for what only a signed-in reader can see"
+  caption: "A new database profile"
+- file: keystone-repositories.webp
+  route: /console/keystone/repositories
+  wait_for: "table tbody tr"
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Scan Profiles']", side: bottom}
+    - {target: "role=tab[name='Repository & CI']", side: bottom}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+    - {target: "role=columnheader[name=/^Worst severity/]", side: top}
+    - {target: "role=columnheader[name=/^Cryptography in use/]", side: top}
+  alt: "Repositories on the Browse tab with the Scan Profiles and Repository and CI tabs and each repository with its address, worst severity, findings, cryptography in use, commit and last scan"
+  caption: "Repositories"
+- file: keystone-repository.webp
+  route: /console/keystone/repositories
+  wait_for: "table tbody tr"
+  steps:
+    - wait_for: "table tbody tr:has-text('bc-java')"
+    - click: "table tbody tr:has-text('bc-java') >> td >> nth=0"
+    - wait_for: "role=navigation[name='Repository files']"
+    - wait_ms: 1500
+  replace: *names
+  callouts:
+    - {target: "role=link[name='Open repository']", side: bottom}
+    - {target: "main >> dt:text-is('Coverage')", side: bottom}
+    - {target: "role=navigation[name='Repository files']", side: right}
+    - {target: "label:has-text('Cryptography in use')", side: bottom}
+    - {target: "role=group[name='Repository view']", side: bottom}
+  alt: "A repository with its findings by severity, commit, last scan and coverage, the file explorer, the Cryptography in use switch and the Code and Findings views"
+  caption: "A repository"
+- file: keystone-repository-findings.webp
+  route: /console/keystone/repositories
+  wait_for: "table tbody tr"
+  steps:
+    - wait_for: "table tbody tr:has-text('bc-java')"
+    - click: "table tbody tr:has-text('bc-java') >> td >> nth=0"
+    - wait_for: "role=navigation[name='Repository files']"
+    - click: "role=group[name='Repository view'] >> role=button >> nth=1"
+    - wait_for: "role=table[name='Repository findings'] >> tbody tr"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=button[name=/^Severity/]", side: bottom}
+    - {target: "role=button[name=/^Algorithm/]", side: bottom}
+    - {target: "role=columnheader[name=/^Location/]", side: top}
+    - {target: "role=table[name='Repository findings'] >> tbody tr >> nth=0 >> td >> nth=0", side: right}
+  alt: "The findings of a repository with the Severity, Finding, Algorithm and Language filters and each finding with its severity, algorithm, location and status"
+  caption: "Findings of a repository"
+- file: keystone-repository-languages.webp
+  route: /console/keystone/repositories
+  wait_for: "table tbody tr"
+  steps:
+    - wait_for: "table tbody tr:has-text('bc-java')"
+    - click: "table tbody tr:has-text('bc-java') >> td >> nth=0"
+    - wait_for: "role=navigation[name='Repository files']"
+    - click: "role=group[name='Repository view'] >> role=button >> nth=1"
+    - wait_for: "role=table[name='Repository findings'] >> tbody tr"
+    - click: "role=button[name=/^Language/]"
+    - wait_for: "role=group[name='Language'] >> role=checkbox"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "[aria-label='Search language']", side: left}
+    - {target: "role=group[name='Language']", side: left}
+  alt: "The Language filter of a repository's findings open with the languages its findings are in"
+  caption: "Findings by language"
+- file: keystone-repository-code.webp
+  route: /console/keystone/repositories
+  wait_for: "table tbody tr"
+  steps:
+    - wait_for: "table tbody tr:has-text('bc-java')"
+    - click: "table tbody tr:has-text('bc-java') >> td >> nth=0"
+    - wait_for: "role=navigation[name='Repository files']"
+    - click: "role=group[name='Repository view'] >> role=button >> nth=1"
+    - wait_for: "role=table[name='Repository findings'] >> tbody tr"
+    - click: "role=table[name='Repository findings'] >> tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: "role=dialog"
+    - click: "role=dialog >> role=button[name='More actions']"
+    - click: "role=menuitem[name='Show in code']"
+    - wait_ms: 2500
+  replace: *names
+  callouts:
+    - {target: "role=navigation[name='Repository files']", side: right}
+  alt: "A source file of a repository open at the line of a finding, with the finding marked in the code"
+  caption: "A finding in the code"
+- file: keystone-repo-register.webp
+  route: /console/keystone/repositories?tab=bindings
+  wait_for: "role=button[name='Register repository']"
+  steps:
+    - click: "role=button[name='Register repository']"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> label:has-text('Address')", side: left}
+    - {target: "role=dialog >> label:has-text('Hosted by')", side: left}
+    - {target: "role=dialog >> label:has-text('Owner')", side: left}
+    - {target: "role=dialog >> label:has-text('Main branch')", side: left}
+  alt: "The Register repository sheet with the repository's address, who hosts it, its owner and name and its main branch"
+  caption: "Register a repository"
+- file: keystone-repo-register-access.webp
+  route: /console/keystone/repositories?tab=bindings
+  wait_for: "role=button[name='Register repository']"
+  steps:
+    - click: "role=button[name='Register repository']"
+    - wait_for: "role=dialog"
+    - hover: "role=dialog >> label:has-text('Reads with')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('In Keystone')", side: left}
+    - {target: "role=dialog >> label:has-text('Project key')", side: left}
+    - {target: "role=dialog >> :text-is('Access')", side: left}
+    - {target: "role=dialog >> label:has-text('Reads with')", side: left}
+  alt: "What a repository is called in Keystone, the project key a pipeline sends its results under, and how Keystone reads the repository"
+  caption: "In Keystone and access"
+- file: keystone-repo-register-gate.webp
+  route: /console/keystone/repositories?tab=bindings
+  wait_for: "role=button[name='Register repository']"
+  steps:
+    - click: "role=button[name='Register repository']"
+    - wait_for: "role=dialog"
+    - hover: "role=dialog >> label:has-text('Pass when a scan did not read everything')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Pipeline gate')", side: left}
+    - {target: "role=dialog >> label:has-text('Fails on')", side: left}
+    - {target: "role=dialog >> label:has-text('Pass when a scan did not read everything')", side: left}
+    - {target: "role=dialog >> role=button[name='Register repository']", side: top}
+  alt: "The pipeline gate of a repository: what makes a pipeline fail, whether an incomplete scan passes, and Register repository"
+  caption: "Pipeline gate"
+- file: keystone-repo-scanner.webp
+  route: /console/keystone/repositories?tab=bindings
+  wait_for: "role=button[name='Local and CI scanner']"
+  steps:
+    - click: "role=button[name='Local and CI scanner']"
+    - wait_for: "role=dialog >> :text-is('Scan a checkout')"
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> label:has-text('Operating system')", side: left}
+    - {target: "role=dialog >> label:has-text('Package')", side: left}
+    - {target: "role=dialog >> :text-is('Set it up')", side: left}
+    - {target: "role=dialog >> :text-is('Scan a checkout')", side: left}
+    - {target: "role=dialog >> role=link[name='Manage API keys']", side: top}
+  alt: "The Local and CI scanner sheet with the operating system and package to download, how to set it up, how to scan a checkout and Manage API keys"
+  caption: "Local and CI scanner"
+- file: keystone-filesystem.webp
+  route: /console/keystone/filesystem
+  wait_for: "table tbody tr:has-text('web-01.example.com')"
+  mocks:
+    - match: "**/api/v1/keystone/assets?*"
+      file: .capture/keystone-filesystem-assets.json
+    - match: "**/api/v1/keystone/filesystem-findings?*"
+      file: .capture/keystone-filesystem-findings.json
+  steps:
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Scan Profiles']", side: right}
+    - {target: "table tbody tr >> nth=0 >> td >> nth=0", side: top}
+    - {target: "main table thead th[data-col-key='files']", side: bottom}
+    - {target: "main table thead th[data-col-key='artifacts']", side: bottom}
+  alt: "Hosts and Filesystems with the Scan Profiles tab, the search box and each scanned host with its scanned directories, files with cryptography, cryptographic objects and when it was last observed"
+  caption: "Hosts and Filesystems"
+- file: keystone-filesystem-host.webp
+  route: /console/keystone/filesystem
+  wait_for: "table tbody tr:has-text('web-01.example.com')"
+  mocks:
+    - match: "**/api/v1/keystone/assets?*"
+      file: .capture/keystone-filesystem-assets.json
+    - match: "**/api/v1/keystone/filesystem-findings?*"
+      file: .capture/keystone-filesystem-findings.json
+  steps:
+    - click: "table tbody tr:has-text('web-01.example.com') >> td >> nth=0"
+    - wait_for: "role=navigation[name='Repository files']"
+    - wait_ms: 1200
+  replace: *names
+  callouts:
+    - {target: "main >> dt:text-is('Findings')", side: left}
+    - {target: "main >> role=link[name='Scan profiles']", side: top}
+    - {target: "role=navigation[name='Repository files'] >> ul >> nth=0", side: bottom}
+    - {target: "role=group[name='Host view']", side: left}
+    - {target: "role=table[name='Scanned directories'] >> tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+  alt: "A scanned host with its findings by severity, cryptographic objects and last scan, the explorer of its scanned directories and the Files and Findings views"
+  caption: "A scanned host"
+- file: keystone-filesystem-host-findings.webp
+  route: /console/keystone/filesystem
+  wait_for: "table tbody tr:has-text('web-01.example.com')"
+  mocks:
+    - match: "**/api/v1/keystone/assets?*"
+      file: .capture/keystone-filesystem-assets.json
+    - match: "**/api/v1/keystone/filesystem-findings?*"
+      file: .capture/keystone-filesystem-findings.json
+  steps:
+    - click: "table tbody tr:has-text('web-01.example.com') >> td >> nth=0"
+    - wait_for: "role=navigation[name='Repository files']"
+    - click: "role=group[name='Host view'] >> role=button >> nth=1"
+    - wait_for: "role=table[name='Findings on this host'] >> tbody tr"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=button[name=/^Severity/]", side: left}
+    - {target: "role=columnheader[name=/^File/]", side: top}
+    - {target: "role=table[name='Findings on this host'] >> tbody tr >> nth=-1 >> td >> nth=0", side: bottom}
+  alt: "The findings on a scanned host with the Severity filter and each finding with its file, severity and when it was found"
+  caption: "Findings on a host"
+- file: keystone-filesystem-finding.webp
+  route: /console/keystone/filesystem
+  wait_for: "table tbody tr:has-text('web-01.example.com')"
+  mocks:
+    - match: "**/api/v1/keystone/assets?*"
+      file: .capture/keystone-filesystem-assets.json
+    - match: "**/api/v1/keystone/filesystem-findings?*"
+      file: .capture/keystone-filesystem-findings.json
+  steps:
+    - click: "table tbody tr:has-text('web-01.example.com') >> td >> nth=0"
+    - wait_for: "role=navigation[name='Repository files']"
+    - click: "role=group[name='Host view'] >> role=button >> nth=1"
+    - wait_for: "role=table[name='Findings on this host'] >> tbody tr"
+    - click: "role=table[name='Findings on this host'] >> tbody tr >> nth=0 >> td >> nth=0"
+    - wait_for: "role=dialog"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Where')", side: left}
+    - {target: "role=dialog >> :text-is('What was found')", side: left}
+    - {target: "role=dialog >> :text-is('How to fix')", side: left}
+  alt: "A host finding with where the file is, what was found and how to fix it"
+  caption: "A host finding"
+- file: keystone-filesystem-profile-new.webp
+  route: /console/keystone/filesystem?tab=profiles
+  wait_for: "role=button[name='New host profile']"
+  mocks:
+    - match: "**/api/v1/keystone/targets?*"
+      file: .capture/keystone-filesystem-profiles.json
+  steps:
+    - click: "role=button[name='New host profile']"
+    - wait_for: "role=dialog >> :text-is('What is read')"
+    - hover: "role=dialog >> :text-is('More on Linux')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('What is read')", side: left}
+    - {target: 'role=dialog >> role=combobox[name="Read"s]', side: left}
+    - {target: "role=dialog >> :text-is('Places')", side: left}
+    - {target: "role=dialog >> :text-is('More on Linux')", side: left}
+  alt: "The New host profile sheet with what each Node reads, the places it reads and the places of your own to add per operating system"
+  caption: "A new host profile"
+
+# Cloud KMS (cloud-kms/README.md)
+- file: keystone-cloud-kms.webp
+  route: /console/keystone/cloud-kms
+  wait_for: "table tbody tr:has-text('orders-tde')"
+  mocks:
+    - match: "**/api/v1/keystone/assets?*"
+      file: .capture/keystone-cloud-kms-keys.json
+  steps:
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Scan Profiles']", side: right}
+    - {target: "role=button[name=/^Resource/]", side: top}
+    - {target: "table tbody tr >> nth=0", side: bottom}
+    - {target: "table tbody tr >> nth=-1 >> td >> nth=4", side: left}
+  alt: "The Cloud KMS key inventory with the Scan Profiles tab, the search box and filters, and each key with its provider, key class, protection, automatic rotation and provider state"
+  caption: "Cloud KMS keys"
+- file: keystone-cloud-kms-profile-new.webp
+  route: /console/keystone/cloud-kms?tab=profiles
+  wait_for: "role=button[name='New cloud KMS profile']"
+  steps:
+    - click: "role=button[name='New cloud KMS profile']"
+    - wait_for: "role=dialog >> :text-is('Targets')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Targets')", side: left}
+    - {target: "role=dialog >> [placeholder^='aws-prod']", side: left}
+    - {target: "role=dialog >> :text-is('Credential')", side: left}
+  alt: "The New cloud KMS profile sheet with the name of the service to read and the credential that selects it"
+  caption: "A new cloud KMS profile"
+- file: keystone-cloud-kms-profile-limits.webp
+  route: /console/keystone/cloud-kms?tab=profiles
+  wait_for: "role=button[name='New cloud KMS profile']"
+  steps:
+    - click: "role=button[name='New cloud KMS profile']"
+    - wait_for: "role=dialog >> :text-is('Targets')"
+    - hover: "role=dialog >> :text-is('Collection diagnostics')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Key records (including versions)')", side: left}
+    - {target: "role=dialog >> :text-is('Total collection pages')", side: left}
+    - {target: "role=dialog >> :text-is('Duration (ms)')", side: left}
+    - {target: "role=dialog >> :text-is('Collection diagnostics')", side: left}
+  alt: "The collection limits of a cloud KMS profile: key records, collection pages, duration and diagnostics"
+  caption: "Collection limits"
+
+# Secret Managers (secret-managers/README.md)
+- file: keystone-secret-managers.webp
+  route: /console/keystone/secret-managers
+  wait_for: "table tbody tr:has-text('db-password')"
+  mocks:
+    - match: "**/api/v1/keystone/assets?*"
+      file: .capture/keystone-secret-manager-secrets.json
+  steps:
+    - wait_ms: 1000
+  replace: *names
+  callouts:
+    - {target: "role=tab[name='Scan Profiles']", side: right}
+    - {target: "table tbody tr >> nth=0", side: bottom}
+    - {target: "role=columnheader[name=/^Rotation(?! period)/]", side: top}
+  alt: "The Secret Managers metadata inventory with the Scan Profiles tab, the search box and each secret with its provider, scope, provider state, rotation, versions, scheduled deletion and coverage"
+  caption: "Secret Managers"
+- file: keystone-secret-manager-profile-new.webp
+  route: /console/keystone/secret-managers?tab=profiles
+  wait_for: "role=button[name='New secrets-manager profile']"
+  steps:
+    - click: "role=button[name='New secrets-manager profile']"
+    - wait_for: "role=dialog >> :text-is('Provider API origin')"
+    - hover: "role=dialog >> :text-is('KV metadata roots (optional)')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Provider API origin')", side: left}
+    - {target: "role=dialog >> role=combobox[name=/secrets-manager provider/]", side: left}
+    - {target: "role=dialog >> :text-is('Inventory label')", side: left}
+    - {target: "role=dialog >> :text-is('Execution namespace')", side: left}
+    - {target: "role=dialog >> :text-is('KV metadata roots (optional)')", side: left}
+  alt: "The New secrets-manager profile sheet with the provider API origin, the provider, the inventory label, the execution namespace and the metadata roots"
+  caption: "A new secrets-manager profile"
+- file: keystone-secret-manager-profile-limits.webp
+  route: /console/keystone/secret-managers?tab=profiles
+  wait_for: "role=button[name='New secrets-manager profile']"
+  steps:
+    - click: "role=button[name='New secrets-manager profile']"
+    - wait_for: "role=dialog >> :text-is('Provider API origin')"
+    - hover: "role=dialog >> :text-is('Vault recursion depth')"
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=dialog >> :text-is('Credential')", side: left}
+    - {target: "role=dialog >> :text-is('Secrets')", side: left}
+    - {target: "role=dialog >> :text-is('Versions/secret')", side: left}
+    - {target: "role=dialog >> :text-is('Vault recursion depth')", side: left}
+  alt: "The credential and collection limits of a secrets-manager profile: secrets, versions per secret and recursion depth"
+  caption: "Credential and limits"
+
+# Imports (imports/*.md)
+- file: keystone-imports.webp
+  route: /console/keystone/imports
+  wait_for: "table tbody tr:has-text('payment-gateway')"
+  mocks:
+    - match: "**/api/v1/keystone/imports?*"
+      file: .capture/keystone-imports.json
+  steps:
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "role=searchbox[name='Search imported sources']", side: top}
+    - {target: "main >> role=button[name='Import CBOM file']", side: top}
+    - {target: "table tbody tr:has-text('payment-gateway') >> td >> nth=0", side: bottom}
+    - {target: "role=columnheader[name=/^Imported/]", side: bottom}
+    - {target: "role=columnheader[name=/^Last import/]", side: bottom}
+  alt: "Imported sources with the search box, Import CBOM file and each source with its kind, the objects it imported and its last import"
+  caption: "Imports"
+- file: keystone-imports-menu.webp
+  route: /console/keystone/imports
+  wait_for: "table tbody tr:has-text('payment-gateway')"
+  mocks:
+    - match: "**/api/v1/keystone/imports?*"
+      file: .capture/keystone-imports.json
+  steps:
+    - click: "table tbody tr:has-text('payment-gateway') >> td >> nth=0"
+    - wait_for: "role=menu"
+    - wait_ms: 600
+  replace: *names
+  callouts:
+    - {target: "role=menuitem[name='Import a newer file']", side: top}
+    - {target: "role=menuitem[name='Delete']", side: bottom}
+  alt: "The actions of an imported source: import a newer file into it, or delete it"
+  caption: "Source actions"
+- file: keystone-imports-upload.webp
+  route: /console/keystone/imports
+  wait_for: "table tbody tr:has-text('payment-gateway')"
+  mocks:
+    - match: "**/api/v1/keystone/imports?*"
+      file: .capture/keystone-imports.json
+  steps:
+    - wait_ms: 800
+  replace: *names
+  callouts:
+    - {target: "main >> role=button[name='Import CBOM file']", side: top}
+    - {target: "table tbody tr:has-text('payment-gateway') >> td >> nth=2", side: left}
+    - {target: "table tbody tr:has-text('erp-legacy') >> td >> nth=3", side: left}
+  alt: "Imports with Import CBOM file, a source with the objects it imported and a source whose last import failed"
+  caption: "Import a CBOM"

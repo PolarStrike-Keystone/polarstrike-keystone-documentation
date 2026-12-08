@@ -1,49 +1,87 @@
 ---
-description: "Understand IT Assets: the hosts, services and applications that use cryptography, with business impact, exposure and cryptographic exploitability."
-tags: [Keystone, IT Assets, Inventory]
+description: "See the hosts and services that depend on the discovered cryptography, how exploitable each one is, and set the business impact, exposure and data lifetime that weigh its score."
+tags: [Keystone, Inventory, IT assets]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # IT Assets
 
-IT Assets lists the hosts, services and applications that depend on the discovered cryptography. Each asset combines its business impact and exposure with the exploitability of its cryptographic objects, so you can fix the weaknesses that matter most first.
+IT Assets lists the hosts and services that use the cryptography Keystone found. Each one has an exploitability score: its open findings, weighted by how much the business depends on it and how exposed it is. Fix the assets at the top of the list first.
 
-In the Keystone navigation, select **Inventory** > **IT Assets** (`/console/keystone/it-assets`). A link of the form `/keystone/it-assets/<id>` opens the asset's sheet.
+Open **Inventory**, then **IT Assets**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-it-assets-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-it-assets.png" alt="IT Assets table with asset type, business impact, exposure and exploitability"></picture><figcaption><p>IT assets found by the network scans.</p></figcaption></figure>
-
-## What the view shows
-
-| Element | Content |
+| You want to | Read |
 | --- | --- |
-| Columns | **IT Asset**, **Type**, **Business impact**, **Exposure**, **Exploitability** |
-| Filters | **Exploitability**, **Business impact**, **Exposure**, **Matching** |
-| Asset sheet | **Host and service** (**Asset**, **Host**, **Port**, **Type**, **Inventory state**, **Asset ID**), **Assessment** (**Exploitability**, **Cryptographic objects**, **Findings**, **Why this score?**), **Observation history** (**First seen**, **Last seen**, **Discovered by**), **Business context** |
+| Find the most exploitable assets | [Read the list](#read-the-list) |
+| See why an asset scores as it does | [Open an asset](#open-an-asset) |
+| Weigh an asset by its importance | [Set the business context](#set-the-business-context) |
+| See the cryptography an asset uses | [See an asset's cryptography](#see-an-assets-cryptography) |
 
-## Set business context
+## Read the list
 
-1. Open the asset, or select several rows.
-2. Under **Business context**, set **Business impact** and **Exposure**: **Internet-facing**, **Perimeter (DMZ)**, **Internal** or **Not assessed**. You can also set how long the protected data must remain confidential.
-3. The exploitability score is recomputed with the new context.
+<figure><picture><source srcset="../.gitbook/assets/keystone-it-assets-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-it-assets.webp" alt="IT Assets with the Exploitability, Business impact and Exposure filters and each IT asset with its type, business impact, exposure and exploitability"></picture><figcaption><p>IT Assets</p></figcaption></figure>
 
-## States and badges
+1. **Exploitability** narrows the list to the levels you pick, from **Critical** to **None**.
+2. **Business impact** narrows it to **Critical**, **High**, **Moderate** or **Low**.
+3. **Exposure** narrows it to **Internet-facing**, **Perimeter (DMZ)**, **Internal** or **Not assessed**.
+4. **Export CSV** downloads the list as it is filtered.
+5. Select an asset to open it. See [Open an asset](#open-an-asset).
 
-| Value | Meaning |
+The list starts with the most exploitable assets. **Search IT assets** finds an asset by its host or service. Tick several assets to set the same business impact on all of them: **Set business impact** then offers **Critical**, **High**, **Moderate** and **Low** above the table.
+
+## Open an asset
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-it-asset-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-it-asset-sheet.webp" alt="An IT asset open in its sheet with its type, state, exploitability and when it was seen, the Overview, Cryptography and Findings tabs, and why it scores as it does"></picture><figcaption><p>An IT asset</p></figcaption></figure>
+
+At the top, **Type**, **State**, **Exploitability**, **Discovered by** and when it was **First seen** and **Last seen**.
+
+1. **Overview**, **Cryptography** and **Findings**: the score and the business context, the objects the asset uses, and its findings.
+2. **Why this score**: the score is worked out from the open findings of today's cryptography. Post-quantum findings are assessed on their own, in [Post-quantum migration](../post-quantum-migration/README.md).
+3. **Weighted base**: each open finding counts by its severity, such as 25 for a critical finding and 10 for a high one.
+4. **Score**: the base, multiplied by the business impact and the exposure, up to 100. The level follows from the score: **critical** from 60, **high** from 30, **medium** from 10, **low** above 0.
+
+Resolving or accepting a finding removes its weight at once.
+
+## Set the business context
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-it-asset-context-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-it-asset-context.webp" alt="The Business context of an IT asset with its business impact, its exposure and how long the data it protects must stay confidential"></picture><figcaption><p>Business context</p></figcaption></figure>
+
+On **Overview**, scroll to **Business context**. A change applies as soon as you choose it, and the score above is worked out again.
+
+1. **Business impact**: **Critical**, **High**, **Moderate** or **Low**. The more the business depends on the asset, the more its findings weigh.
+2. **Exposure**: **Internet-facing**, **Perimeter (DMZ)**, **Internal** or **Not assessed**. A note under it says whether a scan or a person set it.
+3. **Protected-data lifetime**: how many days the data the asset protects must stay secret. Select **Save**, or **Mark unknown** to clear it. Keystone uses it only to order the post-quantum migration of key establishment; a certificate's expiry never stands in for it.
+
+## See an asset's cryptography
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-it-asset-crypto-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-it-asset-crypto.webp" alt="The Cryptography tab of an IT asset with its endpoint evidence, certificates and other cryptographic objects"></picture><figcaption><p>An IT asset's cryptography</p></figcaption></figure>
+
+Select **Cryptography**, then **Certificates**.
+
+1. **Endpoint evidence**, **Certificates** and **Other objects**: the evidence of the asset's TLS endpoint, the certificates it presented, and its keys and protocols.
+2. Each certificate the asset presented, with its role, its public key and the date it is valid until. Select one to open it in [Crypto Assets](../crypto-assets/README.md).
+
+**Findings**, the last tab, lists the asset's findings. Select one to open it beside the asset.
+
+## Who can do what
+
+| To | You need |
 | --- | --- |
-| **Unclassified** | No business impact set |
-| **Unmeasured** | No exploitability measured yet |
-| **No IT assets in scope** | No profile has run; select **Open network scan profiles** |
+| See IT assets | `keystone_assets:read` |
+| Set the business impact, exposure and protected-data lifetime | `keystone_targets:manage` |
 
-## Permissions
+## If something goes wrong
 
-| Action | Permission | Built-in roles that have it |
+| You see | Why | What to do |
 | --- | --- | --- |
-| View assets | `keystone_assets:read` (**Keystone Assets Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Set business impact and exposure | `keystone_targets:manage` (**Keystone Targets Manage**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
+| **No IT assets in scope** | No scan has run yet. | Select **Open network scan profiles** and run a profile. See [Run a scan](../scans/run-a-scan.md). |
+| The business context cannot be changed, with a note | Your role cannot change it. | Ask for `keystone_targets:manage`. |
+| **Enter a whole number from 1 to 36,500 days** | The protected-data lifetime is not a whole number of days in range. | Enter a number of days from 1 to 36,500. |
+| **Exposure** reads **Not assessed** | No scan or person has said how exposed the asset is. | Choose the exposure yourself. |
 
-## Related
+## Next steps
 
 - [Crypto Assets](../crypto-assets/README.md)
 - [Findings](../findings/README.md)
-- [Reports](../reports/README.md)
+- [Post-quantum migration](../post-quantum-migration/README.md)

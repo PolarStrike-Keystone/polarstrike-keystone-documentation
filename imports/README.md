@@ -1,48 +1,52 @@
 ---
-description: "Understand Imports: bringing external cryptographic inventory into Keystone as CycloneDX CBOM files, with retained provenance per source."
+description: "Bring the cryptographic inventory that other tools or suppliers describe into Keystone as CycloneDX CBOM files, each kept as a source with its history."
 tags: [Keystone, Imports, CBOM]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-21"
+updatedAt: "2026-12-05"
 ---
 
 # Imports
 
-Imports bring external cryptographic inventory into current posture. You upload a CycloneDX CBOM; Keystone creates a source record, imports the cryptographic objects, grades them with the Posture Rules and keeps every later import of the same source in its history.
+Imports bring cryptographic inventory that Keystone cannot scan itself into your posture. You import a CycloneDX CBOM; Keystone creates a source for it, adds its cryptographic objects to the inventory, grades them with the Posture Rules and keeps every later import of the same source.
 
-In the Keystone navigation, select **Discover** > **Imports** (`/console/keystone/imports`).
+Open **Discover**, then **Imports**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-imports-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-imports.png" alt="Imported sources with name, kind, imported object count, last import and actions"></picture><figcaption><p>Imported CBOM sources.</p></figcaption></figure>
+## Read the sources
 
-## What the view shows
+<figure><picture><source srcset="../.gitbook/assets/keystone-imports-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-imports.webp" alt="Imported sources with the search box, Import CBOM file and each source with its kind, the objects it imported and its last import"></picture><figcaption><p>Imports</p></figcaption></figure>
 
-| Element | Content |
+1. **Search imported sources** finds a source by its name. **Kind** and **Last import** narrow the list.
+2. **Import CBOM file** imports a file as a new source. See [Import a CBOM](import-a-cbom.md).
+3. A source, named after the file it was first imported from. Select it for its actions.
+4. **Imported**: how many cryptographic objects it brought.
+5. **Last import**: whether the last import succeeded or failed, and when.
+
+## Act on a source
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-imports-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-imports-menu.webp" alt="The actions of an imported source: import a newer file into it, or delete it"></picture><figcaption><p>Source actions</p></figcaption></figure>
+
+1. **Import a newer file**: import the next version of the same CBOM into this source. It joins the source's history.
+2. **Delete**: remove a source that was never imported from. A source that was imported from stays, so what it brought keeps its origin.
+
+The imported objects appear in [Crypto Assets](../crypto-assets/README.md), and what they raise in [Findings](../findings/README.md).
+
+## Who can do what
+
+| To | You need |
 | --- | --- |
-| **Imported sources** | **Name**, **Kind**, **Imported**, **Last import**, **Actions** |
-| **Import a cryptographic inventory** | **Format**, the CBOM file, and **History** |
-| Row actions | **Import a newer CBOM into this source**, **Delete** |
+| See sources | `keystone_imports:read` |
+| Import files and delete sources | `keystone_imports:manage` |
 
-The supported format is a CycloneDX CBOM with `bomFormat` `CycloneDX`, `specVersion` `1.6` or `1.7`, and a `components` array.
+## If something goes wrong
 
-## States and badges
-
-| Badge | Meaning |
-| --- | --- |
-| **Provenance retained** | The source has import history and is kept as immutable provenance; it cannot be deleted. |
-| Deletable source | A source without import history can be removed. |
-
-## Permissions
-
-| Action | Permission | Built-in roles that have it |
+| You see | Why | What to do |
 | --- | --- | --- |
-| View sources and history | `keystone_imports:read` (**Keystone Imports Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Upload and delete | `keystone_imports:manage` (**Keystone Imports Manage**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
+| **Delete** is not available, with a reason | The source was imported from, and keeps what it brought. | Leave it. Import a newer file into it instead. |
+| **Last import** shows a failure | The last file was refused. | Import a corrected file. See [Import a CBOM](import-a-cbom.md). |
+| **Import CBOM file** is not available, with a reason | You can see sources but not import. | Ask for `keystone_imports:manage`. |
 
-## Tasks
+## Next steps
 
 - [Import a CBOM](import-a-cbom.md)
-
-## Related
-
 - [Crypto Assets](../crypto-assets/README.md)
 - [Reports](../reports/README.md)
-- [Findings](../findings/README.md)

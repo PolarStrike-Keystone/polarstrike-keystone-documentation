@@ -1,48 +1,59 @@
 ---
-description: "Generate a Keystone posture report, migration plan or CBOM now, schedule it daily, weekly or monthly, and download past runs."
+description: "Generate a Keystone posture report, migration plan or CBOM now, or schedule it daily, weekly or monthly."
 tags: [Keystone, Reports]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Generate a report
 
-Generate a report on demand, or schedule it so the same report is produced on a fixed cadence.
+Generate a report when you need it, or schedule it so the same report is made on a fixed day and time. Every run is kept in **Report runs**, where you open or download it.
 
-## Before you begin
+Before you start, you need `keystone_reports:manage` and at least one completed scan or import. The organization name and footer printed on reports are set in [Settings](../settings/README.md#report-branding).
 
-- `keystone_reports:manage`, and `keystone_reports:read` to export: [Permissions](../reference/permissions.md).
-- Completed scans or imports: [Scans](../scans/README.md).
-- Optional report branding: [Settings](../settings/README.md).
+## Generate a report now
 
-## Generate now
+<figure><picture><source srcset="../.gitbook/assets/keystone-reports-generate-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-reports-generate.webp" alt="The Generate report sheet with the Report list and the Generate report button"></picture><figcaption><p>Generate a report</p></figcaption></figure>
 
-1. In the Keystone navigation, select **Assess & Comply** > **Reports**.
-2. Under **Report generation & history**, choose the report type: `posture`, `migration_plan` or `cbom`. For `cbom`, choose the CycloneDX version `1.6` or `1.7`.
-3. Select **Generate now**. The Console shows **Report generated**. Select a run to open its document, and **Export** for its PDF or its JSON.
+Open **Overview**, then **Reports**, and select **Generate report**.
 
-## Export without a run
+1. **Report**: **Posture**, **Migration plan** or **CBOM (CycloneDX)**. For a CBOM, a **CycloneDX version** list appears: choose **1.7**, or **1.6** for a tool that does not read 1.7 yet.
+2. **Generate report** makes the report from the current inventory.
 
-**Export** on the Overview, Compliance posture, Certificate posture and Reports pages offers the page as a PDF, which opens in a new tab and is saved, and the realm's data as a CycloneDX 1.7 or 1.6 CBOM, SARIF 2.1.0 (code findings), CSV (findings, cryptographic inventory) and JSON (posture report, migration plan). A repository page offers its own findings as SARIF or CSV.
+The Console shows **Report generated**, and the run appears at the top of **Report runs**. When workers are busy, it says the generation will continue in the background; the run then shows **Pending** or **Running** until it is ready.
 
-## Schedule
+## Schedule a report
 
-1. On **Schedules**, select **Schedule a report**.
-2. Under **Report**, choose the report; **Contains** says what it holds. For a CBOM, choose the CycloneDX version.
-3. Under **When**, choose **How often** (every day, week or month), the **Day** or **Day of the month**, and the **Time (UTC)**. **Runs** and **Next runs** show the result.
-4. Select **Save schedule**. The Console shows **Schedule saved**.
+<figure><picture><source srcset="../.gitbook/assets/keystone-reports-schedule-sheet-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-reports-schedule-sheet.webp" alt="The Edit schedule sheet with the report and what it contains, How often, Day and Time (UTC), the runs in words, the next runs, the Enabled switch and Save schedule"></picture><figcaption><p>A report schedule</p></figcaption></figure>
 
-## Troubleshooting
+On **Reports**, select **Schedules**, then **Schedule a report**. To change a schedule, select it in the list. Each report can have one schedule.
 
-| Message | Meaning | What to do |
+1. **Contains** says what the chosen **Report** holds, so you can choose without opening one. For a CBOM, choose the **CycloneDX version** too.
+2. **When.** **How often** is **Every day**, **Every week** or **Every month**. Choose the **Day** of the week or the **Day of the month** (1 to 28, so every month has it), and the **Time (UTC)**.
+3. **Runs** says the schedule back in words, and **Next runs** lists the next three times it will run.
+4. **State.** Turn off **Enabled** to pause the schedule without deleting it.
+5. **Save schedule** saves it. The Console shows **Schedule saved**.
+
+A schedule made outside the Console, with a cadence the sheet cannot state, reads **Custom schedule**. Choosing a cadence in the sheet replaces it.
+
+## Who can do what
+
+| To | You need |
+| --- | --- |
+| Generate reports and manage schedules | `keystone_reports:manage` |
+| Open and download the reports | `keystone_reports:read` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| **Choose a report type** | No type selected. | Choose one. |
-| **Choose a CycloneDX version** | A CBOM schedule needs a version. | Choose `1.6` or `1.7`. |
-| **CycloneDX version applies only to CBOM schedules** | A version was set for another type. | Clear it. |
-| **Could not save schedule**, **Report download failed** | The request was refused. | Read the code shown with the message. |
+| **Generate report** is not available, with a reason | Your role cannot generate reports. | Ask for `keystone_reports:manage`. See [Permissions](../reference/permissions.md). |
+| **Choose a CycloneDX version for the CBOM report** | A CBOM needs a version. | Choose **1.7** or **1.6**. |
+| **Correct the schedule before saving.** | A field of the schedule is not valid. | Correct the field the sheet marks. |
+| **Report generation failed; the attempt was recorded** | The report could not be made. | Open the failed run to read why, then generate it again. |
 
 ## Next steps
 
 - [Reports](README.md)
-- [Compliance posture](../compliance-posture/README.md)
 - [Import a CBOM](../imports/import-a-cbom.md)
+- [Settings](../settings/README.md)

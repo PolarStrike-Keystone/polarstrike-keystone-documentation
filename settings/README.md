@@ -1,43 +1,82 @@
 ---
-description: "Configure Keystone settings: the repository evidence fingerprint key, posture score severity weights, retention windows, notifications and report branding."
+description: "Set how Keystone scores, decides and notifies in a realm, how long it keeps history, and what its exported reports carry."
 tags: [Keystone, Settings]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Settings
 
-Keystone Settings hold the realm-wide values that shape scoring, retention, notifications and exported reports.
+Keystone Settings hold the values that shape the whole realm: the evidence key for source code, the weights behind the posture score, what a finding does after it is graded, notifications, retention and report branding. Each section is saved on its own.
 
-In the Keystone navigation, open the **Settings** group, then **Settings** (`/console/keystone/settings`).
+Open **Settings**, then **Settings**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-settings-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-settings.png" alt="Keystone Settings with repository scanning, scoring, retention, notifications and report branding sections"></picture><figcaption><p>Keystone Settings.</p></figcaption></figure>
-
-## Sections
-
-| Section | Settings |
+| You want to | Read |
 | --- | --- |
-| **Repository scanning** | **Evidence fingerprint key**: the managed key code scans use to fingerprint secret and private-key evidence without retaining the values. Keystone creates it in the realm. |
-| **Scoring** | **Severity weights** for **Critical**, **High**, **Medium** and **Low** behind the posture score |
-| **Retention** | **Retention windows** for **Negotiation transcripts**, **Resolved findings** and **Retired (gone) assets**. Assets and open findings are never trimmed. |
-| **Notifications** | When Keystone raises a notification |
-| **Report branding** | What exported reports carry |
+| Weigh severities in the posture score | [Scoring](#scoring) |
+| Change what a finding sets off | [Action policy](#action-policy) |
+| Choose notifications and retention | [Notifications and retention](#notifications-and-retention) |
+| Brand exported reports | [Report branding](#report-branding) |
 
-## Permissions
+## Scoring
 
-| Action | Permission | Built-in roles that have it |
+<figure><picture><source srcset="../.gitbook/assets/keystone-settings-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-settings.webp" alt="Keystone Settings with the list of sections, the evidence key of Repository scanning and the severity weights of Scoring"></picture><figcaption><p>Settings</p></figcaption></figure>
+
+1. The sections, grouped under **Scanning**, **Decisions** and **Data**. Select one to go to it.
+2. **Evidence key**: under **Repository scanning**, the key that fingerprints secrets found in source code, so that no secret is kept. Keep it stable: new key material changes every fingerprint.
+3. **Severity weights**: what one asset of each severity costs in the posture score, relative to the others. The score charges each asset for its worst open finding.
+
+Change a value, then save the section. Quantum readiness has no weight: an asset is exposed or it is not.
+
+## Action policy
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-settings-actions-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-settings-actions.webp" alt="The Action policy settings with the In force, Versions, Simulations and Deliveries views and the policy in force with its rules per channel"></picture><figcaption><p>Action policy</p></figcaption></figure>
+
+The action policy says what a finding does after it is graded: which notifications it sends, which tickets it opens, which lifecycle changes it requests and which gates it fails. A realm version can tighten the protected defaults, never hide one.
+
+1. **In force**: the policy that applies now, and how many rules it has for each channel.
+2. **Versions**: stage a new version with **Stage version**, then simulate it and activate it.
+3. **Simulations**: every simulation. A version is activated only from its newest simulation, while it is less than 24 hours old and covers every rule and event.
+4. **Deliveries**: the notifications, tickets and lifecycle changes sent. They retry on their own; one that failed for good waits for an operator.
+5. **Policy**: **Protected defaults**, or the realm version in force over them.
+
+## Notifications and retention
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-settings-notifications-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-settings-notifications.webp" alt="The Notifications and Retention settings of Keystone"></picture><figcaption><p>Notifications and retention</p></figcaption></figure>
+
+1. **Minimum severity**: notify about findings at this severity and above.
+2. **Certificate expiry warning**: how many days before a certificate expires to notify.
+3. **Notify on scan failure**: also notify when a scan could not be read to the end, including a scanner that stops reporting.
+4. **Negotiation transcripts**: how many days captured handshakes are kept. **Resolved findings** and **Retired assets** below it set the same for their history.
+
+Assets and open findings are never trimmed.
+
+## Report branding
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-settings-branding-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-settings-branding.webp" alt="The Report branding settings with the organization name and footer printed on every export"></picture><figcaption><p>Report branding</p></figcaption></figure>
+
+1. **Organization name**: printed on every exported posture report and CBOM of the realm.
+2. **Report footer**: printed at the foot of each page, such as **Confidential**.
+
+See [Reports](../reports/README.md).
+
+## Who can do what
+
+| To | You need |
+| --- | --- |
+| See settings | `keystone_targets:read` |
+| Change settings and the action policy | `keystone_rules:manage` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| View settings | `keystone_targets:read` (**Keystone Targets Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Change settings | `keystone_rules:manage` (**Keystone Rules Manage**) | `super_admin`, `realm_owner`, `security_admin` |
+| **Repository key setting unavailable** | The Control Plane does not return the realm's evidence key setting yet. | Update the Control Plane to the matching Keystone version. |
+| A section's save is not available, with a reason | You can see settings but not change them. | Ask for `keystone_rules:manage`. |
+| A version cannot be activated | Its newest simulation is older than 24 hours or does not cover every rule and event. | Simulate it again. |
 
-## Troubleshooting
-
-| Message | Meaning | What to do |
-| --- | --- | --- |
-| **Repository key setting unavailable** | The fingerprint key setting could not be read. | Retry; repository scans that need it fail with `SECRET_REF_001` until it resolves. |
-
-## Related
+## Next steps
 
 - [Posture Rules](../posture-rules/README.md)
 - [Reports](../reports/README.md)
-- [Notifications](/docs/platform)
+- [Cryptographic posture](../cryptographic-posture/README.md)

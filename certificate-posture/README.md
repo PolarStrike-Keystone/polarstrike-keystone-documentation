@@ -1,44 +1,54 @@
 ---
-description: "Read Certificate posture: certificate validity, expiry runway, issuing authorities, signature and public-key algorithms, and renewal priority."
+description: "Read the certificate inventory at a glance: how much is valid, what to renew first, how much time each certificate has left, who issued it, and which signature and key algorithms are still in use."
 tags: [Keystone, Certificates]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Certificate posture
 
-Certificate posture summarizes the certificate inventory: how much of it is valid, how much time each certificate has left, who issued it, and which signature and key algorithms are still in use. Use it to plan renewals before the shrinking CA/Browser Forum lifetimes catch you.
+Certificate posture summarizes every certificate Keystone found: how much of it is valid, what needs replacing first, how much time each certificate has left, who issued it, and which algorithms sign and protect it. Use it to plan renewals before the shorter certificate lifetimes of the coming years catch you out.
 
-In the Keystone navigation, select **Overview** > **Certificate posture** (`/console/keystone/certificate-posture`).
+Open **Overview**, then **Certificate posture**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-certificate-posture-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-certificate-posture.png" alt="Certificate posture with certificate validity and certificates by time to expiry, issuing authority and signature algorithm"></picture><figcaption><p>Certificate posture for the discovered certificates.</p></figcaption></figure>
+## Read validity and the renewal queue
 
-## What the view shows
+<figure><picture><source srcset="../.gitbook/assets/keystone-certificate-posture-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-certificate-posture.webp" alt="Certificate posture with the certificate validity score, the renewal queue, and certificates by time to expiry and by issuing authority"></picture><figcaption><p>Certificate posture</p></figcaption></figure>
 
-| Panel | Content |
+1. **Certificate validity** is the share of certificates that are valid and not near expiry, out of 100. Below the bar, **expired**, **expiring in 30 days** and **valid** each open those certificates in [Crypto Assets](../crypto-assets/README.md). Certificates without an expiry date count as **no expiry recorded**.
+2. **Renewal queue** lists the certificates to replace first: expired, expiring, with a weak key or signature, or self-signed, soonest expiry first. Select one to open it. **Certificate Lifecycle** opens the full list, where you issue replacements. See [Certificate Lifecycle](../certificate-lifecycle/README.md).
+3. **Certificates by time to expiry (count)** groups certificates by the time they have left, in steps that follow the shrinking maximum lifetime of public certificates: 200 days now, 100 days from 2027 and 47 days from 2029. **Renewals** opens Certificate Lifecycle.
+4. **Certificates by issuing authority (count)** shows who signed the certificates. One authority holding most of them is a risk of its own on renewal day. **Authorities** opens [Certificate Authorities](../certificate-authorities/README.md).
+
+**Export**, at the top right, downloads the page as a PDF or the realm's data. See [Reports](../reports/README.md#export-a-page-or-the-data).
+
+## Read algorithms and trust
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-certificate-posture-keys-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-certificate-posture-keys.webp" alt="Certificates by signature algorithm and by trust origin, and public keys by algorithm"></picture><figcaption><p>Algorithms and trust</p></figcaption></figure>
+
+Scroll down.
+
+1. **Certificates by signature algorithm (count)**: what signed each certificate. An algorithm that is no longer collision-resistant, such as SHA-1 or MD5, shows in the high severity colour.
+2. **Certificates by trust origin (count)**: **Publicly issued**, **Certificate authority** (issued by an authority you operate) or **Self-signed**. Select a part of the legend to hide it.
+3. **Public keys by algorithm (count)**: the algorithm and size of the public key behind each certificate and endpoint, such as RSA-2048 or EC-256.
+
+## Who can do what
+
+| To | You need |
 | --- | --- |
-| **Certificate validity** | Share of certificates that are valid and not near expiry: **expired**, **expiring ≤30d**, **valid**, **no expiry recorded** |
-| **Certificates by time to expiry (count)** | Bucketed to the CA/Browser Forum lifetime schedule: 200 days now, 100 from 2027, 47 from 2029 |
-| **Certificates by issuing authority (count)** | Who signed the estate |
-| **Certificates by signature algorithm (count)** | What signed each certificate, and where SHA-1 and MD5 signatures survive |
-| **Certificates by trust origin (count)** | Publicly issued, issued by an authority you operate, or self-signed |
-| **Public keys by algorithm (count)** | The public-key algorithm and size behind each certificate |
+| See certificate posture | `keystone_assets:read` |
+| Open the renewal queue and replace certificates | `keystone_assets:read`, then see [Certificate Lifecycle](../certificate-lifecycle/README.md#who-can-do-what) |
 
-The related Posture Rules include `cert.expired` (Certificate expired, `critical`), `cert.expiring_7d`, `cert.expiring_30d` (`medium`), `cert.not_yet_valid`, `cert.rsa_under_2048` (`high`) and `cert.ec_under_256` (`high`).
+## If something goes wrong
 
-## States and badges
-
-| Message | Meaning |
-| --- | --- |
-| **Certificate posture is awaiting inventory** | No certificate chains or expiry evidence have been discovered yet. |
-
-## Permissions
-
-| Action | Permission | Built-in roles that have it |
+| You see | Why | What to do |
 | --- | --- | --- |
-| Open the view | `keystone_assets:read` (**Keystone Assets Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
+| **Certificate posture is awaiting inventory** | No certificate has been discovered yet. | Select **Add a scan target** and scan a network. See [Quickstart](../quickstart.md). |
+| **No certificate needs replacing.** | No certificate is expired, expiring, weak or self-signed. | Nothing to do. |
+| **Issuer not reported** in the renewal queue | The scan did not read the issuer of that certificate. | Scan the endpoint again. |
+| **No subject or SAN** | The certificate names no subject or alternative name. | Open it to see what else identifies it. |
 
-## Related
+## Next steps
 
 - [Certificate Lifecycle](../certificate-lifecycle/README.md)
 - [Crypto Assets](../crypto-assets/README.md)

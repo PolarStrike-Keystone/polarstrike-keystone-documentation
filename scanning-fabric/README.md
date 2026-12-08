@@ -1,67 +1,89 @@
 ---
-description: "Understand the Scanning Fabric: scanner Nodes and the Control Plane as scanners, network zones and reachability, installed collector capabilities, and the scanner settings of a Node Policy."
+description: "See where Keystone scans run: the scanner Nodes and the Control Plane, the networks each can reach, and the network zones that route every scan to a scanner that reaches it."
 tags: [Keystone, Scanning Fabric, Node]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Scanning Fabric
 
-The Scanning Fabric is where Keystone scans run. A scanner is a Node whose Node Policy includes the `scanner` role, or the Control Plane itself when local execution is enabled. Network zones route each scan entry to a scanner that can reach it, and the capability manifest shows which collectors and adapters are installed. Nodes and their enrollment are managed in Infrastructure.
+The Scanning Fabric is where Keystone scans run. A scanner is a Node whose Node Policy has the `scanner` role, or the Control Plane itself when it is allowed to scan. Network zones send each scan to a scanner that can reach its target.
 
-In the Keystone navigation, select **Infrastructure** > **Scanning Fabric** (`/console/keystone/infrastructure/nodes`). The old `/keystone/zones` route opens the **Reachability** tab.
+Open **Infrastructure**, then **Scanning Fabric**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-scanning-fabric-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scanning-fabric.png" alt="Scanning Fabric reachability tab with scanning components and network zones"></picture><figcaption><p>Scanning components and network zones.</p></figcaption></figure>
-
-## What the view shows
-
-| Element | Content |
+| You want to | Read |
 | --- | --- |
-| **Add scanner** | **Scanner node** (**Enroll scanner node**: choose its policy and group, then install with a one-time token) or **This Control Plane** (**Configure Control Plane**: review local scan eligibility for the realm) |
-| **Reachability** | **Scanning components** (the server and enrolled scanner Nodes with their build and reachability evidence) and **Network zones**: **Zone**, **Reachability**, **CIDR coverage**, **Region**; each zone's **Routing boundary**, **Residency region** and **Bound scanner nodes** |
+| See the scanners and what they scan | [Read the fabric](#read-the-fabric) |
+| See which networks scanners reach | [See what scanners can reach](#see-what-scanners-can-reach) |
+| Open a network zone | [Open a zone](#open-a-zone) |
+| Add a zone for a private network | [Create a zone](#create-a-zone) |
+| Add a scanner | [Configure scanner Nodes](configure-scanner-nodes.md) |
 
-Zones are made as scanners report what they reach: a public zone for the internet, and a private zone per scanner for the ranges no zone covers yet. Name them, change their coverage, or add your own. CIDRs are mutually exclusive across private zones, so placement never has two valid answers. A zone's residency region feeds **Cryptographic evidence residency** in [Compliance posture](../compliance-posture/README.md).
+## Read the fabric
 
-### Scanner settings in the Node Policy
+<figure><picture><source srcset="../.gitbook/assets/keystone-fabric-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-fabric.webp" alt="Scanning Fabric on the Fabric tab with Add scanner, the Nodes healthy, Need attention, Offline and Control Plane figures and the topology from networks to the scanners that scan them"></picture><figcaption><p>Scanning Fabric</p></figcaption></figure>
 
-| Setting | Meaning | Default on a scanner Node | Default on this Control Plane |
-| --- | --- | --- | --- |
-| **Concurrency** | Simultaneous probes per scanner | 24 | 32 |
-| **Connections per second, whole scanner** | Rate limit across all targets | 100 | 100 |
-| **Connections per second, per target** | Rate limit per target | 10 | 10 |
-| **Connect timeout (ms)**, **Handshake timeout (ms)** | Probe timeouts | 10000 | 10000 |
-| **Max attempts** | Retries per probe | 3 | 3 |
-| **Lease batch** | Scan jobs a scanner leases at a time | 24 | 32 |
-| **Poll interval (s)** | How often a scanner asks for new scan jobs | 5 | 2 |
-| **Allow private and internal targets** | Lets the scanner probe private address ranges |
-| **Directories profiles may read** | Directories host profiles may name besides the places Keystone knows |
+1. **Reachability**: the network zones and the scanners. See [See what scanners can reach](#see-what-scanners-can-reach).
+2. **Add scanner**: enroll a scanner Node, or let the Control Plane scan. See [Configure scanner Nodes](configure-scanner-nodes.md).
+3. **Nodes healthy**: the scanner Nodes reporting well. **Need attention** and **Offline** beside it count the others.
+4. **Control Plane**: **Runs work** when it scans itself, **Stays out** when only Nodes scan.
+5. **Topology**: the networks that are scanned, the scanners that run the scans, and the Control Plane they report to. Select an item to open it.
 
-Keystone scanner Nodes have their own default Node group, separate from the defaults of other products.
+Below, **Nodes** lists the scanner Nodes with their health. **All Nodes** opens them in Infrastructure.
 
-## Permissions
+## See what scanners can reach
 
-| Action | Permission | Built-in roles that have it |
+<figure><picture><source srcset="../.gitbook/assets/keystone-fabric-reachability-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-fabric-reachability.webp" alt="The Reachability tab with the Zones and Scanners views, Create zone and each network zone with its reachability, CIDR coverage and region"></picture><figcaption><p>Reachability</p></figcaption></figure>
+
+Select **Reachability**.
+
+1. **Scanners**: each scanner with its build and the address ranges it reports it can reach.
+2. **Create zone**: add a zone for a private network. See [Create a zone](#create-a-zone).
+3. Select a zone to open it. See [Open a zone](#open-a-zone).
+4. **CIDR coverage**: the address ranges the zone covers.
+
+Zones are made as scanners report what they reach: a public zone for the internet, and a private zone for ranges that no zone covers yet. Name them, change their ranges, or add your own.
+
+## Open a zone
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-fabric-zone-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-fabric-zone.webp" alt="A network zone open in its sheet with its routing boundary, residency region, CIDR coverage and the scanner Nodes bound to it"></picture><figcaption><p>A network zone</p></figcaption></figure>
+
+1. **Routing boundary**: the zone's kind, **Residency region** and **CIDR coverage**. Ranges of private zones never overlap, so every target has one zone.
+2. **Bound scanner nodes**: the scanners that scan targets in a private zone. A public zone uses the Control Plane and needs none.
+
+A zone's residency region feeds **Cryptographic evidence residency** in [Compliance posture](../compliance-posture/README.md).
+
+## Create a zone
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-fabric-zone-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-fabric-zone-new.webp" alt="The Create network zone sheet with the zone name, its reachability kind, its CIDR ranges and its residency region"></picture><figcaption><p>Create a network zone</p></figcaption></figure>
+
+Select **Create zone**.
+
+1. **Zone name**, such as **Production private network**.
+2. **Reachability kind**: private or public.
+3. **CIDR ranges**: one range per line, IPv4 or IPv6. A range that overlaps another private zone is refused.
+4. **Residency region**: where the zone's evidence is kept, such as `eu-west`.
+
+Then bind the scanners that reach it. See [Configure scanner Nodes](configure-scanner-nodes.md#bind-it-to-a-zone).
+
+## Who can do what
+
+| To | You need |
+| --- | --- |
+| See scanners and zones | `keystone_scanners:read` |
+| Create and change zones, bind scanners, let the Control Plane scan | `keystone_scanners:manage` |
+| Enroll Nodes and change Node Policies | `nodes:manage` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| View scanners, zones, capabilities | `keystone_scanners:read` (**Keystone Scanners Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Create zones, bind Nodes, change local execution | `keystone_scanners:manage` (**Keystone Scanners Manage**) | `super_admin`, `realm_owner`, `security_admin` |
-| Edit the scanner settings of a Node Policy | `nodes:manage` (**Nodes Manage**) | `super_admin`, `realm_owner`, `node_operator` |
+| **No scanner nodes bound** | The private zone has no scanner. | Bind one. See [Configure scanner Nodes](configure-scanner-nodes.md#bind-it-to-a-zone). |
+| **No Node runs this yet** | No Node has a policy with the `scanner` role. | Enroll one. See [Configure scanner Nodes](configure-scanner-nodes.md). |
+| Scans stay queued | No scanner that reaches their targets is online. | Check the Nodes in the target's zone, or let the Control Plane scan. |
 
-## Tasks
+## Next steps
 
 - [Configure scanner Nodes](configure-scanner-nodes.md)
-
-## Troubleshooting
-
-| Code or message | Meaning | What to do |
-| --- | --- | --- |
-| `SCANNER_REQUIRES_NODE_IDENTITY` | A scanner-only route was called without a Node client certificate. | Only enrolled Nodes over mutual TLS can lease scan jobs. |
-| **No scanner nodes bound** | The private zone has no scanner. | Select **Add scanner node** on the zone. |
-| **Capability manifest was empty** | No scanner reported its capabilities. | Check that a scanner is online. |
-
-## Related
-
 - [Scanner capabilities](capabilities.md)
-
 - [Scans](../scans/README.md)
-- [Enroll a Node](/docs/platform)
-- [Working with other products](../working-with-other-products.md)

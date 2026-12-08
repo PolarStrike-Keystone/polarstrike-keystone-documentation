@@ -1,99 +1,135 @@
 ---
-description: "Understand Keystone scans: scan profiles per surface, scan runs and jobs, triggers, statuses, protected approvals and scan-finished webhooks."
+description: "Follow every scan across the surfaces Keystone discovers, open a run and its jobs, see what each job could not read, and get told when a scan finishes."
 tags: [Keystone, Scans]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Scans
 
-A scan is one execution of a scan profile. Each Discover view (Networks, Kubernetes Clusters, Databases, Repositories, Filesystem, Cloud KMS, Secret Managers) keeps the profiles for its surface; the Scans view monitors executions across every surface, traces each run to its profile, and lets you investigate incomplete work.
+A scan is one run of a scan profile. The profiles live on each Discover page, such as Networks or Repositories; **Scans** follows the runs of all of them, so you can see what ran, what it reached and what it could not read.
 
-In the Keystone navigation, select **Discover** > **Scans** (`/console/keystone/scans`).
+Open **Discover**, then **Scans**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-scans-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scans.png" alt="Scan runs list with profile, scan type, status, job outcomes, trigger and timing"></picture><figcaption><p>Scan runs across every surface.</p></figcaption></figure>
+| You want to | Read |
+| --- | --- |
+| Understand how a scan runs | [How a scan runs](#how-a-scan-runs) |
+| Find a run | [Follow scans](#follow-scans) |
+| See how far a run got | [Open a run](#open-a-run) |
+| See which targets a run reached | [Read the jobs](#read-the-jobs) |
+| Find out why a job stopped short | [Open a job](#open-a-job) |
+| Be told when a scan finishes | [Get a webhook when a scan finishes](#get-a-webhook-when-a-scan-finishes) |
 
 ## How a scan runs
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-scan-flow-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scan-flow.svg" alt="A scan profile is run by a manual, scheduled, API or CI trigger; protected profiles need approval from another operator; the scan run plans jobs that a scanner leases and executes; results become inventory and graded findings."></picture><figcaption><p>The path of a scan.</p></figcaption></figure>
+1. **Scan profile**: what to scan and how. See [Create a scan profile](create-a-scan-profile.md).
+2. **Start**: someone selects **Run** on the profile, or its schedule starts it. See [Run a scan](run-a-scan.md).
+3. **Approval**: a protected profile waits until a second person approves one scan. See [Approve a protected scan](approve-a-protected-scan.md).
+4. **Jobs run**: the run is split into one job per target, each placed on a scanner that can reach it. See [Scanning Fabric](../scanning-fabric/README.md).
+5. **Results**: each job stores what it found as soon as it finishes, so results arrive one endpoint, repository or folder at a time.
 
-## What the view shows
+While a scan runs, every Keystone page shows **Scanning** with the jobs finished of the jobs planned, and the result pages add new rows as they arrive.
 
-| Tab | Content |
+## Follow scans
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-scans-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scans.webp" alt="Scan runs with the Webhooks tab, the search box, the Run status, Scan type and Trigger filters and one row per scan"></picture><figcaption><p>Scans</p></figcaption></figure>
+
+1. **Webhooks**: who is told when a scan finishes. See [Get a webhook when a scan finishes](#get-a-webhook-when-a-scan-finishes).
+2. **Run status**: **Active**, **Needs attention** or **Completed or canceled**.
+3. **Scan type**: **Network**, **Source code**, **Database**, **Filesystem**, **Kubernetes**, **Cloud KMS** or **Secrets manager**.
+4. **Trigger**: **Manual**, **Scheduled**, **API**, **CI / client** or **Network discovery**.
+5. Select a run to open it. See [Open a run](#open-a-run).
+
+**Search scans** finds a run by its profile, its repository or its ID. **Jobs completed** shows how many of the run's jobs are done. **Needs attention** collects the runs that ended **Partial**, **Failed** or **Skipped**.
+
+| Status | Means |
 | --- | --- |
-| **Runs** | **Profile**, **Started from**, **Scan type**, **Status**, **Jobs completed**, **Trigger**, **Created**, **Duration**. A run that is still going has **Cancel scan** on its page. |
-| **Webhooks** | Subscriptions that receive every **Scan finished (any verdict)** event. They are not filtered by action policies. |
+| **Planning**, **Queued**, **Running** | The run is under way. It can be canceled. |
+| **Completed** | Every job read its whole scope. A job may still list details it could not decide. |
+| **Partial** | At least one job stopped short: it was canceled, hit a time or size limit, or could not read what it was sent to read. |
+| **Failed** | The run failed. |
+| **Skipped** | None of its jobs could be carried out. |
+| **Canceled** | Someone stopped it, with a reason. What it read before stays. |
 
-Opening a run (`/console/keystone/scans/<scan id>`) shows the **Run record** and its **Jobs**: **Target / source**, **Work type**, **Outcome**, **What it could not read**. Jobs update automatically, oldest first. Opening a job shows its execution details and coverage.
+## Open a run
 
-## Results as they arrive
+<figure><picture><source srcset="../.gitbook/assets/keystone-scan-run-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scan-run.webp" alt="A scan run page with Run record and the run's status, scan types, jobs completed, trigger, start and duration"></picture><figcaption><p>A scan run</p></figcaption></figure>
 
-Each job stores what it found as soon as it finishes, so a run's results come in one endpoint, repository or directory at a time. You do not wait for the whole run.
+1. **Run record**: who or what started the run, its timestamps and the counters it reported. See [Read the run record](#read-the-run-record).
+2. **Jobs completed**: the jobs done out of the jobs planned, and how many ended short.
+3. **Duration**: how long the run took, or has taken so far.
 
-| Where | What you see while a scan runs |
+Beside **Run record**, a link opens the profile the run came from. While the run is under way, **Cancel scan** stops it after you give a reason; a run started by CI is canceled from its pipeline instead.
+
+## Read the jobs
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-scan-run-jobs-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scan-run-jobs.webp" alt="The jobs of a scan run with the search box, the Work type and Outcome filters and each job with its target, work type, outcome and what it could not read"></picture><figcaption><p>Jobs of a run</p></figcaption></figure>
+
+Scroll to **Jobs**. Each job is one target of the run.
+
+1. **Search jobs** finds a job by its target, its ID or its diagnostic.
+2. **Work type** narrows the jobs to one kind of work, such as reading a TLS endpoint or a repository.
+3. **Outcome** narrows them to how they ended.
+4. **What it could not read**: the details the job could not decide, even when it completed. See the table below.
+5. Select a job to open it. See [Open a job](#open-a-job).
+
+| A job can list | Means |
 | --- | --- |
-| Page bar of every Keystone page | **Scanning \| N of M**: jobs finished of jobs planned, across the running scans. It opens **Scans**. |
-| Inventory, IT Assets, Findings and the other result pages | New rows and findings appear every 8 seconds. |
-| An open IT asset or crypto asset | **Scan: Being scanned now** while a running scan still has to read it. More findings may arrive. |
-| A repository in **Repositories** | **Being scanned now** next to its figures while its code is read. |
+| It refused a full handshake; its protocols and ciphers were read without one | A server that only speaks old protocols. What it offers is still graded. |
+| TLS 1.3 suites this scanner cannot offer were not tried | A FIPS scanner cannot offer those suites, so whether the server accepts them is not known. |
+| Some older cipher offers got no answer | The server dropped those offers. What it accepted is graded. |
+| Read at one of its addresses | The name resolves to several addresses and one was read. |
+| Files are not source code, or the project keeps them out | Files outside the languages Keystone reads, or excluded by the project. |
+| Places in the code could not be followed to the end | Values whose origin the analyzer could not trace. |
+| New crypto assets were not stored: the License limit is reached | The job read them and its findings stand, but they are not in the inventory. |
 
-| Scan type | Surface |
+## Open a job
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-scan-job-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scan-job.webp" alt="A scan job open in its sheet with the Execution and diagnostics and Coverage tabs and its execution record with the scanner that ran it and its attempts"></picture><figcaption><p>A scan job</p></figcaption></figure>
+
+1. **Execution & diagnostics** and **Coverage**: why the job ended as it did, and what it reported it read.
+2. **Execution record**: the target, the outcome and when the job was created and last updated.
+3. **Executor**: the scanner Node that ran the job.
+4. **Attempts**: how often a scanner tried it. A job a scanner dropped is handed to another one.
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-scan-job-coverage-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scan-job-coverage.webp" alt="The Coverage tab of a scan job with what the job reported it read"></picture><figcaption><p>Coverage of a job</p></figcaption></figure>
+
+**Coverage** lists what the job reported it read, such as addresses, files or records, and the limits it reached. A missing counter is not zero, and a completed job does not mean the target is secure.
+
+## Read the run record
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-scan-run-record-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scan-run-record.webp" alt="The run record of a scan with its identity, its timestamps and the counters the run reported"></picture><figcaption><p>Run record</p></figcaption></figure>
+
+1. **Identity**: the run's status, its source, its trigger and its scan types.
+2. **Timestamps**: when it was created, started, last updated and finished.
+3. **Reported run counters**: every counter the run reported.
+
+A canceled run adds **Cancellation**: who canceled it and why.
+
+## Get a webhook when a scan finishes
+
+Select **Webhooks**, then **Add webhook**. Give a **Name** and an **Endpoint URL**, tick **Scan finished (any verdict)**, choose the **Authentication**, and select **Add webhook**. Keystone then sends every finished scan, whatever its result, to that address as JSON. Credentials are kept as references to secrets.
+
+## Who can do what
+
+| To | You need |
 | --- | --- |
-| **Network** | Hosts, domains, discovery and TLS endpoints |
-| **Source code** | Repository and source-directory profiles |
-| **Database** | Database listeners and managed database posture |
-| **Filesystem** | Cryptographic material and configuration at rest |
-| **Kubernetes** | Registered clusters and namespace-level discovery |
-| **Cloud KMS** | Cloud key-management accounts and key posture |
-| **Secrets manager** | Secret-manager metadata and configuration posture |
+| See runs, jobs and approvals | `keystone_targets:read` |
+| Create and change profiles and webhooks | `keystone_targets:manage` |
+| Run or cancel a scan, ask for an approval | `keystone_scans:execute` |
+| Approve or reject a protected scan | `keystone_scans:approve` |
 
-Triggers are **Manual**, **Scheduled**, **API**, **CI / client** and **Network discovery**.
+## If something goes wrong
 
-## States and badges
-
-| Run status | Meaning |
-| --- | --- |
-| `planning`, `queued`, `running` | Active; can be cancelled |
-| `completed` | Every job read its whole scope. Some jobs may list details they could not decide under **What it could not read** |
-| `partial` | At least one job stopped short: cancelled, cut off by a time or size limit, or unable to read what it was sent to read |
-| `failed` | The run failed |
-| `canceled` | Cancelled with an operational reason; completed evidence stays auditable |
-
-Job outcomes are counted as completed (and, of those, how many have limits), `partial`, `failed`, `skipped` and `canceled`.
-
-| Limit a completed job can list | Meaning |
-| --- | --- |
-| It refused a full handshake; its protocols and ciphers were read without one | A legacy-only server. Its protocols and ciphers are still graded |
-| TLS 1.3 suites this scanner cannot offer (ChaCha20-Poly1305, AES-CCM) were not tried | The FIPS scanner does not offer these suites, so whether the server accepts them is not known |
-| Some older cipher offers got no answer, Some protocol versions got no clear answer | The server dropped those offers. What it did accept is graded |
-| Read at one of its N addresses | The name resolves to several addresses and one was read |
-| N files are not source code, or the project keeps them out | Files outside the languages Keystone reads, or excluded by the project |
-| N places in the code could not be followed to the end | Values whose origin the analyzer could not trace |
-| N new crypto assets were not stored: the license limit is reached | The job read them and its findings stand, but they are not in the inventory |
-
-| Protected approval | Meaning |
-| --- | --- |
-| `pending` | Waiting for another operator |
-| `approved` | Can be used once before its deadline |
-| `rejected` | Refused with a rationale |
-
-## Permissions
-
-| Action | Permission | Built-in roles that have it |
+| You see | Why | What to do |
 | --- | --- | --- |
-| View runs, jobs, approvals | `keystone_targets:read` (**Keystone Targets Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Create and edit profiles, webhooks | `keystone_targets:manage` (**Keystone Targets Manage**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
-| Run, cancel, request approval | `keystone_scans:execute` (**Keystone Scans Execute**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
-| Approve or reject a protected scan | `keystone_scans:approve` (**Keystone Scans Approve**) | `super_admin`, `realm_owner`, `security_admin` |
+| A run ends **Partial** | A job stopped short. | Open the run, filter **Outcome** and read **What it could not read** on each job. |
+| **Use the scanner automation cancellation API for CI/client runs.** | The run was started by a pipeline. | Cancel it from the pipeline. |
+| **Coverage not reported** | The job reported no structured coverage. | Read its diagnostic, and do not take the run as complete. |
+| **Job not available** | The job is no longer in this run. | Close the sheet and refresh the jobs. |
 
-## Tasks
+## Next steps
 
 - [Create a scan profile](create-a-scan-profile.md)
 - [Run a scan](run-a-scan.md)
-- [Approve a protected scan](approve-a-protected-scan.md)
-
-## Related
-
 - [Scanning Fabric](../scanning-fabric/README.md)
-- [Findings](../findings/README.md)
-- [Error codes](../reference/error-codes.md)

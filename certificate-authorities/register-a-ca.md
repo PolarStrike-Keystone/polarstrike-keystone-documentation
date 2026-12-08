@@ -1,45 +1,68 @@
 ---
-description: "Connect a certificate authority to Keystone with its template fields and a secret-store credential reference, test it, and enable it for issuance."
+description: "Register a certificate authority for Keystone to issue replacement certificates through, with its credential kept in the secret store, then test it."
 tags: [Keystone, Certificate Authorities]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Register a certificate authority
 
-Register the authority Keystone should issue replacement certificates through. Each kind has its own template; secret fields are always references to the secret store.
+Register an authority when your services must trust certificates from it rather than from the Control Plane. Each kind has its own settings, and every credential is a reference to a secret, never typed into the form.
 
-## Before you begin
-
-- `keystone_ca:manage`: [Permissions](../reference/permissions.md).
-- For external kinds, the authority's credential stored as a Core Secret: [Secrets](/docs/platform).
-- Network access from the Control Plane to the authority: [Certificate Authorities](README.md).
+Before you start, you need `keystone_ca:manage`. Store the authority's credential as a secret first, and make sure the Control Plane can reach the authority over the network.
 
 ## Add the authority
 
-1. In the Keystone navigation, select **Manage Lifecycle** > **Certificate Authorities**, then **Add certificate authority**.
-2. Under **Authority**, choose the **CA type**: **Control Plane CA**, **HashiCorp Vault PKI**, **Microsoft AD CS** or the ACME type (`acme`).
-3. Under **Connection**, enter a **Name**, for example the issuing CA it represents, and complete the template fields for the kind, such as the Vault mount and role, the AD CS certsrv endpoint, or the ACME directory and challenge responder.
-4. Choose the credential reference for each secret field.
-5. Keep **Enabled (available for issuance)** on and select **Add certificate authority**.
+<figure><picture><source srcset="../.gitbook/assets/keystone-ca-add-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-ca-add.webp" alt="The Add a certificate authority sheet with HashiCorp Vault PKI chosen as the CA type, the name, the Vault address, mount and role, and Add certificate authority"></picture><figcaption><p>Add a certificate authority</p></figcaption></figure>
 
-## Test it
+Open **Manage Lifecycle**, then **Certificate Authorities**, and select **Add certificate authority**.
 
-Select **Test** on the row. Kinds with a live reachability test check the connection with the stored credential.
+1. **CA type**: the kind of authority. Its settings appear under **Connection** once you choose it.
+2. **Name**: how the authority is shown when you issue a certificate, such as the issuing CA it stands for.
+3. The address of the authority, such as the **Vault URL**.
+4. The rest of the settings of its kind, such as the **PKI mount** and **PKI role** for Vault. Further down, a credential reference and **Enabled (available for issuance)**.
+5. **Add certificate authority** registers it.
+
+| Type | Settings to have ready |
+| --- | --- |
+| **HashiCorp Vault PKI** | **Vault URL**, **PKI mount**, **PKI role**, and the **Vault token** as a secret. A **Namespace (Enterprise)** if you use one. |
+| **Microsoft AD CS** | **Enrollment base URL (certsrv)**, **Enrollment username**, **Certificate template**, and the **Enrollment password** as a secret. |
+| **ACME** | **ACME directory URL**, **Account contact email**, **Challenge type**, **Challenge responder URL**, and the account and responder credentials as one secret. You also accept the authority's terms of service. |
+
+Every kind also takes an **Additional trusted CA bundle (PEM)** when the authority's own address uses a certificate the Control Plane does not trust yet.
+
+## Test, disable or delete an authority
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-ca-actions-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-ca-actions.webp" alt="The More actions menu of a certificate authority with Test, Disable and Delete"></picture><figcaption><p>Test, disable or delete</p></figcaption></figure>
+
+Select the authority in the list, then **More actions**.
+
+1. **Test** reaches the authority with the stored credential. The result shows under **Status** in the list.
+2. **Disable** keeps the authority but stops new issuance through it. **Enable** takes it back.
+3. **Delete** removes it after you confirm. Certificates already issued through it stay valid.
 
 {% hint style="success" %}
-The authority shows **Enabled** and a healthy **Status**, and appears in the authority list when you issue a certificate.
+The authority reads **Enabled** with a healthy **Status**, and it appears under **Signed by** when you issue a certificate. See [Issue a replacement certificate](../certificate-lifecycle/issue-a-certificate.md).
 {% endhint %}
 
-## Troubleshooting
+## Who can do what
 
-| Symptom | Meaning | What to do |
+| To | You need |
+| --- | --- |
+| Add, change, test, enable, disable and delete authorities | `keystone_ca:manage` |
+| Issue a certificate through one | `keystone_clm:issue` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| **Test** fails | The authority or credential was refused. | Check the endpoint and the secret reference. |
-| Deleting an authority | New issuance through it stops; issued certificates are unaffected. | Confirm only when no renewal depends on it. |
+| **Add certificate authority** is not available, with a reason | A required setting or the credential is missing. | Complete every field marked required and choose the secret. |
+| **Test** leaves **Status** at **Error** | The authority could not be reached, or it refused the credential. | Check the address, the trusted CA bundle and the secret. |
+| The authority is missing under **Signed by** | It is disabled. | Select it, then **More actions** and **Enable**. |
+| **Revoke** is not available on its certificates | This kind cannot revoke through Keystone. | Revoke at the authority itself. |
 
 ## Next steps
 
 - [Issue a replacement certificate](../certificate-lifecycle/issue-a-certificate.md)
-- [Certificate Lifecycle](../certificate-lifecycle/README.md)
 - [Certificate Authorities](README.md)
+- [Certificate Lifecycle](../certificate-lifecycle/README.md)

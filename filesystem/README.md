@@ -1,55 +1,93 @@
 ---
-description: "Understand the Filesystem view: bounded host and filesystem discovery of keys, certificates, trust stores, crypto policy, service TLS, hardware providers and secrets-manager clients."
+description: "See the keys, certificates, trust stores and cryptographic settings kept on your hosts, host by host and file by file, and choose what scanner Nodes read on them."
 tags: [Keystone, Filesystem, Hosts]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Filesystem
 
-Filesystem, titled **Hosts & Filesystems**, shows cryptographic material and configuration at rest: keys, certificates, trust stores, OS crypto policy, service TLS configuration (for example OpenSSL, OpenSSH, nginx, Apache, HAProxy, Envoy and Java security settings), HSM and TPM providers, installed crypto packages, and metadata-only secrets-manager client configuration. A host profile says what Nodes read on their hosts.
+Filesystem, titled **Hosts & Filesystems**, shows the cryptography kept on your hosts: keys, certificates, trust stores, keystores, cryptographic policy, the TLS and SSH settings of services, hardware security modules and secrets-manager clients. Scanner Nodes read their own hosts with a host profile.
 
-In the Keystone navigation, select **Discover** > **Filesystem** (`/console/keystone/filesystem`).
+Open **Discover**, then **Filesystem**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-filesystem-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-filesystem.png" alt="Hosts and Filesystems inventory of keys, certificates and configuration found at rest"></picture><figcaption><p>Cryptographic material found at rest.</p></figcaption></figure>
-
-## What the view shows
-
-| Tab | Content |
+| You want to | Read |
 | --- | --- |
-| **Hosts** | Every scanned host with **Scanned directories**, **Files with cryptography**, **Cryptographic objects** and **Last observed**. Opening a host shows its directories and files as a tree; a file shows the cryptography in it and its findings, and each opens in its sheet |
-| **Scan Profiles** | **Host scan profiles** with **New host profile** |
+| Compare hosts | [Read the hosts](#read-the-hosts) |
+| Explore one host | [Open a host](#open-a-host) |
+| List a host's findings | [Read its findings](#read-its-findings) |
+| Choose what Nodes read | [Add a host profile](#add-a-host-profile) |
 
-What was found is graded on **Findings** > **Hosts & Filesystems**.
+## Read the hosts
 
-## What a host profile reads
+<figure><picture><source srcset="../.gitbook/assets/keystone-filesystem-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-filesystem.webp" alt="Hosts and Filesystems with the Scan Profiles tab, the search box and each scanned host with its scanned directories, files with cryptography, cryptographic objects and when it was last observed"></picture><figcaption><p>Hosts and Filesystems</p></figcaption></figure>
 
-| Choice | What each Node reads |
+**Hosts** lists every host a scan has read. **Search hosts** finds a host by its name or a scanned directory.
+
+1. **Scan Profiles**: what Nodes read and when. See [Add a host profile](#add-a-host-profile).
+2. Select a host to open it. See [Open a host](#open-a-host).
+3. **Files with cryptography**: the files that hold or configure cryptography.
+4. **Cryptographic objects**: the keys, certificates and settings in those files. **Last observed** beside it is the last scan.
+
+## Open a host
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-filesystem-host-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-filesystem-host.webp" alt="A scanned host with its findings by severity, cryptographic objects and last scan, the explorer of its scanned directories and the Files and Findings views"></picture><figcaption><p>A scanned host</p></figcaption></figure>
+
+1. **Findings**: the host's findings, then how many of each severity, its **Cryptographic objects** and its **Last scan**.
+2. **Scan profiles** opens the host profiles.
+3. The explorer, one folder per scanned directory. Select a folder or a file; **Go to file** finds one by its path.
+4. **Files** and **Findings**: what is in the place you chose, or its findings. For a file, **Text** shows its content, read from the host when you open it, with secrets blanked.
+5. A folder or file with its **Worst severity** and its **Findings**. Select it to open it.
+
+## Read its findings
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-filesystem-host-findings-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-filesystem-host-findings.webp" alt="The findings on a scanned host with the Severity filter and each finding with its file, severity and when it was found"></picture><figcaption><p>Findings on a host</p></figcaption></figure>
+
+Select **Findings**.
+
+1. **Severity** narrows the findings.
+2. **File**: where the finding is, inside its scanned directory.
+3. Select a finding to open it.
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-filesystem-finding-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-filesystem-finding.webp" alt="A host finding with where the file is, what was found and how to fix it"></picture><figcaption><p>A host finding</p></figcaption></figure>
+
+1. **Where**: the file, the crypto asset and IT asset it belongs to, the host, the scanned directory, what it is and whether it matters for post-quantum.
+2. **What was found**: what the scanner read, such as a key without a passphrase.
+3. **How to fix**: the change, the state to reach and the steps.
+
+**Open the finding record** opens it in [Findings](../findings/README.md) to decide it or create a ticket.
+
+## Add a host profile
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-filesystem-profile-new-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-filesystem-profile-new.webp" alt="The New host profile sheet with what each Node reads, the places it reads and the places of your own to add per operating system"></picture><figcaption><p>A new host profile</p></figcaption></figure>
+
+Select **Scan Profiles**, then **New host profile**.
+
+1. **What is read**: each Node reads the places of its own operating system that exist on it, and nothing else.
+2. **Read**: **Where cryptography is configured and kept**, or **Directories I name** to read only those directories and everything beneath them.
+3. **Places**: the kinds of place to read, such as certificates and trust stores, SSH, web servers and proxies, databases, VPN, message brokers, containers and secrets managers. One profile serves every operating system.
+4. **More on Linux**: places of your own, and the same for Windows and macOS. `*` is any name and `**` any depth.
+
+Under **Nodes**, **Run on** is **Every scanner Node** or **Nodes I choose**. A Node reads a place of your own only under the directories its Node Policy allows. See [Configure scanner Nodes](../scanning-fabric/configure-scanner-nodes.md). Then choose when it scans and create it. See [Create a scan profile](../scans/create-a-scan-profile.md).
+
+## Who can do what
+
+| To | You need |
 | --- | --- |
-| **Where cryptography is configured and kept** | The **Places** you keep checked, in the locations of the Node's own operating system, and any location you add for Linux, Windows or macOS. `*` is any name and `**` any depth. |
-| **Directories I name** | Those directories and everything beneath them |
+| See hosts and their files | `keystone_targets:read` |
+| See host findings | `keystone_findings:read` |
+| Create and change host profiles | `keystone_targets:manage` |
+| Run them | `keystone_scans:execute` |
 
-Places cover certificates and trust stores, SSH, cryptographic policy and libraries, web servers and proxies, databases, mail and directory services, VPN, message brokers, Kubernetes and containers, secrets managers, and installed cryptographic packages. One profile serves every operating system: a Linux Node reads `/etc/ssh`, a Windows Node `C:\ProgramData\ssh`. A place that is not on a host is no failure.
+## If something goes wrong
 
-**Run on** is every scanner Node, or Nodes you choose. A Node reads the places Keystone knows without further settings. It reads a location or directory of your own only under **Directories profiles may read** in its Node Policy. See [Configure scanner Nodes](../scanning-fabric/configure-scanner-nodes.md).
-
-Limits such as **Directories** (default 250000), **Candidate files**, **Directory depth** (default 128) and **Duration (ms)** bound each scan. A reached limit makes coverage partial.
-
-## Permissions
-
-| Action | Permission | Built-in roles that have it |
+| You see | Why | What to do |
 | --- | --- | --- |
-| Open the view | `keystone_targets:read` (**Keystone Targets Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Create and edit profiles | `keystone_targets:manage` (**Keystone Targets Manage**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
-| Run a profile | `keystone_scans:execute` (**Keystone Scans Execute**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
-| See filesystem findings | `keystone_findings:read` (**Keystone Findings Read**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
+| **No host has been scanned** | No host profile has run yet. | Add a host profile and run it. |
+| A place of your own was not read | The Node Policy does not allow that directory. | Add it to the directories the Node may read. See [Configure scanner Nodes](../scanning-fabric/configure-scanner-nodes.md). |
+| The run reads partial | The scan reached a limit, such as the number of directories or its time. | Raise the limit on the profile, or narrow what it reads. |
 
-## Tasks
-
-- [Create a scan profile](../scans/create-a-scan-profile.md)
-- [Run a scan](../scans/run-a-scan.md)
-
-## Related
+## Next steps
 
 - [Findings](../findings/README.md)
 - [Scanning Fabric](../scanning-fabric/README.md)

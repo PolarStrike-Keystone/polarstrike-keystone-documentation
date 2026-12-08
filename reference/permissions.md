@@ -2,12 +2,12 @@
 description: "Every permission Keystone checks, its risk level, what it allows, which navigation items need it, and which built-in roles hold it."
 tags: [Keystone, Permissions, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Permissions
 
-Keystone authorizes each route against one permission. The Console hides navigation items you cannot open and disables actions you cannot perform. Assign permissions through roles, see [Roles and users](/docs/platform).
+Keystone checks one permission for each request. The Console hides navigation items you cannot open, and an action you cannot perform is unavailable with a reason that names the permission. Administrators assign permissions through roles.
 
 ## Navigation
 
@@ -15,6 +15,7 @@ Keystone authorizes each route against one permission. The Console hides navigat
 | --- | --- |
 | **Cryptographic posture**, **Compliance posture** | `keystone_targets:read` |
 | **Certificate posture** | `keystone_assets:read` |
+| **Post-quantum migration**, **Reports** | `keystone_reports:read` |
 | **Networks**, **Databases** | `keystone_assets:read` |
 | **Kubernetes Clusters** | `keystone_scanners:read` |
 | **Repositories** | `keystone_findings:read` |
@@ -23,7 +24,6 @@ Keystone authorizes each route against one permission. The Console hides navigat
 | **IT Assets**, **Crypto Assets** | `keystone_assets:read` |
 | **Findings** | `keystone_findings:read` |
 | **Posture Rules** | `keystone_rules:read` |
-| **Reports** | `keystone_reports:read` |
 | **Certificate Lifecycle**, **Certificate Authorities** | `keystone_assets:read` |
 | **Scanning Fabric** | `keystone_scanners:read` |
 | **Settings** | `keystone_targets:read` |
@@ -53,18 +53,26 @@ Keystone authorizes each route against one permission. The Console hides navigat
 | `keystone_reports:manage` | Keystone Reports Manage | medium | Generate and schedule reports and CBOM exports |
 | `keystone_imports:read` | Keystone Imports Read | medium | View import sources and history |
 | `keystone_imports:manage` | Keystone Imports Manage | high | Upload CBOMs and delete sources |
-| `keystone_keys:rotate` | Keystone Keys Rotate (Legacy) | critical | Legacy compatibility grant; governed operations use the split lifecycle permissions |
+| `keystone_keys:rotate` | Keystone Keys Rotate (Legacy) | critical | Kept for older roles only; lifecycle operations use the four lifecycle permissions |
 
 ## Built-in roles
 
 | Role | Keystone permissions |
 | --- | --- |
-| `super_admin`, `realm_owner`, `security_admin` | All Keystone permissions |
-| `security_analyst` | `keystone_targets:read`, `keystone_targets:manage`, `keystone_scans:execute`, `keystone_assets:read`, `keystone_lifecycle:read`, `keystone_lifecycle:request`, `keystone_findings:read`, `keystone_findings:manage`, `keystone_rules:read`, `keystone_scanners:read`, `keystone_reports:read`, `keystone_reports:manage`, `keystone_imports:read`, `keystone_imports:manage` |
-| `auditor` | Read permissions |
+| **Super Admin**, **Realm Owner**, **Security Administrator** | All Keystone permissions |
+| **Security Analyst** | `keystone_targets:read`, `keystone_targets:manage`, `keystone_scans:execute`, `keystone_assets:read`, `keystone_lifecycle:read`, `keystone_lifecycle:request`, `keystone_findings:read`, `keystone_findings:manage`, `keystone_rules:read`, `keystone_scanners:read`, `keystone_reports:read`, `keystone_reports:manage`, `keystone_imports:read`, `keystone_imports:manage` |
+| **Auditor** | Read permissions |
 
-## Related
+## If something goes wrong
+
+| You see | Why | What to do |
+| --- | --- | --- |
+| A navigation item is missing | Your roles lack the permission to open it. | Ask your administrator for the permission in the Navigation table. |
+| An action is unavailable, with a reason | Your roles lack the permission it names. | Ask your administrator for that permission. |
+| You can request a lifecycle operation but not approve it | Approval needs `keystone_lifecycle:approve`, held apart on purpose. | Ask a second person who holds it. |
+
+## Next steps
 
 - [Before you begin](../before-you-begin.md)
 - [Error codes](error-codes.md)
-- [Roles and users](/docs/platform)
+- [Findings](../findings/README.md)

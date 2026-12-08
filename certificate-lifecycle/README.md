@@ -1,75 +1,74 @@
 ---
-description: "Understand Certificate Lifecycle: renewal candidates, managed certificate issuance with sealed private keys, and governed lifecycle operations with approval, execution and independent verification."
+description: "Find the certificates to replace, follow the certificates Keystone issued until a scan proves them deployed, and follow the governed lifecycle operations that change live keys."
 tags: [Keystone, Certificate Lifecycle]
 publishedAt: "2026-11-20"
-updatedAt: "2026-11-20"
+updatedAt: "2026-12-05"
 ---
 
 # Certificate Lifecycle
 
-Certificate Lifecycle, titled **Cryptographic Lifecycle**, covers certificate issuance, key rotation, approval and independent verification. It lists the certificates that should be replaced, issues strong replacements through a configured certificate authority, and runs governed lifecycle operations that a second operator approves and Keystone verifies against fresh evidence.
+Certificate Lifecycle, titled **Cryptographic Lifecycle**, is where weak and expiring certificates are replaced and live keys are changed. Keystone issues the replacement through a certificate authority, and every change to live material waits for a second person and ends only when fresh scan evidence proves it.
 
-In the Keystone navigation, select **Manage Lifecycle** > **Certificate Lifecycle** (`/console/keystone/clm`).
+Open **Manage Lifecycle**, then **Certificate Lifecycle**.
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-certificate-lifecycle-dark.png" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-certificate-lifecycle.png" alt="Cryptographic Lifecycle with renewal candidates and issued certificates"></picture><figcaption><p>Renewal candidates and issued certificates.</p></figcaption></figure>
-
-## What the view shows
-
-| Section | Content |
+| You want to | Read |
 | --- | --- |
-| **Renewal candidates** | Certificates that should be replaced (expiring, weak key, weak signature or self-signed): **Subject**, **Key**, **Signature**, **Expires**, with **Issue** or **Replace** |
-| **Issued certificates** | Managed replacements: **Subject**, **Key algo**, **Status**, **Key custody**, **Serial**, **Valid until**, **Issued**, **Replacement**, **Issuance recovery**, **Deployment proof**, **Lifecycle** |
-| Lifecycle operations | Governed operations with their preview, approval, execution, verification and rollback |
+| See which certificates to replace | [Find certificates to replace](#find-certificates-to-replace) |
+| Follow a certificate Keystone issued | [Follow issued certificates](#follow-issued-certificates) |
+| Follow a change to a live key or certificate | [Follow lifecycle operations](#follow-lifecycle-operations) |
+| Replace a certificate now | [Issue a replacement certificate](issue-a-certificate.md) |
 
-Private keys of issued certificates are sealed in shared Secrets and exported in the issuance response only once.
+## Find certificates to replace
 
-### Governed operation kinds
+<figure><picture><source srcset="../.gitbook/assets/keystone-clm-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-clm.webp" alt="Certificate Lifecycle on Renewal candidates, with the Reason and Key algorithm filters and each certificate to replace with its key, signature and expiry"></picture><figcaption><p>Renewal candidates</p></figcaption></figure>
 
-| Kind | Meaning |
+**Renewal candidates** lists the certificates found by scans that should be replaced.
+
+1. **Operations** and **Issued certificates** are the other two views of the page. See [Follow issued certificates](#follow-issued-certificates) and [Follow lifecycle operations](#follow-lifecycle-operations).
+2. **Reason**: **Expired**, **Expiring within 30 days**, **Weak key**, **Weak signature** or **Self-signed**.
+3. **Key algorithm**: **RSA**, **EC**, **Ed25519**, **Ed448**, **DSA** or **Other**.
+4. Select a certificate, then **Issue a replacement**. See [Issue a replacement certificate](issue-a-certificate.md).
+
+The list starts with the certificate that expires first. A certificate leaves it once a scan no longer finds it weak or expiring.
+
+## Follow issued certificates
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-clm-issued-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-clm-issued.webp" alt="Issued certificates with Request certificate, the Status and Key algorithm filters and each certificate Keystone issued with its status, key custody, serial and validity"></picture><figcaption><p>Issued certificates</p></figcaption></figure>
+
+Select **Issued certificates**. Each row is a certificate Keystone issued, from the request to its proof on the service.
+
+1. **Request certificate** issues a certificate that replaces nothing.
+2. **Status** narrows the list: **Issuing**, **Indeterminate**, **Issued**, **Deployed**, **Verified**, **Retired**, **Revoked** or **Failed**.
+3. **Key custody**: **Sealed** when Keystone holds the private key in Secrets.
+4. **Deployment proof**: **Record deployment** once the certificate is on the service. A scan then has to see it there before it reads **Verified**.
+
+**Issuance recovery** reads **Not needed** unless the authority's answer was lost; see [Recover an interrupted issuance](issue-a-certificate.md#recover-an-interrupted-issuance). **Lifecycle** offers **Retire** for a verified certificate and **Revoke** while it is valid.
+
+## Follow lifecycle operations
+
+A lifecycle operation changes live material: it turns on automatic rotation for a cloud KMS key, rotates a database's TDE master key, or deploys, verifies, retires or revokes a certificate. Each one moves through the same steps: you preview the change and request it with a reason, a second person approves it, Keystone checks it again and executes it once, and fresh evidence verifies it. No one person can take it from request to execution alone. Select **Operations** to follow them, and see [Request a lifecycle operation](request-a-lifecycle-operation.md).
+
+## Who can do what
+
+| To | You need |
 | --- | --- |
-| `kms_enable_rotation` | Turn on automatic rotation for a cloud KMS key, with an approved cadence that is read back during verification |
-| `tde_rotate_master_key` | Rotate a database TDE master key, after database safety preconditions |
-| `certificate_deploy` | Deploy an issued certificate to its endpoints |
-| `certificate_verify` | Verify the deployed certificate with fresh evidence |
-| `certificate_retire` | Retire a certificate |
-| `certificate_revoke` | Revoke a certificate through its authority |
+| See renewal candidates and issued certificates | `keystone_assets:read` |
+| See lifecycle operations | `keystone_lifecycle:read` |
+| Issue a certificate, or recover an interrupted issuance | `keystone_clm:issue` |
+| Record a deployment, retire or revoke a certificate, request or cancel an operation | `keystone_lifecycle:request` |
+| Approve an operation | `keystone_lifecycle:approve` |
+| Execute, verify, reconcile or roll back an operation | `keystone_lifecycle:execute` |
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-lifecycle-flow-dark.svg" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-lifecycle-flow.svg" alt="A lifecycle operation moves from pending_approval to approved, executing, applied, verifying and verified; it can become indeterminate or failed, and rollback moves through rollback_pending, rolling_back and rolled_back."></picture><figcaption><p>Governed lifecycle operation states.</p></figcaption></figure>
+## If something goes wrong
 
-## States and badges
-
-| State | Meaning |
-| --- | --- |
-| `pending_approval` | Requested; waits for an independent approver |
-| `approved`, `executing`, `applied` | Approved and being applied |
-| `indeterminate` | The provider outcome is unknown; Keystone does not retry blindly |
-| `verifying`, `verified` | Independent verification against fresh evidence |
-| `failed` | The operation or its verification failed |
-| `rollback_pending`, `rolling_back`, `rolled_back` | Rollback of an applied change |
-| `canceled` | Cancelled before execution |
-
-| Key custody | Meaning |
-| --- | --- |
-| **Sealed**, **Sealed for recovery** | The private key is held in Secrets |
-| **Not sealed** | No private key is held |
-
-## Permissions
-
-| Action | Permission | Built-in roles that have it |
+| You see | Why | What to do |
 | --- | --- | --- |
-| View the view, preview operations | `keystone_assets:read`, `keystone_lifecycle:read` | `super_admin`, `realm_owner`, `security_admin`, `security_analyst`, `auditor` |
-| Issue a certificate | `keystone_clm:issue` (**Keystone Certificates Issue**) | `super_admin`, `realm_owner`, `security_admin` |
-| Request or cancel an operation | `keystone_lifecycle:request` (**Keystone Lifecycle Request**) | `super_admin`, `realm_owner`, `security_admin`, `security_analyst` |
-| Approve an operation | `keystone_lifecycle:approve` (**Keystone Lifecycle Approve**) | `super_admin`, `realm_owner`, `security_admin` |
-| Execute, reconcile, verify, roll back | `keystone_lifecycle:execute` (**Keystone Lifecycle Execute**) | `super_admin`, `realm_owner`, `security_admin` |
+| **No renewal candidates** | No certificate found by scans is expiring, weak or self-signed, or nothing has been scanned yet. | Check [Scans](../scans/README.md) before reading it as a healthy estate. |
+| **Provider recovery required** under **Issuance recovery** | The authority's answer was lost and Keystone cannot recover it on its own. | Inspect the request at the authority. Keystone never sends the same request twice. |
+| **Revoke** is not available, with a reason | The authority that issued the certificate cannot revoke through Keystone, or it is no longer configured. | Revoke at the authority itself, or register it again in [Certificate Authorities](../certificate-authorities/README.md). |
 
-## Tasks
+## Next steps
 
 - [Issue a replacement certificate](issue-a-certificate.md)
 - [Request a lifecycle operation](request-a-lifecycle-operation.md)
-
-## Related
-
 - [Certificate Authorities](../certificate-authorities/README.md)
-- [Certificate posture](../certificate-posture/README.md)
-- [Findings](../findings/README.md)

@@ -1,51 +1,87 @@
 ---
-description: "Bind a GitHub, GitLab, Azure DevOps, Bitbucket Cloud or generic Git repository to Keystone and scan it on the server, a scanner Node or in CI."
-tags: [Keystone, Repositories]
+description: "Register a repository so Keystone can scan it and a pipeline can send its results under the same project key, choose how it is read and set the gate that fails a pipeline."
+tags: [Keystone, Repositories, CI]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-02"
+updatedAt: "2026-12-05"
 ---
 
 # Register a repository
 
-A repository binding gives a repository a stable project key, a provider identity and a credential, so Keystone can scan it on the server or a scanner Node, and so CI scans of the same repository land in the same place.
+A registered repository has a project key, a way for Keystone to read it, and a pipeline gate. Keystone scans it on the server or a scanner Node, and a pipeline that runs the local and CI scanner sends its results to the same place.
 
-## Before you begin
+Before you start, you need `keystone_targets:manage`. For a private repository, connect its host as an integration, or store a credential as a secret.
 
-- `keystone_targets:manage`, and `keystone_scans:execute` to start a scan: [Permissions](../reference/permissions.md).
-- For a private repository, an installed provider connection or a credential in Core Secrets: [Secrets](/docs/platform).
-- The evidence fingerprint key, which Keystone creates in the realm: [Settings](../settings/README.md).
+| You want to | Read |
+| --- | --- |
+| Say which repository it is | [Name the repository](#name-the-repository) |
+| Give it a key and access | [Set its key and access](#set-its-key-and-access) |
+| Decide when a pipeline fails | [Set the pipeline gate](#set-the-pipeline-gate) |
+| Scan in your own pipeline | [Scan in a pipeline](#scan-in-a-pipeline) |
 
-## Register the binding
+## Name the repository
 
-1. In the Keystone navigation, select **Discover** > **Repositories**, then the **Repository & CI** tab.
-2. Select **Register repository**.
-3. Choose the provider: **GitHub**, **GitLab**, **Azure DevOps**, **Bitbucket Cloud** or **Generic Git**.
-4. Enter the repository URL and the **Default branch** (or keep **Provider default**). Select **Suggest key** for a **Project key**.
-5. Choose the credential: **Public repository / no credential**, **Installed provider connection**, or **Core Secrets credential** (**HTTP Basic / provider token** or **Bearer token**).
-6. Optionally tighten the budgets (**Maximum files**, **Maximum total bytes**, **Maximum duration (ms)**) and the traversal policy.
-7. Select **Register repository**. The Console shows **Repository binding created**.
+<figure><picture><source srcset="../.gitbook/assets/keystone-repo-register-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repo-register.webp" alt="The Register repository sheet with the repository's address, who hosts it, its owner and name and its main branch"></picture><figcaption><p>Register a repository</p></figcaption></figure>
 
-## Scan it
+Open **Discover**, then **Repositories**. Select **Repository & CI**, then **Register repository**.
 
-Select the scan action on the binding row and confirm with **Start scan**. The Console shows the scan started for the project key, and the run appears in [Scans](../scans/README.md) with the trigger **Repository binding**.
+1. **Address**: the clone address. Keystone fills in most of the rest from it.
+2. **Hosted by**: the Git host, or **Generic Git** for any other.
+3. **Owner** and **Name**: the repository's owner and name at the host.
+4. **Main branch**: the branch scanned by default.
 
-To scan in CI instead, open **Local and CI scanner** on the same tab. It lists the published scanner packages (MSI and ZIP for Windows, deb, rpm and tar.gz for Linux) and the command that installs each one. An administrator publishes them under **System** > **Software** as component `cli`, SKU `keystone`. The scanner analyzes the existing checkout with the same native engine, and the API credential stays outside the project file. Those runs show the trigger **CI / client**.
+## Set its key and access
 
-{% hint style="success" %}
-The **Browse** tab shows the repository's file tree with findings on their lines, and **Assess & Comply** > **Findings** > **Code** lists them.
-{% endhint %}
+<figure><picture><source srcset="../.gitbook/assets/keystone-repo-register-access-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repo-register-access.webp" alt="What a repository is called in Keystone, the project key a pipeline sends its results under, and how Keystone reads the repository"></picture><figcaption><p>In Keystone and access</p></figcaption></figure>
 
-## Troubleshooting
+1. **In Keystone**: the **Name** it is shown under.
+2. **Project key**: the key a pipeline sends its results under. Keep it stable.
+3. **Access**: how Keystone reads the repository when it scans. A pipeline scans its own checkout.
+4. **Reads with**: **Nothing, it is public**, **A connected integration**, or **A credential** kept as a secret.
 
-| Message | Meaning | What to do |
+Further down, **What is scanned** sets the paths and kinds of files every scan of it reads, and **Limits** the files, size and time a scan may use. Files in the repository cannot change them.
+
+## Set the pipeline gate
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-repo-register-gate-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repo-register-gate.webp" alt="The pipeline gate of a repository: what makes a pipeline fail, whether an incomplete scan passes, and Register repository"></picture><figcaption><p>Pipeline gate</p></figcaption></figure>
+
+1. **Pipeline gate**: when a pipeline that sends its results here fails.
+2. **Fails on**: **Any finding**, or **Chosen severities and rules**, then the **Severities** and **Rules**.
+3. **Pass when a scan did not read everything**: leave it off so an incomplete scan fails the pipeline.
+4. **Register repository** saves it.
+
+To scan it from the Console, select its row in **Repository & CI**, choose the **Git ref** and the **Execution host**, and select **Start scan**.
+
+## Scan in a pipeline
+
+<figure><picture><source srcset="../.gitbook/assets/keystone-repo-scanner-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-repo-scanner.webp" alt="The Local and CI scanner sheet with the operating system and package to download, how to set it up, how to scan a checkout and Manage API keys"></picture><figcaption><p>Local and CI scanner</p></figcaption></figure>
+
+Select **Local and CI scanner** on **Repository & CI**. The scanner reads a checkout where it is, with the analyzer Nodes use, and answers with the repository's gate.
+
+1. **Operating system**: **Windows** or **Linux**.
+2. **Package**: the kind of package to install. Once an administrator publishes the scanner under **System**, **Software**, check the download against the **SHA-256** shown. Until then the sheet says no package is published and shows what each package needs.
+3. **Set it up**: how to install it.
+4. **Scan a checkout**: the command to run in the pipeline.
+5. **Manage API keys**: create the API key the pipeline signs in with, with the Keystone CI permissions. Keep it in a file the pipeline reads, never in the project.
+
+Runs from a pipeline show the trigger **CI / client** in [Scans](../scans/README.md).
+
+## Who can do what
+
+| To | You need |
+| --- | --- |
+| Register and change repositories | `keystone_targets:manage` |
+| Scan one from the Console | `keystone_scans:execute` |
+
+## If something goes wrong
+
+| You see | Why | What to do |
 | --- | --- | --- |
-| **Repository binding could not be saved** | The request was refused. | Read the code shown with the message. |
-| **Repository scan could not be started** | The binding is not **Active**, or no scanner is available. | Check the binding state and [Scanning Fabric](../scanning-fabric/README.md). |
-| **Project key disambiguated from an existing repository** | The suggested key was taken. | Keep the adjusted key or enter another. |
-| Run failure classified as `secret-reference` (`SECRET_REF_001`) | The evidence fingerprint key or credential reference did not resolve. | Check the reference in [Settings](../settings/README.md) or Secrets. |
+| **Register repository** is not available, with a reason | A required field is missing. | Complete what the reason names. |
+| Its scan action is not available, with a reason | The repository is not active, or Keystone cannot read it. | Check **State** and **Reads with**. |
+| The pipeline fails though there are no findings | The scan did not read everything, and the gate does not let that pass. | Open the run in [Scans](../scans/README.md) and read **What it could not read**. |
 
 ## Next steps
 
-- [Decide a finding](../findings/decide-a-finding.md)
-- [Run a scan](../scans/run-a-scan.md)
 - [Repositories](README.md)
+- [Languages and analyzers](languages-and-analyzers.md)
+- [Run a scan](../scans/run-a-scan.md)
