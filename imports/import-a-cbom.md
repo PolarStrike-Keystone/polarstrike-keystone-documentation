@@ -2,7 +2,7 @@
 description: "Import a CycloneDX 1.6 or 1.7 CBOM into Keystone, check what it brought, and import newer versions into the same source."
 tags: [Keystone, Imports, CBOM]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Import a CBOM
@@ -47,7 +47,6 @@ Select the source.
 | --- | --- | --- |
 | **Not a supported CycloneDX CBOM: expected bomFormat CycloneDX, specVersion 1.6 or 1.7, and a components array.** | The file is not a CycloneDX 1.6 or 1.7 CBOM. | Export it again as CycloneDX 1.6 or 1.7. |
 | **Could not read the file: it is not valid JSON.** | The file is not JSON. | Check you chose the JSON export. |
-| A warning says objects were left out | Your License allows no more crypto assets. | Ask your administrator to raise the License, then import again. |
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 description: "Follow every scan across the surfaces Keystone discovers, open a run and its jobs, see what each job could not read, and get told when a scan finishes."
 tags: [Keystone, Scans]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Scans
@@ -81,7 +81,7 @@ Scroll to **Jobs**. Each job is one target of the run.
 | Read at one of its addresses | The name resolves to several addresses and one was read. |
 | Files are not source code, or the project keeps them out | Files outside the languages Keystone reads, or excluded by the project. |
 | Places in the code could not be followed to the end | Values whose origin the analyzer could not trace. |
-| New crypto assets were not stored: the License limit is reached | The job read them and its findings stand, but they are not in the inventory. |
+| **License limit**: crypto assets were not stored | The License has no room for the new systems they were found on. The job read them and its findings stand, but they are not in the inventory. |
 
 ## Open a job
 

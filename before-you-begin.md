@@ -2,7 +2,7 @@
 description: "Check the License, the scanner, network reach, credentials, permission to scan and your role before the first Keystone scan."
 tags: [Keystone, Prerequisites]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Before you begin
@@ -15,7 +15,9 @@ Scan only what you are allowed to scan. When you save a scan profile, you confir
 
 ## A License that includes Keystone
 
-Keystone is licensed by the number of cryptographic assets it keeps. When the License limit is reached, scans still run to the end: assets already in the inventory keep updating, and the findings of new ones still count, but new assets beyond the limit are not stored. The scan job says how many were left out. See [Import a license](/docs/platform/administration/import-a-license.md) and [Licensing states](/docs/platform/concepts/licensing-states.md).
+Keystone is licensed by the systems it scans. Each IP address scanned from the network counts as one for every 10 crypto services on it; a crypto service is a distinct port and host name, and a host name counts under the address it was reached on. Each host scanned from the inside (with its disks, files, stores and containers), repository (all branches), database server instance, cloud account, project or subscription, and Kubernetes cluster where Keystone finds cryptography counts as one. A machine scanned both from the network and as a host counts once for each. Every crypto asset found on a system is included, only systems seen in the last 30 days count, and imported CBOMs are free. The built-in trial allows 20 systems.
+
+When the License has no systems left, scans still run to the end: systems already licensed keep updating, and the findings of new ones still count, but the assets of a new system are not stored. The scan job says how many were left out. See [Import a license](/docs/platform/administration/import-a-license.md) and [Licensing states](/docs/platform/concepts/licensing-states.md).
 
 ## A scanner that can reach the targets
 

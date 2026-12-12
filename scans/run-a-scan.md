@@ -2,7 +2,7 @@
 description: "Start a scan from its profile, follow the run as its jobs finish, and cancel a run that must stop."
 tags: [Keystone, Scans]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Run a scan
@@ -74,7 +74,7 @@ While a run is under way, open it and select **Cancel scan**. Give the **Operati
 | **Run** is not available: **This profile is disabled: enable it before running a scan.** | The profile is disabled. | Select **More actions**, then **Edit**, and enable it. |
 | **Run** is not available: a scan of this profile is running | One scan of a profile runs at a time. | Wait for it, or cancel it on **Scans**. |
 | The run stays **Queued** | No scanner can reach the targets' zone. | Check what scanners can reach in [Scanning Fabric](../scanning-fabric/README.md#see-what-scanners-can-reach). |
-| A job lists that new crypto assets were not stored | The License limit for crypto assets is reached. | Its findings stand. Raise the License limit to keep the assets too. |
+| A job lists that crypto assets were not stored | The License has no room for the new systems they were found on. | Its findings stand. Raise the License limit, then run the scan again to keep the assets too. |
 
 ## Next steps
 

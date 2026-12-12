@@ -2,7 +2,7 @@
 description: "Every permission Keystone checks, its risk level, what it allows, which navigation items need it, and which built-in roles hold it."
 tags: [Keystone, Permissions, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-08"
 ---
 
 # Permissions
@@ -59,9 +59,8 @@ Keystone checks one permission for each request. The Console hides navigation it
 
 | Role | Keystone permissions |
 | --- | --- |
-| **Super Admin**, **Realm Owner**, **Security Administrator** | All Keystone permissions |
-| **Security Analyst** | `keystone_targets:read`, `keystone_targets:manage`, `keystone_scans:execute`, `keystone_assets:read`, `keystone_lifecycle:read`, `keystone_lifecycle:request`, `keystone_findings:read`, `keystone_findings:manage`, `keystone_rules:read`, `keystone_scanners:read`, `keystone_reports:read`, `keystone_reports:manage`, `keystone_imports:read`, `keystone_imports:manage` |
-| **Auditor** | Read permissions |
+| **Platform administrator**, **Realm administrator**, **Security engineer** | All Keystone permissions |
+| **Security analyst** | Every Keystone read permission: findings, assets, targets, scans, keys, lifecycle, certificates, rules, scanners, reports and imports. It runs no scans and changes nothing. |
 
 ## If something goes wrong
 
