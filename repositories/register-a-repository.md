@@ -2,7 +2,7 @@
 description: "Register a repository so Keystone can scan it and a pipeline can send its results under the same project key, choose how it is read and set the gate that fails a pipeline."
 tags: [Keystone, Repositories, CI]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-23"
 ---
 
 # Register a repository
@@ -58,7 +58,7 @@ To scan it from the Console, select its row in **Repository & CI**, choose the *
 Select **Local and CI scanner** on **Repository & CI**. The scanner reads a checkout where it is, with the analyzer Nodes use, and answers with the repository's gate.
 
 1. **Operating system**: **Windows** or **Linux**.
-2. **Package**: the kind of package to install. Once an administrator publishes the scanner under **System**, **Software**, check the download against the **SHA-256** shown. Until then the sheet says no package is published and shows what each package needs.
+2. **Package**: the kind of package to install. Once an administrator publishes the scanner under **System**, **Software**, check the download against the **SHA-256** shown. Until then the sheet says no package is published and shows what each package needs. The scanner is also in PolarStrike Cloud, under **Downloads**. See [Download the software](/docs/platform/download-software.md).
 3. **Set it up**: how to install it.
 4. **Scan a checkout**: the command to run in the pipeline.
 5. **Manage API keys**: create the API key the pipeline signs in with, with the Keystone CI permissions. Keep it in a file the pipeline reads, never in the project.
