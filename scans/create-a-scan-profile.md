@@ -33,6 +33,8 @@ For a **host**, **ip** or **cidr** target, **TLS transport** also appears: how t
 
 **Add another** adds a target.
 
+**Never connect to** takes the addresses, ranges and names that no scan of this profile connects to, also when a certificate or a domain leads there. A name covers itself only, not the names below it.
+
 ## Choose how it scans
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-network-profile-how-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-network-profile-how.webp" alt="How a new network profile scans, over the scanner's own policy: timeouts and how domains are discovered"></picture><figcaption><p>How it scans</p></figcaption></figure>
@@ -43,14 +45,14 @@ Scroll to **How it scans**. Anything left blank follows the scanner's own Node P
 2. **Connect timeout (ms)** and **Handshake timeout (ms)**: how long to wait for a service.
 3. **Discover common subdomains**: also try the usual names under each domain. **Enumerate authenticated DNSSEC NSEC names** and passive DNS candidates find more names inside the domains you own.
 
-Further down, **Probe the domains named in discovered certificate SANs** follows the other names on the certificates it finds, within the domains of the profile.
+Further down, **Probe the domains named in discovered certificate SANs** adds every other name on the certificates of the scan as a target and scans it. It goes one step only: the certificates of these targets add nothing more. A wildcard name is not a host and is left out.
 
 ## Choose when it scans
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-network-profile-when-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-network-profile-when.webp" alt="When a new network profile scans: by itself on a schedule or only when started, whether a second person approves each scan, and Create profile"></picture><figcaption><p>When it scans</p></figcaption></figure>
 
 1. **When it scans**: by itself, or only when somebody starts it.
-2. **Runs**: **When started**, **Every hour**, **Every day**, **Every week** or **Every month**. A schedule then asks for the **Day**, the time **At** and the **Time zone**.
+2. **Runs**: **When started**, **Every hour**, **Every day**, **Every week** or **Every month**. A schedule then asks for the **Day**, the time **At** and the **Time zone**. The first scan starts at the next chosen time.
 3. **A second person approves each scan somebody starts**: protects the profile. See [Approve a protected scan](approve-a-protected-scan.md). Its schedule still runs on its own.
 4. **Create profile** saves it. Your name and the time are recorded as the authorization to scan it.
 

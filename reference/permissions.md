@@ -2,7 +2,7 @@
 description: "Every permission Keystone checks, its risk level, what it allows, which navigation items need it, and which built-in roles hold it."
 tags: [Keystone, Permissions, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-24"
 ---
 
 # Permissions
@@ -46,21 +46,20 @@ Keystone checks one permission for each request. The Console hides navigation it
 | `keystone_findings:read` | Keystone Findings Read | medium | View graded findings and code evidence |
 | `keystone_findings:manage` | Keystone Findings Manage | high | Accept, suppress and request verification of findings; create tickets |
 | `keystone_rules:read` | Keystone Rules Read | medium | View the posture rulepack and action policy |
-| `keystone_rules:manage` | Keystone Rules Manage | high | Author, override and disable rules; frameworks; settings |
+| `keystone_rules:manage` | Keystone Rules Manage | high | Write rules, add exceptions; frameworks; settings |
 | `keystone_scanners:read` | Keystone Scanners Read | medium | View scanner Nodes, zones, capabilities and Kubernetes clusters |
 | `keystone_scanners:manage` | Keystone Scanners Manage | high | Register clusters, manage zones and scanner bindings |
 | `keystone_reports:read` | Keystone Reports Read | medium | View and download reports and CBOM exports |
 | `keystone_reports:manage` | Keystone Reports Manage | medium | Generate and schedule reports and CBOM exports |
 | `keystone_imports:read` | Keystone Imports Read | medium | View import sources and history |
 | `keystone_imports:manage` | Keystone Imports Manage | high | Upload CBOMs and delete sources |
-| `keystone_keys:rotate` | Keystone Keys Rotate (Legacy) | critical | Kept for older roles only; lifecycle operations use the four lifecycle permissions |
 
 ## Built-in roles
 
 | Role | Keystone permissions |
 | --- | --- |
-| **Platform administrator**, **Realm administrator**, **Security engineer** | All Keystone permissions |
-| **Security analyst** | Every Keystone read permission: findings, assets, targets, scans, keys, lifecycle, certificates, rules, scanners, reports and imports. It runs no scans and changes nothing. |
+| **Platform administrator**, **Tenant administrator**, **Security engineer** | All Keystone permissions |
+| **Security analyst** | Every Keystone read permission: findings, assets, targets, scans, lifecycle, certificates, rules, scanners, reports and imports. It runs no scans and changes nothing. |
 
 ## If something goes wrong
 

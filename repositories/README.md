@@ -2,7 +2,7 @@
 description: "Browse the cryptography in your source code repository by repository, down to the file and line, and follow each finding from the list into the code."
 tags: [Keystone, Repositories, Source code]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Repositories
@@ -26,7 +26,7 @@ Open **Discover**, then **Repositories**.
 **Browse** lists every repository that was scanned.
 
 1. **Scan Profiles**: the repositories scanned on a schedule or by hand. See [Create a scan profile](../scans/create-a-scan-profile.md).
-2. **Repository & CI**: registered repositories and the scanner for pipelines. See [Register a repository](register-a-repository.md).
+2. **Repository & CI**: registered repositories, and the **Keystone Scanner** for your computer or a pipeline. See [Register a repository](register-a-repository.md).
 3. Select a repository to open it. See [Open a repository](#open-a-repository).
 4. **Worst severity**: the most severe of its findings.
 5. **Cryptography in use**: every algorithm and call the code uses, findings or not. **Findings** beside it counts only what a Posture Rule graded.

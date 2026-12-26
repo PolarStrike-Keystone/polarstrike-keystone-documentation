@@ -2,7 +2,7 @@
 description: "Browse the reachable services Keystone found, domain by domain and host by host, with the cryptography each endpoint really negotiates, and manage the network scan profiles that find them."
 tags: [Keystone, Networks, TLS]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Networks
@@ -47,7 +47,7 @@ Each row is one service on the host.
 
 1. The path: **Domains**, the domain, then the host.
 2. **Service** narrows the endpoints to the protocols you pick, such as HTTPS, SMTP or LDAP.
-3. **Inventory state**: **Active**, **Gone** or **Historical evidence**. A gone endpoint keeps its evidence.
+3. **Inventory state**: **Active** or **Gone**. A gone endpoint keeps its evidence for the time under **Retired assets** in [Settings](../settings/README.md#notifications-and-retention).
 4. Select an endpoint to open it. See [Open an endpoint](#open-an-endpoint).
 
 | Column | Shows |
@@ -93,8 +93,8 @@ Select **Scan Profiles**. A network profile names the domains, hosts, addresses,
 | You see | Why | What to do |
 | --- | --- | --- |
 | **No network observations** | No network scan has run yet. | Create a profile and run it. See [Run a scan](../scans/run-a-scan.md). |
-| **This domain has no hosts in the inventory** | Its hosts were removed, or the link belongs to another realm. | Select **Domains** and pick the domain again. |
-| **This host is not in the inventory** | The host was removed, or the link belongs to another realm. | Go back to the domain. |
+| **This domain has no hosts in the inventory** | Its hosts were removed, or the link belongs to another tenant. | Select **Domains** and pick the domain again. |
+| **This host is not in the inventory** | The host was removed, or the link belongs to another tenant. | Go back to the domain. |
 | **No endpoints** | The host has no endpoints the scans still see. | Check the profile that covers it still includes it. |
 
 ## Next steps

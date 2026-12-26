@@ -60,6 +60,8 @@
 * [Scanning Fabric](scanning-fabric/README.md)
   * [Configure scanner Nodes](scanning-fabric/configure-scanner-nodes.md)
   * [Scanner capabilities](scanning-fabric/capabilities.md)
+  * [Install the Keystone Scanner](scanning-fabric/install-the-scanner.md)
+  * [Keystone Scanner command line](scanning-fabric/scanner-command-line.md)
 
 ## Settings
 
@@ -70,6 +72,6 @@
 * [Permissions](reference/permissions.md)
 * [Error codes](reference/error-codes.md)
 
-## Working with other products
+## Working with other technologies
 
-* [Working with other products](working-with-other-products.md)
+* [Working with other technologies](working-with-other-products.md)

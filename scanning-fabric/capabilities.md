@@ -2,12 +2,12 @@
 description: "What Keystone's scanners collect: source code, live handshakes, network services, filesystems, Kubernetes, databases, cloud KMS and secret managers, and how each connects."
 tags: [Keystone, Scanning Fabric]
 publishedAt: "2026-12-02"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Scanner capabilities
 
-Every scanner, on the Control Plane, a scanner Node or the [local and CI scanner](../repositories/register-a-repository.md), runs the same engine, so what it collects does not depend on where it runs. A scanner reads metadata and handshakes: it never reads a secret's value, changes a setting or rotates a key.
+Every scanner, on the Control Plane, a scanner Node or the [Keystone Scanner](install-the-scanner.md) for a computer or a pipeline, runs the same engine, so what it collects does not depend on where it runs. A scanner reads metadata and handshakes: it never reads a secret's value, changes a setting or rotates a key.
 
 ## Collectors
 

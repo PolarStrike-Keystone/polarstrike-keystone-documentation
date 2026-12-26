@@ -47,7 +47,7 @@ Once approved and executed, the certificate reads **Deployed**. When the fresh s
 
 ## Recover an interrupted issuance
 
-If the authority's answer was lost, the certificate reads **Indeterminate** and **Issuance recovery** offers **Finalize safely** or **Resume exact request**. Keystone then reads the authority and keeps the exact certificate it issued the first time, with the key it already sealed. It never sends a second request that could issue a second certificate. Give a **Reconciliation reason** of at least 8 characters, then select **Finalize issuance** or **Resume issuance**.
+If the authority's answer was lost, the certificate reads **Answer lost** and **Issuance recovery** offers **Finish** or **Ask for the result again**. Keystone then reads the authority and keeps the exact certificate it issued the first time, with the key it already sealed. It never sends a second request that could issue a second certificate. Give a **Reconciliation reason** of at least 8 characters, then select **Finalize issuance** or **Resume issuance**.
 
 ## Who can do what
 
@@ -64,7 +64,7 @@ If the authority's answer was lost, the certificate reads **Indeterminate** and 
 | **Issue certificate** is not available, with a reason | A name is missing or not valid, or your role cannot issue. | Correct the names, or ask for `keystone_clm:issue`. |
 | **The other authorities could not be read, so only the built-in one can be chosen.** | The list of registered authorities did not load. | Close the sheet and open it again, or issue through the built-in authority. |
 | The certificate reads **Failed** | The authority refused the request. | Read the reason under the status, correct it at the authority, then issue again. |
-| **Provider recovery required** | Keystone cannot recover the lost answer on its own. | Inspect the request at the authority. |
+| **Ask the authority** | Keystone cannot recover the lost answer on its own. | Inspect the request at the authority. |
 | It stays **Deployed** after a scan | The scan did not see the new certificate on every endpoint. | Check each endpoint serves it, then run a complete scan again. |
 
 ## Next steps

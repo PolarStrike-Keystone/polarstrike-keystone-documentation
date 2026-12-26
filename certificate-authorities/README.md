@@ -37,9 +37,9 @@ Select an authority to open it.
 2. The connection settings of its kind, such as **PKI mount** and **PKI role** for Vault. Change one and select **Save changes**.
 3. **More actions**: **Test**, **Disable** or **Enable**, and **Delete**. See [Test, disable or delete an authority](register-a-ca.md#test-disable-or-delete-an-authority).
 
-Further down, **Vault token**, or the credential of its kind, is a reference to a secret. Leave it unset to keep the current one.
+Further down, **Vault token**, or the credential of its kind, is a reference to a secret. Leave it unset to keep the current one. Only a person who may read secrets changes the connection settings of an authority that has a credential, because they say where the credential is sent.
 
-Certificates already issued through an authority stay valid when it is disabled or deleted. Only new issuance through it stops.
+Certificates already issued through an authority stay valid when it is disabled. Only new issuance through it stops. An authority that issued a certificate cannot be deleted.
 
 ## Who can do what
 

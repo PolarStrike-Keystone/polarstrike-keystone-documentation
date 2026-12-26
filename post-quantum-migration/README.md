@@ -2,7 +2,7 @@
 description: "Plan the move to post-quantum cryptography: what to move first, key establishment against signatures, severity, planning horizon, what has to move together, and the migration order."
 tags: [Keystone, Post-quantum, Overview]
 publishedAt: "2026-12-02"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Post-quantum migration
@@ -22,6 +22,8 @@ Open **Overview**, then **Post-quantum migration**.
 5. **Migration objects by planning horizon (count)**: how long the protected data must stay secret, or how long the certificate stays valid. The shorter the horizon, the sooner the object must move.
 6. **Shared boundaries**: objects on the same IT asset, which have to move together. Each line names the object that goes first, the one that follows, and the IT assets they share. Key establishment goes first.
 
+A scan offers every endpoint the three hybrid key exchanges of TLS 1.3: X25519 with ML-KEM-768, P-256 with ML-KEM-768 and P-384 with ML-KEM-1024. An endpoint is reported as having no hybrid key exchange only when all three were offered and it chose none. Otherwise the check reads **Not determined**. The connection of a TLS endpoint in [Crypto Assets](../crypto-assets/README.md) shows what the scan offered.
+
 An unknown is work to resolve, not a safe default. An object whose evidence is incomplete stays at **Evidence required** until a scan reads what is missing.
 
 ## Work through the migration order
@@ -36,7 +38,7 @@ Scroll down to **Migration order**.
 4. **Planning assumptions** lists how the order is decided and which evidence rules apply.
 5. The crypto asset opens the asset in [Crypto Assets](../crypto-assets/README.md), with the findings that made it a migration object.
 
-**Search migration objects** finds an object by its asset, finding, kind, stage or severity.
+**Search migration objects** finds an object by its asset, its fingerprint or its finding. The search and the filters look at the whole plan, and **Order** stays the place in the whole plan.
 
 | Column | Shows |
 | --- | --- |
@@ -71,7 +73,7 @@ The same plan can be generated and kept as a report, or produced on a schedule. 
 | --- | --- | --- |
 | **Nothing to migrate** | No open quantum-relevant finding is linked to the current inventory. | Scan more of the estate, or check that post-quantum rules are on in [Posture Rules](../posture-rules/README.md). |
 | **No two objects share an IT asset.** | Each object is on its own IT asset, so nothing has to move together. | Nothing to do. |
-| **Counts the first** objects **of** all objects, under a chart | The plan holds more objects than one answer returns, so the chart counts only those returned. | Narrow the table with the filters. |
+| **These are the first** objects **of the order** under **Shared boundaries** | The plan holds more objects than the page shows at once. | Download the migration plan as JSON with **Export**. It holds every object. |
 | Most objects at **Evidence required** | Scans have not read enough to classify them. | Run the scans again with post-quantum checks. See [Run a scan](../scans/run-a-scan.md). |
 
 ## Next steps

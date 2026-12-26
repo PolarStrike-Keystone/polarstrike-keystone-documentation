@@ -1,5 +1,5 @@
 # Screenshots for the Keystone documentation space, captured from the local stack by
-# scripts/docs/capture_docs_screenshots.py. Each entry also produces its -dark twin.
+# polarstrike-tests/scripts/docs/capture_docs_screenshots.py. Each entry also produces its -dark twin.
 #
 # The stack scans public test services, so its inventory names real organizations and their
 # domains. Every entry swaps those names for reserved example names (RFC 2606) with the `replace`
@@ -200,13 +200,15 @@
   steps:
     - click: "role=button[name='Audit evidence']"
     - wait_for: "role=dialog"
-    - click: "role=dialog >> :text-is('Everything on record when it is left open.')"
+    - click: "role=dialog >> role=button[name='Download key file']"
+    - wait_for: "role=dialog >> :text-is('SHA-256 of the key file')"
   replace: *names
   callouts:
     - {target: "role=dialog >> :text-is('Period')", side: left}
-    - {target: "role=dialog >> :text-is('Signature')", side: left}
     - {target: "role=dialog >> role=button[name='Export evidence']", side: top}
-  alt: "The Export audit evidence sheet with the From and To dates, the Signature policy list and the Export evidence button"
+    - {target: "role=dialog >> role=button[name='Download key file']", side: left}
+    - {target: "role=dialog >> :text-is('SHA-256 of the key file')", side: left}
+  alt: "The Export audit evidence sheet with the From and To dates, the key file for the auditor and the Export evidence button"
   caption: "Export audit evidence"
 - file: keystone-compliance-new-framework.webp
   route: /console/keystone/compliance
@@ -396,7 +398,7 @@
   route: /console/keystone/post-quantum-migration
   wait_for: "table tbody tr"
   mocks:
-    - match: "**/api/v1/keystone/reports/migration-plan"
+    - match: "**/api/v1/keystone/reports/migration-plan*"
       file: .capture/keystone-migration-plan.json
   replace: *names
   callouts:
@@ -412,7 +414,7 @@
   route: /console/keystone/post-quantum-migration
   wait_for: "table tbody tr"
   mocks:
-    - match: "**/api/v1/keystone/reports/migration-plan"
+    - match: "**/api/v1/keystone/reports/migration-plan*"
       file: .capture/keystone-migration-plan.json
   steps:
     - scroll: "role=heading[name='Shared boundaries']"
@@ -1074,8 +1076,8 @@
     - {target: "role=dialog >> :text-is('Expires')", side: right}
     - {target: "role=dialog >> :text-is('Subject or trailing-* prefix')", side: left}
     - {target: "role=dialog >> :text-is('Audit reason')", side: left}
-    - {target: "role=dialog >> role=button[name='Approve exception']", side: top}
-  alt: "The Approve scoped exception dialog with the rule key, domain, expiry, subject, audit reason and Approve exception"
+    - {target: "role=dialog >> role=button[name='Add exception']", side: top}
+  alt: "The Add exception dialog with the rule key, domain, expiry, subject, audit reason and Add exception"
   caption: "A scoped exception"
 - file: keystone-clm.webp
   route: /console/keystone/clm
@@ -1634,22 +1636,24 @@
     - {target: "role=dialog >> role=button[name='Register repository']", side: top}
   alt: "The pipeline gate of a repository: what makes a pipeline fail, whether an incomplete scan passes, and Register repository"
   caption: "Pipeline gate"
+# The sheet has its commands only when a package of the scanner is published under System, Software.
 - file: keystone-repo-scanner.webp
   route: /console/keystone/repositories?tab=bindings
-  wait_for: "role=button[name='Local and CI scanner']"
+  wait_for: "role=button[name='Keystone Scanner']"
   steps:
-    - click: "role=button[name='Local and CI scanner']"
-    - wait_for: "role=dialog >> :text-is('Scan a checkout')"
+    - click: "role=button[name='Keystone Scanner']"
+    - wait_for: "role=dialog >> :text-is('Keep the API key')"
     - wait_ms: 1000
   replace: *names
   callouts:
     - {target: "role=dialog >> label:has-text('Operating system')", side: left}
     - {target: "role=dialog >> label:has-text('Package')", side: left}
-    - {target: "role=dialog >> :text-is('Set it up')", side: left}
-    - {target: "role=dialog >> :text-is('Scan a checkout')", side: left}
+    - {target: "role=dialog >> :text-is('Install')", side: left}
+    - {target: "role=dialog >> :text-is('Keep the API key')", side: left}
+    - {target: "role=dialog >> :text-is('Scan')", side: left}
     - {target: "role=dialog >> role=link[name='Manage API keys']", side: top}
-  alt: "The Local and CI scanner sheet with the operating system and package to download, how to set it up, how to scan a checkout and Manage API keys"
-  caption: "Local and CI scanner"
+  alt: "The sheet of the Keystone Scanner with the operating system and package to download, the commands to install it and to scan, and Manage API keys"
+  caption: "Keystone Scanner"
 - file: keystone-filesystem.webp
   route: /console/keystone/filesystem
   wait_for: "table tbody tr:has-text('web-01.example.com')"

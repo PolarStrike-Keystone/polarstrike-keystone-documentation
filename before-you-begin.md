@@ -2,7 +2,7 @@
 description: "Check the License, the scanner, network reach, credentials, permission to scan and your role before the first Keystone scan."
 tags: [Keystone, Prerequisites]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-24"
 ---
 
 # Before you begin
@@ -21,7 +21,7 @@ When the License has no systems left, scans still run to the end: systems alread
 
 ## A scanner that can reach the targets
 
-Scans run on a scanner: a Node whose Node Policy gives it the `scanner` role, or the Control Plane itself when it is allowed to scan for the realm.
+Scans run on a scanner: a Node whose Node Policy gives it the `scanner` role, or the Control Plane itself when it is allowed to scan for the tenant.
 
 - Put a scanner Node inside each network you need to reach. See [Enroll a Node](/docs/platform/infrastructure/enroll-a-node.md).
 - To reach private address ranges, turn on **Allow private and internal targets** in the scanner settings of the Node Policy. See [Configure scanner Nodes](scanning-fabric/configure-scanner-nodes.md).

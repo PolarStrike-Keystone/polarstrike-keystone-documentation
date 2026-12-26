@@ -2,12 +2,12 @@
 description: "The languages and file types Keystone reads in source code, what it reads in each, and where its analyzer runs."
 tags: [Keystone, Repositories, Findings]
 publishedAt: "2026-12-02"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Languages and analyzers
 
-Keystone reads source code with its native source analyzer. The same analyzer runs on the Control Plane, on scanner Nodes and in the [local and CI scanner](register-a-repository.md), so a repository gives the same findings wherever it is scanned.
+Keystone reads source code with its native source analyzer. The same analyzer runs on the Control Plane, on scanner Nodes and in the [Keystone Scanner](../scanning-fabric/install-the-scanner.md), so a repository gives the same findings wherever it is scanned.
 
 ## Where the analyzer runs
 
@@ -15,9 +15,13 @@ Keystone reads source code with its native source analyzer. The same analyzer ru
 | --- | --- |
 | **Control Plane** | A repository scan that no scanner Node takes |
 | **Scanner Node** | A repository scan placed on a Node with the scanner role |
-| **Local and CI scanner** | A checkout scanned where it is, on a developer's machine or in a pipeline |
+| **Keystone Scanner** | A checkout scanned where it is, on a developer's machine or in a pipeline |
 
 A Node's analyzer is ready once the Node runs a published Keystone engine. Its version is the Node's.
+
+The Control Plane, a Node and the Keystone Scanner read each repository in a process of its own. This process has a limit for its memory, its connections to other computers are blocked, and it can read files but not change them. If a file ends the process, or never lets it go on, the scan starts again without this file. The scan then counts as **Partial**, and **What it could not read** names the file.
+
+One file gets at most a minute. When this is not enough, only keys and passwords are looked for in it, and the scan goes on with the next file.
 
 ## Find findings by language
 

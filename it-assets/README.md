@@ -69,6 +69,7 @@ Select **Cryptography**, then **Certificates**.
 | To | You need |
 | --- | --- |
 | See IT assets | `keystone_assets:read` |
+| See their findings | `keystone_findings:read` |
 | Set the business impact, exposure and protected-data lifetime | `keystone_targets:manage` |
 
 ## If something goes wrong

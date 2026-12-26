@@ -30,7 +30,7 @@ Open the finding from **Assess & Comply**, then **Findings**.
 2. **Note (optional)**: anything the assignee needs that the finding does not already say.
 3. **Create ticket** raises it. The Console shows **Ticket created** with the ticket's reference.
 
-The finding then shows a **Ticket** section with the reference and **Open provider ticket**. When the finding resolves, Keystone asks the provider to close the ticket, and **Close sync** says whether the provider confirmed it.
+The finding then shows a **Ticket** section with the reference and **Open provider ticket**. When the finding resolves, Keystone asks the ticket system to close the ticket, and the section says what became of it: **Closing the ticket**, **Ticket closed** or **Ticket still open**. When the ticket system does not close it, Keystone tries again, with a longer pause each time up to a day. The history of the finding names the first refusal. When the weakness comes back after its ticket was closed, the finding is open again without a ticket, and you can raise a new one.
 
 ## Follow the delivery
 
@@ -60,5 +60,5 @@ The finding then shows a **Ticket** section with the reference and **Open provid
 ## Next steps
 
 - [Verify a change](verify-a-change.md)
-- [Working with other products](../working-with-other-products.md)
+- [Working with other technologies](../working-with-other-products.md)
 - [Findings](README.md)

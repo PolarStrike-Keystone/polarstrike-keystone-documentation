@@ -2,12 +2,14 @@
 description: "See where Keystone scans run: the scanner Nodes and the Control Plane, the networks each can reach, and the network zones that route every scan to a scanner that reaches it."
 tags: [Keystone, Scanning Fabric, Node]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Scanning Fabric
 
 The Scanning Fabric is where Keystone scans run. A scanner is a Node whose Node Policy has the `scanner` role, or the Control Plane itself when it is allowed to scan. Network zones send each scan to a scanner that can reach its target.
+
+The Keystone Scanner for a developer's computer or a pipeline is not part of the fabric: it scans the code beside it and sends only the result. See [Install the Keystone Scanner](install-the-scanner.md).
 
 Open **Infrastructure**, then **Scanning Fabric**.
 
@@ -18,6 +20,7 @@ Open **Infrastructure**, then **Scanning Fabric**.
 | Open a network zone | [Open a zone](#open-a-zone) |
 | Add a zone for a private network | [Create a zone](#create-a-zone) |
 | Add a scanner | [Configure scanner Nodes](configure-scanner-nodes.md) |
+| Scan code on your computer or in a pipeline | [Install the Keystone Scanner](install-the-scanner.md) |
 
 ## Read the fabric
 
@@ -86,4 +89,5 @@ Then bind the scanners that reach it. See [Configure scanner Nodes](configure-sc
 
 - [Configure scanner Nodes](configure-scanner-nodes.md)
 - [Scanner capabilities](capabilities.md)
+- [Install the Keystone Scanner](install-the-scanner.md)
 - [Scans](../scans/README.md)

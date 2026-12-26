@@ -39,7 +39,7 @@ Select the authority in the list, then **More actions**.
 
 1. **Test** reaches the authority with the stored credential. The result shows under **Status** in the list.
 2. **Disable** keeps the authority but stops new issuance through it. **Enable** takes it back.
-3. **Delete** removes it after you confirm. Certificates already issued through it stay valid.
+3. **Delete** removes an authority that never issued a certificate, after you confirm. One that did stays for the record of its certificates, so disable it instead.
 
 {% hint style="success" %}
 The authority reads **Enabled** with a healthy **Status**, and it appears under **Signed by** when you issue a certificate. See [Issue a replacement certificate](../certificate-lifecycle/issue-a-certificate.md).
@@ -58,8 +58,9 @@ The authority reads **Enabled** with a healthy **Status**, and it appears under 
 | --- | --- | --- |
 | **Add certificate authority** is not available, with a reason | A required setting or the credential is missing. | Complete every field marked required and choose the secret. |
 | **Test** leaves **Status** at **Error** | The authority could not be reached, or it refused the credential. | Check the address, the trusted CA bundle and the secret. |
+| A message that the address **cannot be used** | It is not an HTTPS address, its name is not known, or it is a link-local or cloud metadata address, such as `169.254.169.254`. | Enter the address of the authority itself. An address inside your network is allowed. |
 | The authority is missing under **Signed by** | It is disabled. | Select it, then **More actions** and **Enable**. |
-| **Revoke** is not available on its certificates | This kind cannot revoke through Keystone. | Revoke at the authority itself. |
+| **Revoke** is not available on its certificates | Microsoft AD CS takes no request to revoke a certificate. | Revoke it in the console of the Windows certificate authority. |
 
 ## Next steps
 

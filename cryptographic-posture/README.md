@@ -2,7 +2,7 @@
 description: "Read the Keystone Overview: the row of figures, the posture score, quantum readiness, open findings, the inventory, the most exploitable objects, the risk heatmap and the trends."
 tags: [Keystone, Posture]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Cryptographic posture
@@ -22,7 +22,7 @@ Open **Overview**, then **Cryptographic posture**.
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-overview-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-overview.webp" alt="The Keystone Overview with Export, the row of figures, the posture score, quantum readiness, open findings by severity, inventory by kind and the most exploitable objects"></picture><figcaption><p>Overview</p></figcaption></figure>
 
-1. **Export** downloads the page as a PDF, or the realm's data in other formats. See [Export](#export).
+1. **Export** downloads the page as a PDF, or the tenant's data in other formats. See [Export](#export).
 2. The row of figures says how much was measured before you read a score. Select a figure to open the records behind it. See the table below.
 3. **Posture score** grades classic cryptographic risk out of 100, weighted by each asset's worst open finding. The bar below counts the assets by their worst finding: **critical**, **high**, **medium**, **low** or **clean**.
 4. **Quantum readiness** is the share of the inventory with no harvest-now, decrypt-later exposure, out of 100. The bar counts **quantum-exposed** and **quantum-safe** assets.
@@ -50,7 +50,7 @@ The severity weights behind the posture score are set in [Settings](../settings/
 Scroll down to **Risk heatmap**.
 
 1. **Networks**, **Databases** and **Repositories** switch the heatmap between hosts, databases and code repositories.
-2. Each row is one host, database or repository with the most open findings, with one shaded cell per severity. The darker the cell, the more findings. Select a cell to open the findings queue for that row and severity.
+2. The rows are the five hosts, databases or repositories with the most open findings, with one shaded cell per severity. The line above counts the open findings of all of them, and its link opens the findings queue with the rest. The darker the cell, the more findings. Select a cell to open the findings queue for that row and severity.
 3. **Posture and quantum readiness scores over time** shows how the two scores moved. A point is recorded each time a scan completes, so the line starts from the second completed scan.
 4. **TLS endpoints by key exchange (count)** shows how many endpoints negotiated a hybrid post-quantum key exchange. **Exposed assets** opens the open post-quantum findings in [Findings](../findings/README.md).
 
@@ -74,7 +74,7 @@ Each chart has **More actions** (the three dots): change the chart type, **Show 
 | Choice | You get |
 | --- | --- |
 | **PDF** | This page as a report. |
-| **CycloneDX 1.7 CBOM**, **CycloneDX 1.6 CBOM** | The realm's cryptographic inventory as a bill of materials, with its scope stated. |
+| **CycloneDX 1.7 CBOM**, **CycloneDX 1.6 CBOM** | The tenant's cryptographic inventory as a bill of materials, with its scope stated. |
 | **Code findings (SARIF)** | Code findings for code hosts and editors. |
 | **Findings (CSV)** | Every posture finding and its state. |
 | **Cryptographic inventory (CSV)** | Every cryptographic asset. |
@@ -98,7 +98,7 @@ See [Reports](../reports/README.md#export-a-page-or-the-data).
 | --- | --- | --- |
 | **Nothing has been scanned yet** | No scan target exists, so no posture can be reported. | Select **Add a scan target**. See [Create a scan profile](../scans/create-a-scan-profile.md). |
 | A count of targets **never scanned** | Targets exist but no scan has completed. | Select **Run a scan**. See [Run a scan](../scans/run-a-scan.md). |
-| **No Keystone scanner that may run a scan is online.** | Every scanner is offline. | Check the scanners in [Scanning Fabric](../scanning-fabric/README.md). |
+| **No scanner that may run a scan is online.** | Every scanner is offline. | Check the scanners in [Scanning Fabric](../scanning-fabric/README.md). |
 | **The coverage count is inconsistent: do not read these scores as complete.** | The counts behind coverage do not add up. | Run the scans again. If it stays, contact support. |
 | **Coverage** reads **Partial** or **Stale** | Some targets were not fully read, or their evidence is old. | Open **Coverage** and look at the jobs that did not complete. |
 | **One sample so far** on the trend | Only one scan has completed. | Wait for the next scan. |

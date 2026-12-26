@@ -78,7 +78,7 @@ A receipt from the provider says what it did. It is not proof. Only **Independen
 | **Separation of duties requires a different operator to approve this request.** | You requested the operation. | Ask another person with `keystone_lifecycle:approve`. |
 | **Request lifecycle change** is not on the object | It is not a KMS key without automatic rotation or a database endpoint, or it is gone. | Nothing. Only those objects can be changed this way. |
 | **Enter a rotation period within the allowed range.** | The rotation period is outside what the cloud provider accepts. | Enter a number of days in the range the field names. |
-| The operation reads **Indeterminate** | The provider's answer was lost. | Select **Reconcile**. Do not request the change again. |
+| The operation reads **Indeterminate** | The provider did not confirm the change. The sheet names the cause, such as a credential without the right to change the key. | Fix the cause, then select **Reconcile**. Do not request the change again before that. |
 | The operation reads **Failed** after **Verify** | The database or provider still shows the old key or setting. | Read the reason in the sheet, fix the cause and request a new operation. |
 
 ## Next steps

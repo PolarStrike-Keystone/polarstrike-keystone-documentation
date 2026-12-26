@@ -2,7 +2,7 @@
 description: "Browse every certificate, key, protocol and endpoint Keystone found or imported, with the evidence each one was built from, the rules it was checked against and the IT assets it protects."
 tags: [Keystone, Inventory, Crypto assets]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Crypto Assets
@@ -24,7 +24,7 @@ Open **Inventory**, then **Crypto Assets**.
 
 1. **Search assets** finds an object by its name, such as a host, a certificate subject or a file.
 2. **Type** narrows the list to kinds of object, such as **Certificate**, **TLS endpoint**, **DNS zone**, **KMS key** or **Filesystem cryptographic artifact**.
-3. **State**: **Active**, **Gone (not seen in the latest scan)** or **Historical identity**. A gone object is kept with its evidence; it was not deleted.
+3. **State**: **Active** or **Gone (not seen in the latest scan)**. A gone object is kept with its evidence for the time under **Retired assets** in [Settings](../settings/README.md#notifications-and-retention).
 4. **Certificate status**: **Expired**, **Expiring (30 days or less)**, **Valid** or **No expiry recorded**.
 5. Select an object to open it. See [Open an object](#open-an-object).
 
@@ -77,8 +77,8 @@ Select **Protection reach**. Use it to judge the impact of replacing or revoking
 
 | To | You need |
 | --- | --- |
-| See crypto assets, their checks and their reach | `keystone_assets:read` |
-| See their findings | `keystone_findings:read` |
+| See crypto assets and their reach | `keystone_assets:read` |
+| See their checks and findings | `keystone_findings:read` |
 | Request a lifecycle change | `keystone_lifecycle:request` |
 
 ## If something goes wrong

@@ -29,7 +29,7 @@ Once clusters are registered, the list shows each **Cluster** with its **Connect
 | --- | --- |
 | **Connection mode** | **Managed kubeconfig**, **In-cluster ServiceAccount** |
 | **Registration state** | **Enabled**, **Disabled** |
-| **Discovery state** | **Active**, **Complete**, **Needs attention**, **Never scanned**, **Historical evidence** |
+| **Discovery state** | **Active**, **Complete**, **Needs attention**, **Never scanned**, **Needs a new scan** (the registration changed after the last scan, or that scan could not identify the cluster) |
 | **Control-plane state** | **Consistent**, **Complete, unreplicated**, **Incomplete**, **Divergent**, **Unconfigured** |
 
 ## Open a cluster

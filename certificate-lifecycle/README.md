@@ -38,11 +38,13 @@ The list starts with the certificate that expires first. A certificate leaves it
 Select **Issued certificates**. Each row is a certificate Keystone issued, from the request to its proof on the service.
 
 1. **Request certificate** issues a certificate that replaces nothing.
-2. **Status** narrows the list: **Issuing**, **Indeterminate**, **Issued**, **Deployed**, **Verified**, **Retired**, **Revoked** or **Failed**.
+2. **Status** narrows the list: **Issuing**, **Answer lost**, **Issued**, **Deployed**, **Verified**, **Retired**, **Revoked** or **Failed**.
 3. **Key custody**: **Sealed** when Keystone holds the private key in Secrets.
 4. **Deployment proof**: **Record deployment** once the certificate is on the service. A scan then has to see it there before it reads **Verified**.
 
 **Issuance recovery** reads **Not needed** unless the authority's answer was lost; see [Recover an interrupted issuance](issue-a-certificate.md#recover-an-interrupted-issuance). **Lifecycle** offers **Retire** for a verified certificate and **Revoke** while it is valid.
+
+A certificate that the Control Plane signed itself is on its revocation list as soon as the operation runs. Clients that ask for it, through the CRL or OCSP address in the certificate, refuse the connection from then on.
 
 ## Follow lifecycle operations
 
@@ -64,8 +66,8 @@ A lifecycle operation changes live material: it turns on automatic rotation for 
 | You see | Why | What to do |
 | --- | --- | --- |
 | **No renewal candidates** | No certificate found by scans is expiring, weak or self-signed, or nothing has been scanned yet. | Check [Scans](../scans/README.md) before reading it as a healthy estate. |
-| **Provider recovery required** under **Issuance recovery** | The authority's answer was lost and Keystone cannot recover it on its own. | Inspect the request at the authority. Keystone never sends the same request twice. |
-| **Revoke** is not available, with a reason | The authority that issued the certificate cannot revoke through Keystone, or it is no longer configured. | Revoke at the authority itself, or register it again in [Certificate Authorities](../certificate-authorities/README.md). |
+| **Ask the authority** under **Issuance recovery** | The authority's answer was lost and Keystone cannot recover it on its own. | Inspect the request at the authority. Keystone never sends the same request twice. |
+| **Revoke** is not available, with a reason | The authority is a Microsoft AD CS, which takes no request to revoke a certificate, or it is no longer registered. | Revoke at the authority itself, or register it again in [Certificate Authorities](../certificate-authorities/README.md). |
 
 ## Next steps
 

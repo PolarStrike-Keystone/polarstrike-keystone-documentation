@@ -2,7 +2,7 @@
 description: "Start a scan from its profile, follow the run as its jobs finish, and cancel a run that must stop."
 tags: [Keystone, Scans]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-24"
 ---
 
 # Run a scan
@@ -58,7 +58,7 @@ The run ends **Completed** when every job read its whole scope, or **Partial** w
 
 ## Cancel a run
 
-While a run is under way, open it and select **Cancel scan**. Give the **Operational reason**, such as the change or incident reference, and confirm. What the run read before stays, with the cancellation record. A run started by CI is canceled from the pipeline instead.
+While a run is under way, open it and select **Cancel scan**. Give the **Operational reason**, such as the change or incident reference, and confirm. What the run read before stays, with the cancellation record. This also works for a run that a pipeline started, until its result is complete.
 
 ## Who can do what
 

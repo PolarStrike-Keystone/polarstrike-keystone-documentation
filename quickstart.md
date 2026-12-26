@@ -100,4 +100,4 @@ The **Posture score** and **Quantum readiness** in [Cryptographic posture](crypt
 
 - [Decide a finding](findings/decide-a-finding.md)
 - [Create a scan profile](scans/create-a-scan-profile.md)
-- [Working with other products](working-with-other-products.md)
+- [Working with other technologies](working-with-other-products.md)

@@ -2,7 +2,7 @@
 description: "Look up the codes that Copy error details lists when Keystone refuses a request: what each means and what resolves it."
 tags: [Keystone, Error codes, Reference]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Error codes
@@ -20,11 +20,11 @@ Most refusals use these platform codes, with a message that names the field or t
 | `FEATURE_NOT_LICENSED` | No License covers Keystone. | Ask your administrator to add Keystone to the License. |
 | `PRODUCT_HARD_LOCKED` | The Keystone License is locked. | Ask your administrator to renew or correct the License. |
 | `LICENSE_READ_ONLY` | The License makes Keystone read-only for now. | Ask your administrator to correct the License. |
-| `NOT_FOUND` | The record does not exist in your realm. | Refresh the view. |
+| `NOT_FOUND` | The record does not exist in your tenant. | Refresh the view. |
 | `CONFLICT` | The record changed, or its state refuses the change, such as a finding graded again by fresh evidence. | Refresh, review and retry. |
 | `VALIDATION_001` | A field is missing or invalid; the message names it. | Correct the field. |
 | `RATE_LIMITED` | Too many requests in a short time. | Wait and retry. |
-| `DATABASE_001`, `SERVER_001` | An internal failure. | Retry. If it persists, send the copied details to your administrator. |
+| `DATABASE_001`, `INTERNAL_ERROR` | An internal failure. | Retry. If it persists, send the copied details to your administrator. |
 
 ## Keystone codes
 

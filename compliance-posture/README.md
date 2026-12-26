@@ -2,7 +2,7 @@
 description: "Read how the estate stands against compliance frameworks, open a framework's requirements, author your own framework, check post-quantum evidence and where evidence is collected, and export signed audit evidence."
 tags: [Keystone, Compliance]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Compliance posture
@@ -67,19 +67,20 @@ Below the facts, **Assessment score** grades the framework out of 100, with the 
 
 **Sources** lists the publications the framework is based on, with their publisher, revision and review date. A source supports the assessment; it does not make it a certification.
 
-**Assessment scopes** fixes exactly which assets and scan targets the framework is assessed on, for an audit that must not change while it runs. Select **Stage a version**, name it, choose the assets or targets, say whether facts such as federal use apply, and explain why the selection is complete. A different person then opens the staged version and activates it. Until a scope is active, the framework is assessed on the whole realm.
+**Assessment scopes** fixes exactly which assets and scan targets the framework is assessed on, for an audit that must not change while it runs. Select **Stage a version**, name it, choose the assets or targets, say whether facts such as federal use apply, and explain why the selection is complete. A different person then opens the staged version and activates it. Until a scope is active, the framework is assessed on the whole tenant.
 
 ## Export audit evidence
 
-<figure><picture><source srcset="../.gitbook/assets/keystone-compliance-audit-evidence-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-compliance-audit-evidence.webp" alt="The Export audit evidence sheet with the From and To dates, the Signature policy list and the Export evidence button"></picture><figcaption><p>Export audit evidence</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/keystone-compliance-audit-evidence-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-compliance-audit-evidence.webp" alt="The Export audit evidence sheet with the From and To dates, the key file for the auditor and the Export evidence button"></picture><figcaption><p>Export audit evidence</p></figcaption></figure>
 
 Select **Audit evidence** on the **Frameworks** tab.
 
-1. **Period.** **From** and **To** limit the package to a period. Leave them empty for everything on record.
-2. **Signature.** Under **Signature policy**, **Require Trust signature** signs the package so an auditor can prove nobody changed it. **Deliberately unsigned** exports it without a signature, and the package says so.
-3. **Export evidence** downloads the package: what was done in Keystone and the life of every scan in the period, chained so that a missing or changed record shows.
+1. **Period.** **From** and **To** limit the package to a period. Leave them empty for everything on record, up to 100,000 records.
+2. **Export evidence** downloads the package: what was done in Keystone and the life of every scan in the period, chained so that a missing or changed record shows. The Control Plane signs every package with a key that it uses for nothing else.
+3. **Download key file** gives you the file that proves the signature. Download it after the export. It counts for 90 days, and you can download a new one at any time.
+4. **SHA-256 of the key file** shows after the download. Give it to the auditor on another way than the file, for example by phone, so nobody can exchange both.
 
-With **Require Trust signature**, the export stops if the audit record, the signing permission, the key or the signature cannot be verified. Nothing is downloaded rather than an unverified package.
+Before an export, the Control Plane checks its own audit record. When the record does not pass, nothing is downloaded.
 
 ## Author a framework
 
@@ -147,7 +148,7 @@ Each policy view lists its milestones by year, marked **Past**, **Now** or **Upc
 | See compliance posture and frameworks | `keystone_targets:read` |
 | Author, change and delete frameworks | `keystone_rules:manage` |
 | Stage and activate an assessment scope | `keystone_rules:manage` |
-| Export audit evidence | `keystone_targets:read` |
+| Export audit evidence | `keystone_targets:read` and `audit:read` |
 
 ## If something goes wrong
 
@@ -156,7 +157,8 @@ Each policy view lists its milestones by year, marked **Past**, **Now** or **Upc
 | A framework reads **Not scored** | Some requirements have no complete evidence yet. | Scan the systems the requirements cover, then look again. |
 | **No scanner zones** on **Evidence residency** | No zone exists yet. | Add a scanner. See [Scanning Fabric](../scanning-fabric/README.md). |
 | A zone has no region | Nobody declared where it collects evidence. | Select **Open scanner zones** and set its region. |
-| The audit export fails | The audit record or its signature could not be verified. | Fix the signing setup, or choose **Deliberately unsigned** if your auditor accepts it. |
+| **The audit records do not pass their own check, so nothing was exported.** | Somebody changed the audit records in the database, or it was restored only in part. | Find out who can write to the database, and compare it with a backup. |
+| **The period holds more than 100000 records.** | One package holds at most 100,000 records. | Choose a shorter period and export the next one after it. |
 | **The start must come before the end** | **From** is later than **To**. | Correct the dates. |
 
 ## Next steps

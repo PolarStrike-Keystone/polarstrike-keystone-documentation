@@ -73,6 +73,8 @@ Select **Code**. Each row is a weakness found in source code.
 2. **Repository**: the repository it was found in. See [Repositories](../repositories/README.md).
 3. Select a finding to open the file at the line that raised it.
 
+When a value is written in one place and used in another, **Way through the code** names each line it passes, also in other files. Select a line to open it. **Kind of file** says when the file is test code, generated code or the code of a library.
+
 ## Read host findings
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-findings-filesystem-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-findings-filesystem.webp" alt="The Hosts & Filesystems tab of Findings with each finding on a host with its file, host, severity and when it was found"></picture><figcaption><p>Host findings</p></figcaption></figure>

@@ -1,13 +1,13 @@
 ---
-description: "Set how Keystone scores, decides and notifies in a realm, how long it keeps history, and what its exported reports carry."
+description: "Set how Keystone scores, decides and notifies in a tenant, how long it keeps history, and what its exported reports carry."
 tags: [Keystone, Settings]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Settings
 
-Keystone Settings hold the values that shape the whole realm: the evidence key for source code, the weights behind the posture score, what a finding does after it is graded, notifications, retention and report branding. Each section is saved on its own.
+Keystone Settings hold the values that shape the whole tenant: the evidence key for source code, the weights behind the posture score, what a finding does after it is graded, notifications, retention and report branding. Each section is saved on its own.
 
 Open **Settings**, then **Settings**.
 
@@ -32,13 +32,13 @@ Change a value, then save the section. Quantum readiness has no weight: an asset
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-settings-actions-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-settings-actions.webp" alt="The Action policy settings with the In force, Versions, Simulations and Deliveries views and the policy in force with its rules per channel"></picture><figcaption><p>Action policy</p></figcaption></figure>
 
-The action policy says what a finding does after it is graded: which notifications it sends, which tickets it opens, which lifecycle changes it requests and which gates it fails. A realm version can tighten the protected defaults, never hide one.
+The action policy says what a finding does after it is graded: which notifications it sends, which tickets it opens, which lifecycle changes it requests and which gates it fails. A tenant version can tighten the protected defaults, never hide one.
 
 1. **In force**: the policy that applies now, and how many rules it has for each channel.
 2. **Versions**: stage a new version with **Stage version**, then simulate it and activate it.
 3. **Simulations**: every simulation. A version is activated only from its newest simulation, while it is less than 24 hours old and covers every rule and event.
 4. **Deliveries**: the notifications, tickets and lifecycle changes sent. They retry on their own; one that failed for good waits for an operator.
-5. **Policy**: **Protected defaults**, or the realm version in force over them.
+5. **Policy**: **Protected defaults**, or the tenant version in force over them.
 
 ## Notifications and retention
 
@@ -47,15 +47,23 @@ The action policy says what a finding does after it is graded: which notificatio
 1. **Minimum severity**: notify about findings at this severity and above.
 2. **Certificate expiry warning**: how many days before a certificate expires to notify.
 3. **Notify on scan failure**: also notify when a scan could not be read to the end, including a scanner that stops reporting.
-4. **Negotiation transcripts**: how many days captured handshakes are kept. **Resolved findings** and **Retired assets** below it set the same for their history.
+4. **Negotiation transcripts**: how many days the records of scans are kept. **Resolved findings** and **Retired assets** below it set the same for their history.
 
-Assets and open findings are never trimmed.
+Keystone removes what is older several times a day. The audit log has a record **Old history removed** with what went, how many and the days that were set.
+
+| Setting | What goes | What stays |
+| --- | --- | --- |
+| **Negotiation transcripts** | The handshakes and other results that a scan recorded about an asset, counted from the day of the scan. An older scan then shows its result without them | The newest record of each asset at each place, the record that shows where a certificate was last served, and the records of a scan that is still at work |
+| **Resolved findings** | The finding, its history and its places in code and files, counted from the day it was resolved | A finding whose ticket is still open in a connected ticketing system, or for which an action still waits |
+| **Retired assets** | Crypto assets and IT assets that scans no longer find, with their records, counted from the day a scan last saw them. The shortest time is 31 days, because the license counts the systems of the last 30 days | An asset while one of its findings is kept, one whose replacement certificate is not in place yet, and one whose key Keystone changed |
+
+Findings that are open, accepted or suppressed always stay, and so does every asset that scans still find. A finding under an exception is suppressed, so it stays as long as the exception. Reports that are finished and assessments keep their own copy of what they name, so they read the same afterwards. When a weakness comes back after its finding was removed, it opens a new finding.
 
 ## Report branding
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-settings-branding-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-settings-branding.webp" alt="The Report branding settings with the organization name and footer printed on every export"></picture><figcaption><p>Report branding</p></figcaption></figure>
 
-1. **Organization name**: printed on every exported posture report and CBOM of the realm.
+1. **Organization name**: printed on every exported posture report and CBOM of the tenant.
 2. **Report footer**: printed at the foot of each page, such as **Confidential**.
 
 See [Reports](../reports/README.md).
@@ -71,7 +79,6 @@ See [Reports](../reports/README.md).
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **Repository key setting unavailable** | The Control Plane does not return the realm's evidence key setting yet. | Update the Control Plane to the matching Keystone version. |
 | A section's save is not available, with a reason | You can see settings but not change them. | Ask for `keystone_rules:manage`. |
 | A version cannot be activated | Its newest simulation is older than 24 hours or does not cover every rule and event. | Simulate it again. |
 

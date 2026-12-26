@@ -1,8 +1,8 @@
 ---
-description: "Keep Keystone reports: the posture report, the post-quantum migration plan and the CycloneDX CBOM, the run history, schedules, and exporting any page or the realm's data."
+description: "Keep Keystone reports: the posture report, the post-quantum migration plan and the CycloneDX CBOM, the run history, schedules, and exporting any page or the tenant's data."
 tags: [Keystone, Reports, CBOM]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Reports
@@ -17,7 +17,7 @@ Open **Overview**, then **Reports**.
 | Read a report in the Console | [Open a report](#open-a-report) |
 | Make a report now or on a schedule | [Generate a report](generate-a-report.md) |
 | See which reports are made on their own | [Read the schedules](#read-the-schedules) |
-| Download a page or the realm's data | [Export a page or the data](#export-a-page-or-the-data) |
+| Download a page or the tenant's data | [Export a page or the data](#export-a-page-or-the-data) |
 
 ## The three reports
 
@@ -35,7 +35,7 @@ Open **Overview**, then **Reports**.
 2. **Report**, **Status** and **Trigger** narrow the history to some reports, to runs in some states, or to runs started by hand or by a schedule.
 3. **Generate report** makes a report now. See [Generate a report](generate-a-report.md).
 4. Select a run to open its report and download it. See [Open a report](#open-a-report).
-5. **Export** downloads this page or the realm's data. See [Export a page or the data](#export-a-page-or-the-data).
+5. **Export** downloads this page or the tenant's data. See [Export a page or the data](#export-a-page-or-the-data).
 
 | Column | Shows |
 | --- | --- |
@@ -79,10 +79,10 @@ Select a schedule to change it. To stop a report being made, open its schedule a
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-export-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-export-menu.webp" alt="The Export menu with PDF, the CycloneDX 1.7 and 1.6 CBOMs, code findings as SARIF, findings and the cryptographic inventory as CSV, and the posture report and migration plan as JSON"></picture><figcaption><p>Export</p></figcaption></figure>
 
-**Export** sits at the top right of every Overview page. It does not keep a run: it downloads what the realm holds now.
+**Export** sits at the top right of every Overview page. It does not keep a run: it downloads what the tenant holds now.
 
 1. **PDF** makes the page into a report. It waits for every panel; when it is ready, a notice offers to open or download it.
-2. **CycloneDX 1.7 CBOM** and **CycloneDX 1.6 CBOM**: the realm's cryptographic inventory, with its scope stated, for tools that read CycloneDX.
+2. **CycloneDX 1.7 CBOM** and **CycloneDX 1.6 CBOM**: the tenant's cryptographic inventory, with its scope stated, for tools that read CycloneDX.
 3. **Code findings (SARIF)**: the findings from source code, for code hosts and editors. **Findings (CSV)** and **Cryptographic inventory (CSV)** sit below it.
 4. **Posture report (JSON)** and **Migration plan (JSON)**: the same content as the reports, read now.
 

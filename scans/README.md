@@ -2,7 +2,7 @@
 description: "Follow every scan across the surfaces Keystone discovers, open a run and its jobs, see what each job could not read, and get told when a scan finishes."
 tags: [Keystone, Scans]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-24"
 ---
 
 # Scans
@@ -16,6 +16,7 @@ Open **Discover**, then **Scans**.
 | Understand how a scan runs | [How a scan runs](#how-a-scan-runs) |
 | Find a run | [Follow scans](#follow-scans) |
 | See how far a run got | [Open a run](#open-a-run) |
+| See how the scan of a pipeline was judged | [Read the scan of a pipeline](#read-the-scan-of-a-pipeline) |
 | See which targets a run reached | [Read the jobs](#read-the-jobs) |
 | Find out why a job stopped short | [Open a job](#open-a-job) |
 | Be told when a scan finishes | [Get a webhook when a scan finishes](#get-a-webhook-when-a-scan-finishes) |
@@ -51,6 +52,8 @@ While a scan runs, every Keystone page shows **Scanning** with the jobs finished
 | **Skipped** | None of its jobs could be carried out. |
 | **Canceled** | Someone stopped it, with a reason. What it read before stays. |
 
+A run that a pipeline started shows how it was judged instead. See [Read the scan of a pipeline](#read-the-scan-of-a-pipeline).
+
 ## Open a run
 
 <figure><picture><source srcset="../.gitbook/assets/keystone-scan-run-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/keystone-scan-run.webp" alt="A scan run page with Run record and the run's status, scan types, jobs completed, trigger, start and duration"></picture><figcaption><p>A scan run</p></figcaption></figure>
@@ -59,7 +62,24 @@ While a scan runs, every Keystone page shows **Scanning** with the jobs finished
 2. **Jobs completed**: the jobs done out of the jobs planned, and how many ended short.
 3. **Duration**: how long the run took, or has taken so far.
 
-Beside **Run record**, a link opens the profile the run came from. While the run is under way, **Cancel scan** stops it after you give a reason; a run started by CI is canceled from its pipeline instead.
+Beside **Run record**, a link opens the profile the run came from. While the run is under way, **Cancel scan** stops it after you give a reason. This also works for a run that a pipeline started: its scanner then ends with 130.
+
+## Read the scan of a pipeline
+
+A run with the trigger **CI / client** was read by a Keystone Scanner in a pipeline or on somebody's computer, so it has no jobs. It has two sections instead.
+
+**Pipeline** says how the result was judged, what the scan could not read, and which gate, branch, commit and pull request it belongs to. It also says whether [Repositories](../repositories/README.md) shows this scan: only a scan of the committed main branch changes what stands there.
+
+**Findings** lists everything this scan found, whatever its branch. Select a finding to see the code around it. You need `keystone_findings:read`.
+
+| Status | Means |
+| --- | --- |
+| **Waiting for results**, **Receiving results**, **Being judged** | The scan is under way. It can be canceled. |
+| **Gate passed** | The pipeline may go on. |
+| **Gate failed** | At least one finding is of a kind that the gate of the repository refuses. |
+| **Not everything read** | The scan did not read everything, and the gate does not let that pass. |
+| **Failed** | There is no result to judge. The page says why and what helps. |
+| **Canceled** | Someone stopped it before its result was judged. |
 
 ## Read the jobs
 
@@ -81,6 +101,9 @@ Scroll to **Jobs**. Each job is one target of the run.
 | Read at one of its addresses | The name resolves to several addresses and one was read. |
 | Files are not source code, or the project keeps them out | Files outside the languages Keystone reads, or excluded by the project. |
 | Places in the code could not be followed to the end | Values whose origin the analyzer could not trace. |
+| A file took too long, or ended the program that read it | The rest was read, and the job is **Partial**. The line names the file. Exclude it when it needs no scan, such as a large generated file. |
+| The time of the scan was over, or there is more than the scan may read | A limit of the profile ended the job, so it is **Partial**. The line says which limit to raise. |
+| Files or folders could not be opened | The account of the scanner may not read them, so the job is **Partial**. |
 | **License limit**: crypto assets were not stored | The License has no room for the new systems they were found on. The job read them and its findings stand, but they are not in the inventory. |
 
 ## Open a job
@@ -110,6 +133,8 @@ A canceled run adds **Cancellation**: who canceled it and why.
 
 Select **Webhooks**, then **Add webhook**. Give a **Name** and an **Endpoint URL**, tick **Scan finished (any verdict)**, choose the **Authentication**, and select **Add webhook**. Keystone then sends every finished scan, whatever its result, to that address as JSON. Credentials are kept as references to secrets.
 
+**Deliveries** in the row of a webhook shows the last attempts with their time, their result and what the receiver answered. **Send test event** tries the address at once.
+
 ## Who can do what
 
 | To | You need |
@@ -124,7 +149,9 @@ Select **Webhooks**, then **Add webhook**. Give a **Name** and an **Endpoint URL
 | You see | Why | What to do |
 | --- | --- | --- |
 | A run ends **Partial** | A job stopped short. | Open the run, filter **Outcome** and read **What it could not read** on each job. |
-| **Use the scanner automation cancellation API for CI/client runs.** | The run was started by a pipeline. | Cancel it from the pipeline. |
+| A repository or filesystem scan ends **Failed** and its diagnostic names a file | This file ended the process that read it. | Exclude the file in the profile and scan again. |
+| The diagnostic says the scan needed more memory | The scan reached its share of the memory of the scanner. | Exclude folders that need no scan, such as generated code, and scan again. |
+| The diagnostic begins with **The secret with** | The secret of the scan was deleted or revoked, its time is over, or its fields are not the ones this scan needs. The job is not tried again. | Correct the secret or choose another one in the profile, then start a new scan. |
 | **Coverage not reported** | The job reported no structured coverage. | Read its diagnostic, and do not take the run as complete. |
 | **Job not available** | The job is no longer in this run. | Close the sheet and refresh the jobs. |
 

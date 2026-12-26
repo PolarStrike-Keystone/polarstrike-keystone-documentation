@@ -2,7 +2,7 @@
 description: "Read the certificate inventory at a glance: how much is valid, what to renew first, how much time each certificate has left, who issued it, and which signature and key algorithms are still in use."
 tags: [Keystone, Certificates]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Certificate posture
@@ -20,7 +20,7 @@ Open **Overview**, then **Certificate posture**.
 3. **Certificates by time to expiry (count)** groups certificates by the time they have left, in steps that follow the shrinking maximum lifetime of public certificates: 200 days now, 100 days from 2027 and 47 days from 2029. **Renewals** opens Certificate Lifecycle.
 4. **Certificates by issuing authority (count)** shows who signed the certificates. One authority holding most of them is a risk of its own on renewal day. **Authorities** opens [Certificate Authorities](../certificate-authorities/README.md).
 
-**Export**, at the top right, downloads the page as a PDF or the realm's data. See [Reports](../reports/README.md#export-a-page-or-the-data).
+**Export**, at the top right, downloads the page as a PDF or the tenant's data. See [Reports](../reports/README.md#export-a-page-or-the-data).
 
 ## Read algorithms and trust
 
