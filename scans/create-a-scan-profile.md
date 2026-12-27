@@ -2,7 +2,7 @@
 description: "Create a scan profile: what to scan, how to scan it over the scanner's own policy, when it runs, and whether each scan needs a second person's approval."
 tags: [Keystone, Scans, Scan profiles]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-27"
 ---
 
 # Create a scan profile
@@ -56,7 +56,7 @@ Further down, **Probe the domains named in discovered certificate SANs** adds ev
 3. **A second person approves each scan somebody starts**: protects the profile. See [Approve a protected scan](approve-a-protected-scan.md). Its schedule still runs on its own.
 4. **Create profile** saves it. Your name and the time are recorded as the authorization to scan it.
 
-To bring a profile from another Keystone, select **Import profile JSON** instead, choose the **Profile file** and select **Import as disabled**. Every profile can also be exported, cloned as disabled, changed or deleted from its sheet.
+To bring a profile from another Keystone, select **Import profile JSON** instead. Under **Profile file**, select **Choose a file** and choose the exported file, or drop it there. Then select **Import as disabled**. Every profile can also be exported, cloned as disabled, changed or deleted from its sheet.
 
 ## Other surfaces
 

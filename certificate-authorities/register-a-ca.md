@@ -2,7 +2,7 @@
 description: "Register a certificate authority for Keystone to issue replacement certificates through, with its credential kept in the secret store, then test it."
 tags: [Keystone, Certificate Authorities]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-27"
 ---
 
 # Register a certificate authority
@@ -29,7 +29,7 @@ Open **Manage Lifecycle**, then **Certificate Authorities**, and select **Add ce
 | **Microsoft AD CS** | **Enrollment base URL (certsrv)**, **Enrollment username**, **Certificate template**, and the **Enrollment password** as a secret. |
 | **ACME** | **ACME directory URL**, **Account contact email**, **Challenge type**, **Challenge responder URL**, and the account and responder credentials as one secret. You also accept the authority's terms of service. |
 
-Every kind also takes an **Additional trusted CA bundle (PEM)** when the authority's own address uses a certificate the Control Plane does not trust yet.
+Every kind also takes an **Additional trusted CA bundle (PEM)** when the authority's own address uses a certificate the Control Plane does not trust yet. Paste the certificates, or select **Choose a file** below the field to read them from a file on your computer.
 
 ## Test, disable or delete an authority
 
