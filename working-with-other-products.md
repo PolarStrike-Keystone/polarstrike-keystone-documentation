@@ -2,7 +2,7 @@
 description: "How Keystone works with the platform and the other technologies: the scanner role on the composed Node, credentials in Core Secrets, tickets through Management connectors, notifications and scan webhooks."
 tags: [Keystone, Integration, Node]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Working with other technologies
@@ -57,7 +57,7 @@ Keystone raises platform notifications for the results chosen in its Settings, t
 1. **Minimum severity**: notify about findings at this severity and above.
 2. **Certificate expiry warning**: notify this many days before a certificate expires.
 3. **Notify on scan failure**: notify when a scan could not be read to the end.
-4. **Negotiation transcripts**: how long the records of scans are kept. See [Settings](settings/README.md#notifications-and-retention).
+4. **Scan records**: how long scans and what they recorded are kept. See [Settings](settings/README.md#notifications-and-retention).
 
 To send every finished scan to another system, add a webhook on the **Webhooks** tab of Scans. See [Scans](scans/README.md#get-a-webhook-when-a-scan-finishes).
 

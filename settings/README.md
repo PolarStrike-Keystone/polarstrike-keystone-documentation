@@ -2,7 +2,7 @@
 description: "Set how Keystone scores, decides and notifies in a tenant, how long it keeps history, and what its exported reports carry."
 tags: [Keystone, Settings]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Settings
@@ -47,14 +47,14 @@ The action policy says what a finding does after it is graded: which notificatio
 1. **Minimum severity**: notify about findings at this severity and above.
 2. **Certificate expiry warning**: how many days before a certificate expires to notify.
 3. **Notify on scan failure**: also notify when a scan could not be read to the end, including a scanner that stops reporting.
-4. **Negotiation transcripts**: how many days the records of scans are kept. **Resolved findings** and **Retired assets** below it set the same for their history.
+4. **Scan records**: how many days scans and what they recorded are kept. **Resolved findings** and **Retired assets** below it set the same for their history.
 
 Keystone removes what is older several times a day. The audit log has a record **Old history removed** with what went, how many and the days that were set.
 
 | Setting | What goes | What stays |
 | --- | --- | --- |
-| **Negotiation transcripts** | The handshakes and other results that a scan recorded about an asset, counted from the day of the scan. An older scan then shows its result without them | The newest record of each asset at each place, the record that shows where a certificate was last served, and the records of a scan that is still at work |
-| **Resolved findings** | The finding, its history and its places in code and files, counted from the day it was resolved | A finding whose ticket is still open in a connected ticketing system, or for which an action still waits |
+| **Scan records** | Scans with their jobs, the handshakes and other results they recorded, and what the rules concluded about them, counted from the day of the scan | The last scan of each target and repository, the newest record of each asset at each place, the record that shows where a certificate was last served, the last place of each finding in code and files, and a scan that is still at work. An old scan that holds one of these stays with only this part |
+| **Resolved findings** | The finding, its history, its places in code and files and what action policies decided about it, counted from the day it was resolved. The posture trend is kept as long | A finding whose ticket is still open in a connected ticketing system, or for which an action still waits |
 | **Retired assets** | Crypto assets and IT assets that scans no longer find, with their records, counted from the day a scan last saw them. The shortest time is 31 days, because the license counts the systems of the last 30 days | An asset while one of its findings is kept, one whose replacement certificate is not in place yet, and one whose key Keystone changed |
 
 Findings that are open, accepted or suppressed always stay, and so does every asset that scans still find. A finding under an exception is suppressed, so it stays as long as the exception. Reports that are finished and assessments keep their own copy of what they name, so they read the same afterwards. When a weakness comes back after its finding was removed, it opens a new finding.

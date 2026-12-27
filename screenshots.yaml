@@ -1379,7 +1379,7 @@
     - {target: "main >> :text-is('Minimum severity')", side: top}
     - {target: "main >> :text-is('Certificate expiry warning')", side: top}
     - {target: "main >> :text-is('Notify on scan failure')", side: bottom}
-    - {target: "main >> :text-is('Negotiation transcripts')", side: left}
+    - {target: "main >> :text-is('Scan records')", side: left}
   alt: "The Notifications and Retention settings of Keystone"
   caption: "Notifications and retention"
 - file: keystone-settings-branding.webp
